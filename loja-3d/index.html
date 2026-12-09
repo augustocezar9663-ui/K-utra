@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-UTRA Hardware 3D</title>
+<meta name="claude:search" content="Site de loja de hardware de inteligência artificial com cenas 3D em tempo real: braço robótico segurando um módulo de vidro, vista explodida, cards de produtos que se desmontam e um filme de montagem de relógio controlado pela rolagem. Visual escuro e premium, com vidro, metal e detalhes em laranja, no estilo de landing page de produto tecnológico.">
+<meta name="description" content="K-UTRA desenvolve hardware de IA de nova geração que conecta o mundo digital ao mundo físico.">
+<meta name="theme-color" content="#050608">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body class="is-loading">
+
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader-mark">
+    <svg viewBox="0 0 40 40" class="logo-cube"><path d="M20 4 34 12v16l-14 8-14-8V12z"/><path d="M6 12l14 8 14-8M20 20v16"/></svg>
+    <span>k-utra</span>
+  </div>
+  <div class="loader-foot">
+    <span class="loader-step">Montando a experiência</span>
+    <span class="loader-pct"><b>0</b>%</span>
+  </div>
+  <div class="loader-bar"><i></i></div>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="K-UTRA, início">
+    <svg viewBox="0 0 40 40" class="logo-cube"><path d="M20 4 34 12v16l-14 8-14-8V12z"/><path d="M6 12l14 8 14-8M20 20v16"/></svg>
+    <span class="brand-word">k-utra</span>
+  </a>
+  <span class="brand-tag">Hardware para uma<br>inteligência mais brilhante</span>
+  <nav class="nav-links" aria-label="Principal">
+    <a href="#produtos">Produtos</a>
+    <a href="#tecnologia">Tecnologia</a>
+    <a href="#lancamento">Lançamento</a>
+    <a href="#processo">Empresa</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="cart-btn" type="button" aria-label="Carrinho, 0 itens">
+      <svg viewBox="0 0 24 24"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+      <b class="cart-count">0</b>
+    </button>
+    <a class="btn btn-light magnetic" href="#produtos"><span>Comece agora</span><i class="arr">↗</i></a>
+    <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="menu" aria-hidden="true">
+  <a href="#produtos">Produtos</a>
+  <a href="#tecnologia">Tecnologia</a>
+  <a href="#lancamento">Lançamento</a>
+  <a href="#processo">Empresa</a>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="view hero-view" data-view="hero"></div>
+    <div class="hero-copy">
+      <p class="kicker"><span>Construído<br>para impacto<br>real</span><i class="rule"></i></p>
+      <h1 class="h-xl split">Inteligência<br>física começa<br><span class="dim">aqui.</span></h1>
+      <p class="lead reveal">A K-UTRA desenvolve hardware de IA de nova geração que conecta o mundo digital ao mundo físico.</p>
+      <a class="btn btn-light btn-lg magnetic reveal" href="#produtos"><span>Explorar produtos</span><i class="arr">↗</i></a>
+    </div>
+    <aside class="hero-side">
+      <ul class="tags reveal"><li>IA</li><li>Robótica</li><li>Sensores</li><li>Edge computing</li></ul>
+      <p class="tags-2 reveal">Um amanhã<br>mais<br>capaz</p>
+      <div class="wave-card reveal">
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="view wave-view" data-view="wave"></div>
+        <p>Inteligência<br>do mundo real</p>
+        <span class="slash">/</span>
+      </div>
+    </aside>
+    <div class="hero-index reveal">
+      <span class="ring-dot"></span>
+      <b>01</b>
+      <i class="rule long"></i>
+      <ul class="sense"><li class="on">Sentir</li><li>Pensar</li><li>Agir</li></ul>
+    </div>
+    <a class="scroll-cue" href="#tecnologia" aria-label="Rolar para tecnologia"><i></i></a>
+  </section>
+
+  <!-- TECNOLOGIA / VISTA EXPLODIDA -->
+  <section class="tech" id="tecnologia">
+    <div class="tech-copy">
+      <p class="label">Nossa tecnologia</p>
+      <h2 class="h-l split">Mais que IA.<br>Capacidade<br>no mundo real.</h2>
+      <p class="body reveal">Combinamos sensores avançados, computação de alto desempenho e sistemas inteligentes para resolver desafios físicos complexos.</p>
+      <a class="link-arrow reveal" href="#produtos">Saiba mais <i class="arr">↗</i></a>
+    </div>
+    <div class="tech-stage">
+      <div class="view tech-view" data-view="tech"></div>
+      <div class="callouts" aria-hidden="false">
+        <div class="callout" data-anchor="shell"><i class="dot"></i><i class="line"></i><div><b>Carcaça protetora</b><span>Ultrarresistente e leve</span></div></div>
+        <div class="callout" data-anchor="cpu"><i class="dot"></i><i class="line"></i><div><b>Processador de IA</b><span>Inferência de alta eficiência</span></div></div>
+        <div class="callout" data-anchor="base"><i class="dot"></i><i class="line"></i><div><b>Design modular</b><span>Feito para ambientes reais</span></div></div>
+      </div>
+    </div>
+    <div class="tech-detail">
+      <div class="view detail-view" data-view="detail"></div>
+      <p class="label-xl">Precisão<br>em cada<br>detalhe.</p>
+      <span class="circle-arrow">↗</span>
+    </div>
+  </section>
+
+  <!-- LINHA DE PRODUTOS -->
+  <section class="lineup" id="produtos">
+    <div class="lineup-main">
+      <div class="lineup-head">
+        <p class="label">Linha de produtos</p>
+        <p class="hint">Passe o mouse para desmontar · clique para ver a montagem</p>
+      </div>
+      <div class="cards">
+        <!-- preenchido por js/main.js a partir de js/config.js -->
+      </div>
+    </div>
+    <div class="lineup-side">
+      <div class="view smoke-view" data-view="smoke"></div>
+      <p class="label-xl">Módulos<br>pequenos.<br>Possibilidades<br>maiores.</p>
+      <span class="circle-arrow">↗</span>
+    </div>
+  </section>
+
+  <!-- FILME DE MONTAGEM (relógio) -->
+  <section class="film" id="lancamento">
+    <div class="film-pin">
+      <div class="view film-view" data-view="film"></div>
+      <div class="film-shade"></div>
+      <div class="film-copy">
+        <div class="film-step s1">
+          <p class="label">Lançamento · Edição limitada</p>
+          <h2 class="h-l">Montado<br>peça por peça.</h2>
+          <p class="body">Caixa, luneta, safira e mecanismo se encaixam com tolerância de micrômetros.</p>
+        </div>
+        <div class="film-step s2">
+          <p class="label">Mostrador esqueletizado</p>
+          <h2 class="h-l">Cada segundo<br>à vista.</h2>
+          <p class="body">Cronógrafo de 60 segundos, contador de 30 minutos e índices luminescentes.</p>
+        </div>
+        <div class="film-step s3">
+          <p class="label">Fundo em safira</p>
+          <h2 class="h-l">O mecanismo<br>trabalhando.</h2>
+          <p class="body">Rotor, balanço e engrenagens em movimento real, visíveis pelo fundo transparente.</p>
+        </div>
+        <div class="film-title">
+          <p class="ft-kicker">k-utra chrono</p>
+          <p class="ft-name">CHRONO-01 · Edição Black</p>
+          <div class="ft-cta">
+            <button class="btn btn-light magnetic" type="button" data-open="chrono"><span>Ver em 360°</span><i class="arr">↗</i></button>
+            <button class="btn btn-ghost" type="button" data-add="chrono"><span>Reservar · R$ 6.490</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="film-progress" aria-hidden="true"><i></i></div>
+      <ol class="film-chapters" aria-hidden="true"><li>Montagem</li><li>Mostrador</li><li>Mecanismo</li><li>Revelação</li></ol>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section class="process" id="processo">
+    <div class="process-head">
+      <p class="label">Nosso processo</p>
+      <h2 class="h-l split">Da pesquisa<br>à realidade.</h2>
+    </div>
+    <ol class="steps">
+      <li><span class="num">01</span><h3>Explorar</h3><p>Identificamos desafios do mundo real.</p></li>
+      <li><span class="num">02</span><h3>Construir</h3><p>Projetamos e desenvolvemos soluções confiáveis.</p></li>
+      <li><span class="num">03</span><h3>Validar</h3><p>Testamos em ambientes reais.</p></li>
+      <li><span class="num">04</span><h3>Escalar</h3><p>Levamos tecnologia de impacto ao mundo.</p></li>
+    </ol>
+  </section>
+
+  <!-- CTA / GLOBO -->
+  <section class="cta" id="jornada">
+    <div class="view globe-view" data-view="globe"></div>
+    <div class="cta-copy">
+      <p class="cta-line split-chars">Um amanhã mais capaz.</p>
+      <a class="btn btn-light magnetic" href="#produtos"><span>Junte-se à jornada</span><i class="arr">↗</i></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="#top" aria-label="K-UTRA, voltar ao início">
+    <svg viewBox="0 0 40 40" class="logo-cube"><path d="M20 4 34 12v16l-14 8-14-8V12z"/><path d="M6 12l14 8 14-8M20 20v16"/></svg>
+    <span class="brand-word">k-utra</span>
+  </a>
+  <p class="copy">© 2026 K-UTRA. Todos os direitos reservados.<br><small>Produtos, preços e especificações ilustrativos.</small></p>
+  <nav class="foot-links" aria-label="Rodapé"><a href="#top">Privacidade</a><a href="#processo">Carreiras</a><a href="#jornada">Contato</a></nav>
+  <span class="slashes" aria-hidden="true">////</span>
+</footer>
+
+<!-- VISUALIZADOR DE PRODUTO -->
+<div class="viewer" role="dialog" aria-modal="true" aria-labelledby="vw-name" aria-hidden="true">
+  <div class="viewer-stage">
+    <div class="view viewer-view" data-view="viewer"></div>
+    <div class="viewer-reveal" aria-hidden="true"><span class="vr-brand">k-utra</span><b class="vr-name">KORE</b></div>
+    <div class="viewer-controls">
+      <button type="button" class="chip" data-act="replay">↻ Rever montagem</button>
+      <button type="button" class="chip" data-act="explode" aria-pressed="false">Vista explodida</button>
+      <span class="drag-hint">Arraste para girar</span>
+    </div>
+  </div>
+  <aside class="viewer-panel">
+    <button class="viewer-close" type="button" aria-label="Fechar">×</button>
+    <p class="label vw-cat">Computador de IA de borda</p>
+    <h2 class="h-l" id="vw-name">KORE</h2>
+    <p class="body vw-desc"></p>
+    <dl class="specs"></dl>
+    <div class="buy">
+      <p class="price"><span>a partir de</span><b class="vw-price">R$ 0</b></p>
+      <button class="btn btn-light btn-lg magnetic" type="button" data-act="add"><span>Adicionar ao carrinho</span><i class="arr">↗</i></button>
+    </div>
+  </aside>
+</div>
+
+<div class="toast" role="status" aria-live="polite"></div>
+<div class="cursor" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"><span></span></i></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
