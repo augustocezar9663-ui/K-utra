@@ -3,7 +3,8 @@
 // retângulo desse elemento com viewport + scissor. Um contexto WebGL só,
 // recursos compartilhados e nada é desenhado fora da tela.
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { studioEnvironment } from './studio.js';
+import { tickMaterials } from './materials.js';
 
 export function createStage(canvas, { dpr = 1.5 } = {}) {
   const renderer = new THREE.WebGLRenderer({
@@ -11,14 +12,20 @@ export function createStage(canvas, { dpr = 1.5 } = {}) {
   });
   renderer.setPixelRatio(dpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  // Neutral (Khronos PBR Neutral): mantém a cor real dos produtos (laranja da pulseira,
+  // violeta do vidro, RGB) sem o desvio de matiz do ACES
+  renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
   renderer.setClearColor(0x000000, 0);
   renderer.autoClear = false;
 
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const env = pmrem.fromScene(new RoomEnvironment(), 0.035).texture;
+  // estúdio de fotografia de produto: softboxes, faixas de recorte e dois painéis
+  // nas cores da marca — é isso que aparece refletido no vidro e no metal
+  const studio = studioEnvironment();
+  const env = pmrem.fromScene(studio, 0.02).texture;
   pmrem.dispose();
+  studio.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
 
   const views = [];
   let W = 0, H = 0;
@@ -39,6 +46,7 @@ export function createStage(canvas, { dpr = 1.5 } = {}) {
 
   function render(dt, t) {
     resize();
+    tickMaterials(t);
     renderer.setScissorTest(false);
     renderer.clear(true, true, true);
     renderer.setScissorTest(true);

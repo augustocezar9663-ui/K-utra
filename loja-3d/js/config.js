@@ -1,58 +1,108 @@
-// Tudo que muda de cliente para cliente fica aqui: marca, produtos, preços.
-// (Os textos das seções ficam no index.html.)
+// Tudo que muda de cliente para cliente fica aqui: marca, produtos em 3D,
+// categorias do catálogo e lojas. (Os textos das seções ficam no index.html.)
+// Os links de categoria são as páginas de catálogo do site atual da loja.
+
+const SITE = 'https://mrefnof.my.canva.site';
 
 export const BRAND = {
-  name: 'k-utra',
-  currency: 'BRL',
+  name: 'inova INFORCEL',
+  short: 'INOVA',
+  tagline: 'Informática e celulares',
+  city: 'Guajará-Mirim, RO',
+  catalog: `${SITE}/site-para-link-na-bio-alimenta-o-e-restaurante-quente-org-nico-verde`,
 };
 
+const LINK = {
+  iphones: `${SITE}/red-colorful-ui-health-and-wellness-bio-link-website`,
+  celulares: `${SITE}/dagzktclvhe`,
+  notebooks: `${SITE}/dagzkywm1vy`,
+  tablets: `${SITE}/green-organic-warm-food-and-restaurant-bio-link-website`,
+  caixas: `${SITE}/dagzvcousiq`,
+  computadores: `${SITE}/dagz1lx8hze`,
+  fones: `${SITE}/dagzsfddxsg`,
+  relogios: `${SITE}/dagzw2hdxla`,
+  copos: `${SITE}/dagzwyrpri0`,
+  monitores: `${SITE}/dagzwxjhhli`,
+  jogos: `${SITE}/dagz21aensu`,
+  impressoras: `${SITE}/dagz28zcice`,
+  mouses: `${SITE}/dagz7veqhfi`,
+  teclados: `${SITE}/bright-usb`,
+  headsets: `${SITE}/warrior`,
+  mochilas: `${SITE}/mochila-de-hidrata-o`,
+  cadeiras: `${SITE}/escrit-rio-vinik`,
+};
+
+// Produtos com modelo 3D (ilustrativos, sem marca): montam, desmontam e abrem no visualizador
 export const PRODUCTS = [
   {
-    id: 'kore',
-    name: 'KORE',
-    cat: 'Computador de IA de borda',
-    tag: 'Edge',
-    desc: 'O cérebro do sistema. Inferência local em tempo real, sem depender da nuvem, dentro de uma carcaça de vidro técnico e alumínio.',
-    price: 3890,
-    specs: [['Desempenho', '48 TOPS'], ['Memória', '16 GB LPDDR5'], ['Consumo', '12–25 W'], ['Proteção', 'IP65'], ['Peso', '420 g']],
+    id: 'phone', name: 'Smartphone', cat: 'iPhones e celulares', tag: 'Celulares',
+    desc: 'Do vidro traseiro à tela, camada por camada. Na loja você encontra iPhones e celulares de outras marcas.',
+    parts: ['Vidro traseiro fosco', 'Estrutura metálica', 'Bateria', 'Placa principal', 'Módulo de câmeras', 'Tela', 'Vidro frontal'],
+    links: [['Ver iPhones', LINK.iphones], ['Ver celulares', LINK.celulares]],
   },
   {
-    id: 'iris',
-    name: 'IRIS',
-    cat: 'Sensor de visão',
-    tag: 'Visão',
-    desc: 'Visão computacional de alta faixa dinâmica com processamento no próprio sensor. Enxerga, classifica e mede profundidade.',
-    price: 2490,
-    specs: [['Resolução', '4K a 60 fps'], ['Campo de visão', '120°'], ['Profundidade', 'Estéreo ativo'], ['Latência', '< 8 ms'], ['Proteção', 'IP67']],
+    id: 'notebook', name: 'Notebook', cat: 'Notebooks', tag: 'Notebooks',
+    desc: 'Carcaça, bateria, placa-mãe, teclado e tela se encaixam em poucos milímetros. Para trabalho, estudos ou lazer.',
+    parts: ['Carcaça inferior', 'Bateria', 'Placa-mãe e processador', 'Ventoinhas', 'Teclado e touchpad', 'Tela'],
+    links: [['Ver notebooks', LINK.notebooks]],
   },
   {
-    id: 'axon',
-    name: 'AXON',
-    cat: 'Controlador robótico',
-    tag: 'Controle',
-    desc: 'Controle de movimento determinístico para braços e plataformas móveis. Modular, conecta e escala com o seu robô.',
-    price: 4290,
-    specs: [['Eixos', 'Até 12'], ['Ciclo de controle', '1 kHz'], ['Interfaces', 'EtherCAT · CAN-FD'], ['Segurança', 'SIL 2'], ['Alimentação', '24 V']],
+    id: 'speaker', name: 'Caixa de som', cat: 'Caixas de som', tag: 'Áudio',
+    desc: 'Alto-falantes, radiadores passivos e tecido acústico. Som potente para levar a qualquer lugar.',
+    parts: ['Chassi', 'Alto-falantes', 'Radiadores passivos', 'Tecido acústico', 'Para-choques de borracha', 'Alça'],
+    links: [['Ver caixas de som', LINK.caixas]],
   },
   {
-    id: 'halo',
-    name: 'HALO',
-    cat: 'Sensor multimodal',
-    tag: 'Fusão',
-    desc: 'Câmera, térmico e radar em um só módulo, com fusão de dados no dispositivo para ambientes reais e imprevisíveis.',
-    price: 3190,
-    specs: [['Sensores', 'RGB · Térmico · Radar'], ['Alcance', 'até 40 m'], ['Fusão', 'No dispositivo'], ['Proteção', 'IP67'], ['Peso', '310 g']],
+    id: 'headset', name: 'Headset gamer', cat: 'Headsets e fones', tag: 'Áudio',
+    desc: 'Arco, conchas, almofadas e microfone. A iluminação acende quando tudo se encaixa.',
+    parts: ['Arco ajustável', 'Conchas', 'Drivers', 'Almofadas', 'Microfone', 'Iluminação'],
+    links: [['Ver headsets', LINK.headsets], ['Ver fones', LINK.fones]],
   },
   {
-    id: 'chrono',
-    name: 'CHRONO-01',
-    cat: 'Cronógrafo híbrido · Edição Black',
-    tag: 'Lançamento',
-    desc: 'Caixa em cerâmica preta, mostrador esqueletizado e mecanismo automático visível pelo fundo em safira. Tiragem limitada a 1.000 peças.',
-    price: 6490,
-    specs: [['Caixa', 'Cerâmica · 44 mm'], ['Mecanismo', 'Automático, cronógrafo'], ['Reserva de marcha', '72 h'], ['Vidro', 'Safira, fundo aberto'], ['Resistência', '100 m']],
+    id: 'watch', name: 'Smartwatch', cat: 'Relógios', tag: 'Relógios',
+    desc: 'Caixa, sensores, tela e pulseira de silicone. O relógio que acompanha o seu dia.',
+    parts: ['Caixa', 'Sensores', 'Tela', 'Vidro', 'Coroa e botão', 'Pulseira de silicone'],
+    links: [['Ver relógios', LINK.relogios]],
+  },
+  {
+    id: 'controller', name: 'Controle', cat: 'Jogos', tag: 'Games',
+    desc: 'Carcaça, placa, botões, analógicos e gatilhos: cada peça de um controle se encaixando.',
+    parts: ['Carcaça inferior', 'Placa', 'Motores de vibração', 'Botões e direcional', 'Analógicos', 'Gatilhos', 'Carcaça superior'],
+    links: [['Ver jogos', LINK.jogos]],
+  },
+  {
+    id: 'keyboard', name: 'Teclado mecânico', cat: 'Teclados', tag: 'Periféricos',
+    desc: 'Gabinete, placa, switches e teclas — fileira por fileira, com iluminação RGB.',
+    parts: ['Gabinete', 'Placa com RGB', 'Placa de montagem', 'Switches', 'Teclas'],
+    links: [['Ver teclados', LINK.teclados]],
+  },
+  {
+    id: 'mouse', name: 'Mouse gamer', cat: 'Mouses', tag: 'Periféricos',
+    desc: 'Base, sensor, botões e roda de rolagem, com iluminação RGB.',
+    parts: ['Base com pés deslizantes', 'Placa e sensor', 'Roda de rolagem', 'Botões', 'Carcaça', 'Iluminação RGB'],
+    links: [['Ver mouses', LINK.mouses]],
+  },
+  {
+    id: 'pc', name: 'PC Gamer', cat: 'Computadores e gabinetes', tag: 'Computadores',
+    desc: 'Gabinete, placa-mãe, processador, memórias, placa de vídeo e ventoinhas RGB, montado peça por peça.',
+    parts: ['Gabinete', 'Placa-mãe', 'Processador', 'Cooler', 'Memórias RGB', 'Placa de vídeo', 'Fonte', 'Ventoinhas RGB', 'Vidro temperado'],
+    links: [['Ver computadores e gabinetes', LINK.computadores]],
   },
 ];
 
-export const money = (v) =>
-  v.toLocaleString('pt-BR', { style: 'currency', currency: BRAND.currency, maximumFractionDigits: 0 });
+// Catálogo completo (mesma ordem do site atual), com as fotos da própria loja
+export const CATEGORIES = [
+  ['iPhones', 'iphones'], ['Celulares', 'celulares'], ['Notebooks', 'notebooks'], ['Tablets', 'tablets'],
+  ['Caixas de som', 'caixas'], ['Computadores e gabinetes', 'computadores'], ['Fones', 'fones'], ['Relógios', 'relogios'],
+  ['Copos e garrafas', 'copos'], ['Monitores', 'monitores'], ['Jogos', 'jogos'], ['Impressoras', 'impressoras'],
+  ['Mouses', 'mouses'], ['Teclados', 'teclados'], ['Headsets', 'headsets'], ['Mochilas', 'mochilas'],
+  ['Câmeras de segurança', 'cameras'], ['Cadeiras', 'cadeiras'],
+].map(([name, key]) => ({ name, key, img: `img/cat/${key}.webp`, url: LINK[key] || null }));
+
+export const STORES = [
+  { street: 'Av. 15 de Novembro, 837', area: 'Centro' },
+  { street: 'Av. Dezidério Domingos Lopes, 3274', area: 'Centro' },
+].map((s) => ({
+  ...s,
+  maps: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s.street}, ${s.area}, Guajará-Mirim - RO`)}`,
+}));

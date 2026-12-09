@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>K-UTRA Hardware 3D</title>
-<meta name="claude:search" content="Site de loja de hardware de inteligência artificial com cenas 3D em tempo real: braço robótico segurando um módulo de vidro, vista explodida, cards de produtos que se desmontam e um filme de montagem de relógio controlado pela rolagem. Visual escuro e premium, com vidro, metal e detalhes em laranja, no estilo de landing page de produto tecnológico.">
-<meta name="description" content="K-UTRA desenvolve hardware de IA de nova geração que conecta o mundo digital ao mundo físico.">
-<meta name="theme-color" content="#050608">
+<title>inova INFORCEL · Informática e celulares em Guajará-Mirim</title>
+<meta name="description" content="inova INFORCEL — computadores, celulares, acessórios e soluções inovadoras em Guajará-Mirim, RO. Desempenho, qualidade e segurança para trabalho, estudos ou lazer.">
+<meta name="theme-color" content="#05060a">
+<link rel="icon" href="img/logo-inova.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="preload" as="image" href="img/logo-inova.webp">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 </head>
 <body class="is-loading">
@@ -18,44 +19,35 @@
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <div class="loader" aria-hidden="true">
-  <div class="loader-mark">
-    <svg viewBox="0 0 40 40" class="logo-cube"><path d="M20 4 34 12v16l-14 8-14-8V12z"/><path d="M6 12l14 8 14-8M20 20v16"/></svg>
-    <span>k-utra</span>
-  </div>
+  <div class="loader-mark"><img src="img/logo-inova.webp" alt="" width="974" height="318"></div>
   <div class="loader-foot">
-    <span class="loader-step">Montando a experiência</span>
+    <span class="loader-step">Preparando a loja</span>
     <span class="loader-pct"><b>0</b>%</span>
   </div>
   <div class="loader-bar"><i></i></div>
 </div>
 
 <header class="nav">
-  <a class="brand" href="#top" aria-label="K-UTRA, início">
-    <svg viewBox="0 0 40 40" class="logo-cube"><path d="M20 4 34 12v16l-14 8-14-8V12z"/><path d="M6 12l14 8 14-8M20 20v16"/></svg>
-    <span class="brand-word">k-utra</span>
-  </a>
-  <span class="brand-tag">Hardware para uma<br>inteligência mais brilhante</span>
+  <a class="brand" href="#top" aria-label="inova INFORCEL, início"><img src="img/logo-inova.webp" alt="inova INFORCEL" width="974" height="318"></a>
+  <span class="brand-tag">Informática<br>e celulares</span>
   <nav class="nav-links" aria-label="Principal">
     <a href="#produtos">Produtos</a>
-    <a href="#tecnologia">Tecnologia</a>
-    <a href="#lancamento">Lançamento</a>
-    <a href="#processo">Empresa</a>
+    <a href="#montagem">Montagem</a>
+    <a href="#categorias">Categorias</a>
+    <a href="#lojas">Lojas</a>
   </nav>
   <div class="nav-actions">
-    <button class="cart-btn" type="button" aria-label="Carrinho, 0 itens">
-      <svg viewBox="0 0 24 24"><path d="M5 7h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
-      <b class="cart-count">0</b>
-    </button>
-    <a class="btn btn-light magnetic" href="#produtos"><span>Comece agora</span><i class="arr">↗</i></a>
+    <a class="btn btn-light magnetic" href="#categorias"><span>Ver categorias</span><i class="arr">↗</i></a>
     <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
   </div>
 </header>
 
 <div class="menu" aria-hidden="true">
   <a href="#produtos">Produtos</a>
-  <a href="#tecnologia">Tecnologia</a>
-  <a href="#lancamento">Lançamento</a>
-  <a href="#processo">Empresa</a>
+  <a href="#montagem">Montagem</a>
+  <a href="#categorias">Categorias</a>
+  <a href="#sobre">A loja</a>
+  <a href="#lojas">Endereços</a>
 </div>
 
 <main id="top">
@@ -64,18 +56,21 @@
   <section class="hero" id="inicio">
     <div class="view hero-view" data-view="hero"></div>
     <div class="hero-copy">
-      <p class="kicker"><span>Construído<br>para impacto<br>real</span><i class="rule"></i></p>
-      <h1 class="h-xl split">Inteligência<br>física começa<br><span class="dim">aqui.</span></h1>
-      <p class="lead reveal">A K-UTRA desenvolve hardware de IA de nova geração que conecta o mundo digital ao mundo físico.</p>
-      <a class="btn btn-light btn-lg magnetic reveal" href="#produtos"><span>Explorar produtos</span><i class="arr">↗</i></a>
+      <p class="kicker"><span>Informática<br>e celulares<br>Guajará-Mirim</span><i class="rule"></i></p>
+      <h1 class="h-xl split">Um novo jeito<br>de se conectar<br>ao <span class="grad">futuro.</span></h1>
+      <p class="lead reveal">Computadores, celulares, acessórios e soluções inovadoras — com desempenho, qualidade e segurança para trabalho, estudos ou lazer.</p>
+      <div class="hero-cta reveal">
+        <a class="btn btn-light btn-lg magnetic" href="#produtos"><span>Ver produtos</span><i class="arr">↗</i></a>
+        <a class="btn btn-ghost btn-lg" href="#lojas"><span>Nossas lojas</span></a>
+      </div>
     </div>
     <aside class="hero-side">
-      <ul class="tags reveal"><li>IA</li><li>Robótica</li><li>Sensores</li><li>Edge computing</li></ul>
-      <p class="tags-2 reveal">Um amanhã<br>mais<br>capaz</p>
+      <ul class="tags reveal"><li>iPhones</li><li>Celulares</li><li>Notebooks</li><li>Games</li></ul>
+      <p class="tags-2 reveal">Desempenho<br>qualidade<br>segurança</p>
       <div class="wave-card reveal">
         <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
         <div class="view wave-view" data-view="wave"></div>
-        <p>Inteligência<br>do mundo real</p>
+        <p>Atendimento<br>especializado</p>
         <span class="slash">/</span>
       </div>
     </aside>
@@ -83,39 +78,43 @@
       <span class="ring-dot"></span>
       <b>01</b>
       <i class="rule long"></i>
-      <ul class="sense"><li class="on">Sentir</li><li>Pensar</li><li>Agir</li></ul>
+      <ul class="sense"><li class="on">Trabalho</li><li>Estudos</li><li>Lazer</li></ul>
     </div>
-    <a class="scroll-cue" href="#tecnologia" aria-label="Rolar para tecnologia"><i></i></a>
+    <a class="scroll-cue" href="#por-dentro" aria-label="Rolar para baixo"><i></i></a>
   </section>
 
-  <!-- TECNOLOGIA / VISTA EXPLODIDA -->
-  <section class="tech" id="tecnologia">
+  <!-- POR DENTRO / VISTA EXPLODIDA -->
+  <section class="tech" id="por-dentro">
     <div class="tech-copy">
-      <p class="label">Nossa tecnologia</p>
-      <h2 class="h-l split">Mais que IA.<br>Capacidade<br>no mundo real.</h2>
-      <p class="body reveal">Combinamos sensores avançados, computação de alto desempenho e sistemas inteligentes para resolver desafios físicos complexos.</p>
-      <a class="link-arrow reveal" href="#produtos">Saiba mais <i class="arr">↗</i></a>
+      <p class="label">Por dentro</p>
+      <h2 class="h-l split">Por dentro<br>de cada<br>produto.</h2>
+      <p class="body reveal">Role a página e veja um notebook se abrir em camadas: tela, teclado, placa-mãe e bateria — cada peça no seu lugar.</p>
+      <a class="link-arrow reveal" data-link="notebooks" href="#categorias">Ver notebooks <i class="arr">↗</i></a>
     </div>
     <div class="tech-stage">
       <div class="view tech-view" data-view="tech"></div>
-      <div class="callouts" aria-hidden="false">
-        <div class="callout" data-anchor="shell"><i class="dot"></i><i class="line"></i><div><b>Carcaça protetora</b><span>Ultrarresistente e leve</span></div></div>
-        <div class="callout" data-anchor="cpu"><i class="dot"></i><i class="line"></i><div><b>Processador de IA</b><span>Inferência de alta eficiência</span></div></div>
-        <div class="callout" data-anchor="base"><i class="dot"></i><i class="line"></i><div><b>Design modular</b><span>Feito para ambientes reais</span></div></div>
+      <div class="callouts">
+        <div class="callout" data-anchor="screen"><i class="dot"></i><i class="line"></i><div><b>Tela</b><span>Painel e vidro</span></div></div>
+        <div class="callout" data-anchor="keys"><i class="dot"></i><i class="line"></i><div><b>Teclado</b><span>Teclas e retroiluminação</span></div></div>
+        <div class="callout" data-anchor="board"><i class="dot"></i><i class="line"></i><div><b>Placa-mãe</b><span>Processador e memória</span></div></div>
+        <div class="callout" data-anchor="battery"><i class="dot"></i><i class="line"></i><div><b>Bateria</b><span>Células de íons de lítio</span></div></div>
       </div>
     </div>
     <div class="tech-detail">
       <div class="view detail-view" data-view="detail"></div>
-      <p class="label-xl">Precisão<br>em cada<br>detalhe.</p>
+      <p class="label-xl">Potência<br>em cada<br>detalhe.</p>
       <span class="circle-arrow">↗</span>
     </div>
   </section>
 
-  <!-- LINHA DE PRODUTOS -->
+  <!-- PRODUTOS EM 3D -->
   <section class="lineup" id="produtos">
     <div class="lineup-main">
       <div class="lineup-head">
-        <p class="label">Linha de produtos</p>
+        <div>
+          <p class="label">Produtos em 3D</p>
+          <h2 class="h-m split">Monte e desmonte<br>cada produto.</h2>
+        </div>
         <p class="hint">Passe o mouse para desmontar · clique para ver a montagem</p>
       </div>
       <div class="cards">
@@ -124,77 +123,93 @@
     </div>
     <div class="lineup-side">
       <div class="view smoke-view" data-view="smoke"></div>
-      <p class="label-xl">Módulos<br>pequenos.<br>Possibilidades<br>maiores.</p>
+      <p class="label-xl">Tudo o que<br>você<br>precisa.</p>
       <span class="circle-arrow">↗</span>
     </div>
   </section>
 
-  <!-- FILME DE MONTAGEM (relógio) -->
-  <section class="film" id="lancamento">
+  <!-- FILME DE MONTAGEM (PC gamer) -->
+  <section class="film" id="montagem">
     <div class="film-pin">
       <div class="view film-view" data-view="film"></div>
       <div class="film-shade"></div>
       <div class="film-copy">
         <div class="film-step s1">
-          <p class="label">Lançamento · Edição limitada</p>
+          <p class="label">Computadores e gabinetes</p>
           <h2 class="h-l">Montado<br>peça por peça.</h2>
-          <p class="body">Caixa, luneta, safira e mecanismo se encaixam com tolerância de micrômetros.</p>
+          <p class="body">Gabinete, placa-mãe, processador, memória e placa de vídeo — tudo se encaixa.</p>
         </div>
         <div class="film-step s2">
-          <p class="label">Mostrador esqueletizado</p>
-          <h2 class="h-l">Cada segundo<br>à vista.</h2>
-          <p class="body">Cronógrafo de 60 segundos, contador de 30 minutos e índices luminescentes.</p>
+          <p class="label">Processador e memória</p>
+          <h2 class="h-l">Força para<br>trabalhar e jogar.</h2>
+          <p class="body">Refrigeração eficiente e memórias com iluminação RGB.</p>
         </div>
         <div class="film-step s3">
-          <p class="label">Fundo em safira</p>
-          <h2 class="h-l">O mecanismo<br>trabalhando.</h2>
-          <p class="body">Rotor, balanço e engrenagens em movimento real, visíveis pelo fundo transparente.</p>
+          <p class="label">Placa de vídeo</p>
+          <h2 class="h-l">Gráficos que<br>ganham vida.</h2>
+          <p class="body">Ventoinhas, RGB e vidro temperado para mostrar cada detalhe.</p>
         </div>
         <div class="film-title">
-          <p class="ft-kicker">k-utra chrono</p>
-          <p class="ft-name">CHRONO-01 · Edição Black</p>
+          <p class="ft-kicker">inova INFORCEL</p>
+          <p class="ft-name">PC Gamer · Monte o seu</p>
           <div class="ft-cta">
-            <button class="btn btn-light magnetic" type="button" data-open="chrono"><span>Ver em 360°</span><i class="arr">↗</i></button>
-            <button class="btn btn-ghost" type="button" data-add="chrono"><span>Reservar · R$ 6.490</span></button>
+            <button class="btn btn-light magnetic" type="button" data-open="pc"><span>Ver em 360°</span><i class="arr">↗</i></button>
+            <a class="btn btn-ghost" data-link="computadores" href="#categorias"><span>Ver computadores</span><i class="arr">↗</i></a>
           </div>
         </div>
       </div>
       <div class="film-progress" aria-hidden="true"><i></i></div>
-      <ol class="film-chapters" aria-hidden="true"><li>Montagem</li><li>Mostrador</li><li>Mecanismo</li><li>Revelação</li></ol>
+      <ol class="film-chapters" aria-hidden="true"><li>Montagem</li><li>Processador</li><li>Placa de vídeo</li><li>Revelação</li></ol>
     </div>
   </section>
 
-  <!-- PROCESSO -->
-  <section class="process" id="processo">
+  <!-- CATEGORIAS (fotos da loja) -->
+  <section class="cats" id="categorias">
+    <div class="cats-head">
+      <div>
+        <p class="label">Catálogo</p>
+        <h2 class="h-l split">Tudo o que você precisa,<br>em um só lugar.</h2>
+      </div>
+      <p class="body reveal">Escolha uma categoria para ver os produtos no catálogo da loja.</p>
+    </div>
+    <ul class="cat-grid">
+      <!-- preenchido por js/main.js a partir de js/config.js -->
+    </ul>
+  </section>
+
+  <!-- A LOJA -->
+  <section class="process" id="sobre">
     <div class="process-head">
-      <p class="label">Nosso processo</p>
-      <h2 class="h-l split">Da pesquisa<br>à realidade.</h2>
+      <p class="label">Por que a inova</p>
+      <h2 class="h-l split">Desempenho,<br>qualidade<br>e segurança.</h2>
+      <p class="body about reveal">Aqui, você encontra as melhores opções em computadores, acessórios e soluções inovadoras. Desempenho, qualidade e segurança para atender às suas necessidades. Seja para trabalho, estudos ou lazer, temos tudo o que você precisa. Equipamentos modernos, preços imbatíveis e um atendimento especializado. Venha para a nossa loja e descubra um novo jeito de se conectar ao futuro!</p>
     </div>
     <ol class="steps">
-      <li><span class="num">01</span><h3>Explorar</h3><p>Identificamos desafios do mundo real.</p></li>
-      <li><span class="num">02</span><h3>Construir</h3><p>Projetamos e desenvolvemos soluções confiáveis.</p></li>
-      <li><span class="num">03</span><h3>Validar</h3><p>Testamos em ambientes reais.</p></li>
-      <li><span class="num">04</span><h3>Escalar</h3><p>Levamos tecnologia de impacto ao mundo.</p></li>
+      <li><span class="num">01</span><h3>Desempenho</h3><p>Computadores e acessórios para render mais no trabalho e nos estudos.</p></li>
+      <li><span class="num">02</span><h3>Qualidade</h3><p>Equipamentos modernos e as melhores opções do mercado.</p></li>
+      <li><span class="num">03</span><h3>Segurança</h3><p>Produtos confiáveis para você comprar com tranquilidade.</p></li>
+      <li><span class="num">04</span><h3>Atendimento</h3><p>Atendimento especializado para escolher o produto certo.</p></li>
     </ol>
   </section>
 
-  <!-- CTA / GLOBO -->
-  <section class="cta" id="jornada">
+  <!-- LOJAS / GLOBO -->
+  <section class="cta" id="lojas">
     <div class="view globe-view" data-view="globe"></div>
     <div class="cta-copy">
-      <p class="cta-line split-chars">Um amanhã mais capaz.</p>
-      <a class="btn btn-light magnetic" href="#produtos"><span>Junte-se à jornada</span><i class="arr">↗</i></a>
+      <p class="label">Nossas lojas · Guajará-Mirim, RO</p>
+      <h2 class="h-l split">Venha nos visitar.</h2>
+      <div class="stores">
+        <!-- preenchido por js/main.js a partir de js/config.js -->
+      </div>
+      <p class="cta-line split-chars">Um novo jeito de se conectar ao futuro.</p>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <a class="brand" href="#top" aria-label="K-UTRA, voltar ao início">
-    <svg viewBox="0 0 40 40" class="logo-cube"><path d="M20 4 34 12v16l-14 8-14-8V12z"/><path d="M6 12l14 8 14-8M20 20v16"/></svg>
-    <span class="brand-word">k-utra</span>
-  </a>
-  <p class="copy">© 2026 K-UTRA. Todos os direitos reservados.<br><small>Produtos, preços e especificações ilustrativos.</small></p>
-  <nav class="foot-links" aria-label="Rodapé"><a href="#top">Privacidade</a><a href="#processo">Carreiras</a><a href="#jornada">Contato</a></nav>
+  <a class="brand" href="#top" aria-label="inova INFORCEL, voltar ao início"><img src="img/logo-inova.webp" alt="inova INFORCEL" width="974" height="318"></a>
+  <p class="copy">Informática e celulares · Guajará-Mirim, RO<br><small>© 2026 inova INFORCEL. Modelos 3D ilustrativos, sem marcas — consulte modelos e preços na loja.</small></p>
+  <nav class="foot-links" aria-label="Rodapé"><a href="#produtos">Produtos</a><a href="#categorias">Categorias</a><a href="#lojas">Lojas</a><a data-catalog href="#categorias">Catálogo original ↗</a></nav>
   <span class="slashes" aria-hidden="true">////</span>
 </footer>
 
@@ -202,7 +217,7 @@
 <div class="viewer" role="dialog" aria-modal="true" aria-labelledby="vw-name" aria-hidden="true">
   <div class="viewer-stage">
     <div class="view viewer-view" data-view="viewer"></div>
-    <div class="viewer-reveal" aria-hidden="true"><span class="vr-brand">k-utra</span><b class="vr-name">KORE</b></div>
+    <div class="viewer-reveal" aria-hidden="true"><span class="vr-brand">inova INFORCEL</span><b class="vr-name">Smartphone</b></div>
     <div class="viewer-controls">
       <button type="button" class="chip" data-act="replay">↻ Rever montagem</button>
       <button type="button" class="chip" data-act="explode" aria-pressed="false">Vista explodida</button>
@@ -211,13 +226,15 @@
   </div>
   <aside class="viewer-panel">
     <button class="viewer-close" type="button" aria-label="Fechar">×</button>
-    <p class="label vw-cat">Computador de IA de borda</p>
-    <h2 class="h-l" id="vw-name">KORE</h2>
+    <p class="label vw-cat">Celulares</p>
+    <h2 class="h-l" id="vw-name">Smartphone</h2>
     <p class="body vw-desc"></p>
-    <dl class="specs"></dl>
+    <h3 class="parts-title">Peças desta montagem</h3>
+    <ol class="parts"></ol>
     <div class="buy">
-      <p class="price"><span>a partir de</span><b class="vw-price">R$ 0</b></p>
-      <button class="btn btn-light btn-lg magnetic" type="button" data-act="add"><span>Adicionar ao carrinho</span><i class="arr">↗</i></button>
+      <div class="vw-links"></div>
+      <a class="link-arrow vw-visit" href="#lojas">Como chegar às lojas <i class="arr">↗</i></a>
+      <p class="note">Ilustração 3D sem marca. Modelos e preços na loja.</p>
     </div>
   </aside>
 </div>

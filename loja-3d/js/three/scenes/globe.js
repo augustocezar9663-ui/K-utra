@@ -1,8 +1,7 @@
 // CTA — curvatura da Terra à noite: luzes de cidades procedurais,
 // atmosfera em azul no limbo e estrelas. Gira devagar.
 import * as THREE from 'three';
-import { glowSprite } from '../textures.js';
-import { mulberry } from '../models/kore.js';
+import { glowSprite, mulberry } from '../textures.js';
 
 // ruído de valor 3D simples (determinístico) para desenhar "continentes"
 function makeNoise(seed = 3) {
