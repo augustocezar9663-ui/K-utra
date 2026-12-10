@@ -297,9 +297,21 @@ export function bend(geo, R) {
   return g;
 }
 // halo de luz (sprite aditivo) — o "bloom" barato das peças RGB e LEDs
-export function glow(color, size = 1, opacity = 0.6) {
+// back: recua o brilho para trás da peça, na direção oposta à câmera (fração do tamanho do
+// brilho). Um sprite grande no centro do produto cortaria a peça e lavaria a tela de branco.
+const _gp = new THREE.Vector3(), _gc = new THREE.Vector3();
+export function glow(color, size = 1, opacity = 0.6, { back = 0 } = {}) {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowSprite(), color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
   s.scale.setScalar(size);
+  if (back) {
+    // a matriz do mundo é recalculada a cada render: o recuo não se acumula
+    s.onBeforeRender = (renderer, scene, camera) => {
+      const e = s.matrixWorld.elements;
+      _gp.set(e[12], e[13], e[14]);
+      _gc.setFromMatrixPosition(camera.matrixWorld).sub(_gp).normalize().multiplyScalar(-back * Math.hypot(e[0], e[1], e[2]));
+      e[12] += _gc.x; e[13] += _gc.y; e[14] += _gc.z;
+    };
+  }
   return s;
 }
 

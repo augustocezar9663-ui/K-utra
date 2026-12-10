@@ -123,7 +123,7 @@ export function buildWatch() {
   root.add(buckle);
   asm.add(buckle, { fly: [0.6, 2.4, 0.6], spin: [2, 0.4, 0], layer: [0, 0.6, -0.2], delay: 0.86, window: 0.14 });
 
-  const halo = glow(0xff8a3d, 2.0, 0);
+  const halo = glow(0xff8a3d, 2.0, 0, { back: 0.3 });
   halo.position.z = -0.2;
   root.add(halo);
 

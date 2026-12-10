@@ -1,5 +1,5 @@
 // HERO — o smartphone flutua sobre uma plataforma iluminada nas cores da loja.
-// Entrada: desce do alto, as peças se montam no ar (a animação do vídeo) e a tela acende.
+// Entrada: desce do alto já montado, pousa no ar sobre a plataforma e a tela acende.
 import * as THREE from 'three';
 import { buildPhone } from '../models/phone.js';
 import { studioLights } from '../materials.js';
@@ -57,8 +57,9 @@ export function heroScene(el, { pointer, reduced }) {
   const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ map: glowSprite(), size: 0.05, color: 0xdfe9f5, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending }));
   scene.add(dust);
 
-  const S = { a: reduced ? 1 : 0, drop: reduced ? 0 : 1, intro: !reduced };
-  phone.asm.set(S.a, 0);
+  const S = { power: reduced ? 1 : 0, drop: reduced ? 0 : 1, spin: reduced ? 0 : 1, intro: !reduced };
+  phone.asm.set(1, 0);
+  phone.power = S.power;
 
   const camBase = new THREE.Vector3(-1.5, 0.9, 8.4);
   const look = new THREE.Vector3(0, 0.05, 0);
@@ -82,16 +83,16 @@ export function heroScene(el, { pointer, reduced }) {
       if (intro) { intro.time(intro.time() + dt); if (intro.progress() >= 1) { intro.kill(); intro = null; } }
       px = damp(px, pointer.x, 3, dt);
       py = damp(py, pointer.y, 3, dt);
-      phone.asm.set(S.a, 0);
+      phone.power = S.power;
       phone.tick(t);
       const idle = reduced ? 0 : 1;
-      rig.rotation.y = -0.5 + idle * (Math.sin(t * 0.32) * 0.32 + px * 0.3);
+      rig.rotation.y = -0.5 + idle * (Math.sin(t * 0.32) * 0.32 + px * 0.3) - S.spin * 2.4;
       rig.rotation.z = idle * Math.sin(t * 0.5) * 0.03;
       rig.position.y = 0.12 + S.drop * 3.4 + idle * Math.sin(t * 0.9) * 0.06;
       const lit = 1 - S.drop;
       shadow.material.opacity = 0.7 * lit;
       shadow.scale.setScalar(1 + S.drop * 0.6 - idle * Math.sin(t * 0.9) * 0.04);
-      pool.material.opacity = 0.38 * (0.35 + 0.65 * Math.min(1, S.a * 1.2)) * (0.9 + idle * Math.sin(t * 1.3) * 0.1);
+      pool.material.opacity = 0.38 * (0.35 + 0.65 * S.power) * (0.9 + idle * Math.sin(t * 1.3) * 0.1);
       rings[0].rotation.z = t * 0.05;
       dust.rotation.y = t * 0.03;
       cam.set(camBase.x + px * 0.5, camBase.y - py * 0.3, camBase.z);
@@ -104,8 +105,9 @@ export function heroScene(el, { pointer, reduced }) {
       S.intro = false;
       // relógio da cena (update), não o de parede: a entrada nunca pula quadros
       intro = gsap.timeline({ paused: true });
-      intro.to(S, { drop: 0, duration: 1.7, ease: 'power3.out' }, 0)
-        .to(S, { a: 1, duration: 2.5, ease: 'power2.inOut' }, 0.2);
+      intro.to(S, { drop: 0, duration: 1.8, ease: 'power3.out' }, 0)
+        .to(S, { spin: 0, duration: 2.4, ease: 'power3.out' }, 0)
+        .to(S, { power: 1, duration: 0.9, ease: 'power2.out' }, 1.35);
       return intro;
     },
     lights: L,

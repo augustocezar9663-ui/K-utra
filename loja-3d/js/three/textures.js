@@ -209,6 +209,32 @@ export function floorTexture() {
   });
 }
 
+// manta antiestática da bancada: borracha grafite, grade fina, régua na borda e nome da loja
+export function benchMatTexture() {
+  return once('benchmat', () => {
+    const PX = 320, Wu = 4.4, Hu = 3.1, W = Math.round(Wu * PX), H = Math.round(Hu * PX);
+    const [c, g] = canvas(W, H);
+    g.fillStyle = '#1d2026'; g.fillRect(0, 0, W, H);
+    const cell = PX * 0.1;
+    for (let i = 0, x = 0; x <= W; i++, x += cell) { g.fillStyle = i % 5 ? 'rgba(255,255,255,.035)' : 'rgba(255,255,255,.07)'; g.fillRect(Math.round(x), 0, 2, H); }
+    for (let i = 0, y = 0; y <= H; i++, y += cell) { g.fillStyle = i % 5 ? 'rgba(255,255,255,.035)' : 'rgba(255,255,255,.07)'; g.fillRect(0, Math.round(y), W, 2); }
+    // régua na borda da frente
+    g.fillStyle = 'rgba(255,255,255,.28)';
+    for (let i = 0, x = cell; x < W - cell; i++, x += cell / 2) g.fillRect(Math.round(x), H - 40, 2, i % 10 === 0 ? 22 : i % 2 ? 8 : 14);
+    g.font = `500 22px ${FONT}`; g.fillStyle = 'rgba(255,255,255,.3)';
+    for (let i = 1; i * cell * 5 < W - cell; i++) g.fillText(String(i * 5), Math.round(cell + i * cell * 5 - 12), H - 48);
+    g.font = `500 26px ${FONT}`; g.fillStyle = 'rgba(255,255,255,.26)';
+    g.fillText(`${BRAND?.name || 'inova INFORCEL'}  ·  bancada técnica  ·  ESD`, 56, 70);
+    // borda com cantos arredondados (fora dela fica transparente)
+    g.globalCompositeOperation = 'destination-in';
+    g.beginPath(); g.roundRect ? g.roundRect(6, 6, W - 12, H - 12, 34) : g.rect(6, 6, W - 12, H - 12); g.fill();
+    g.globalCompositeOperation = 'source-over';
+    g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 4;
+    g.beginPath(); g.roundRect ? g.roundRect(8, 8, W - 16, H - 16, 32) : g.rect(8, 8, W - 16, H - 16); g.stroke();
+    return tex(c, { aniso: 8 });
+  });
+}
+
 // ---------- telas ------------------------------------------------------------------------------
 // papel de parede "aurora" nas cores do logo (azul → violeta → verde)
 function aurora(g, W, H, seed = 5) {

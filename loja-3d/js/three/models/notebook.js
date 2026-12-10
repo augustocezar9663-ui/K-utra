@@ -161,22 +161,27 @@ export function buildNotebook() {
   asm.add(shell, { layer: [0, 0.22, 0], delay: 0.62 });
   asm.add(panel, { layer: [0, -0.26, 0], delay: 0.62 });
 
-  const halo = glow(0x5b78ff, 3.4, 0);
+  const halo = glow(0x5b78ff, 3.4, 0, { back: 0.3 });
   halo.position.set(0, 0.55, -0.9);
   root.add(halo);
 
   asm.set(1, 0);
   ready(root);
-  return {
+  const api = {
     root, asm, radius: 1.75,
+    power: null, // 0..1 liga a tela por fora; null: acende quando a tampa encaixa
+    // abre a tampa na dobradiça: 0 fechada, 1 aberta (não usar junto com asm.set)
+    setLid(k) { lid.rotation.x = -OPEN * k; },
     anchors: {
       screen: anchor(panel, W / 2 - 0.05, 0, D * 0.62),
       keys: anchor(deck, W / 2 - 0.05, 0.02, -0.1),
+      touch: anchor(deck, 0.43, 0.016, 0.44),
+      body: anchor(bottom, W / 2, 0.013, 0.45),
       board: anchor(cpu, 0.1, 0.01, 0),
       battery: anchor(battery, 0.9, 0, 0),
     },
     tick(t) {
-      const on = Math.min(1, Math.max(0, (asm.a - 0.92) / 0.08));
+      const on = api.power ?? Math.min(1, Math.max(0, (asm.a - 0.92) / 0.08));
       scrMat.emissiveIntensity = 1.05 * on;
       legends.material.opacity = 0.9 * on;
       halo.material.opacity = 0.12 * on * (1 - asm.e);
@@ -189,4 +194,5 @@ export function buildNotebook() {
       back: { pos: [2.2, 1.4, 4.4], look: [0, 0.25, 0], fov: 30 },
     },
   };
+  return api;
 }

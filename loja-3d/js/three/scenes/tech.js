@@ -1,5 +1,5 @@
-// POR DENTRO — vista explodida do notebook controlada pela rolagem,
-// com rótulos HTML presos às peças por linhas de chamada.
+// NOTEBOOK — a rolagem abre a tampa na dobradiça e a tela acende; rótulos HTML presos
+// ao produto por linhas de chamada mostram tela, teclado, touchpad e corpo de alumínio.
 import * as THREE from 'three';
 import { buildNotebook } from '../models/notebook.js';
 import { studioLights } from '../materials.js';
@@ -36,10 +36,13 @@ export function techScene(el, { callouts, pointer, reduced }) {
     update(dt, t) {
       S.e = damp(S.e, S.target, 5, dt);
       px = damp(px, pointer.x, 2, dt);
-      nb.asm.set(1, S.e);
+      // tampa: abre até 0.7 da rolagem, desacelerando no fim; a tela acende depois
+      const k = Math.min(1, S.e / 0.7), open = 1 - Math.pow(1 - k, 3) * (1 + 1.4 * k);
+      nb.setLid(Math.max(0, Math.min(1, open)));
+      nb.power = Math.min(1, Math.max(0, (S.e - 0.5) / 0.3));
       nb.tick(t);
-      pivot.position.y = -0.1 - S.e * 0.3;
-      pivot.rotation.y = -0.5 + (reduced ? 0 : Math.sin(t * 0.25) * 0.12) + px * 0.12;
+      pivot.position.y = -0.3 + S.e * 0.06;
+      pivot.rotation.y = -0.85 + S.e * 0.35 + (reduced ? 0 : Math.sin(t * 0.25) * 0.12) + px * 0.12;
       camera.position.set(-2.9, 2.7, 6.9);
       camera.lookAt(0, 0.05, 0);
       camera.updateMatrixWorld();
@@ -58,7 +61,7 @@ export function techScene(el, { callouts, pointer, reduced }) {
         it.ly = Math.max(it.y, prev + gap);
         prev = it.ly;
       }
-      const op = Math.min(1, Math.max(0, (S.e - 0.45) / 0.35)).toFixed(3);
+      const op = Math.min(1, Math.max(0, (S.e - 0.6) / 0.3)).toFixed(3);
       for (const it of items) {
         it.node.style.transform = `translate(${it.x.toFixed(1)}px, ${it.y.toFixed(1)}px)`;
         it.node.style.setProperty('--w', `${Math.max(18, labelX - it.x).toFixed(1)}px`);

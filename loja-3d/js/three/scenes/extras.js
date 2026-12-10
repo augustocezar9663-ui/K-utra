@@ -110,9 +110,6 @@ export function detailScene(el, { pointer, reduced }) {
       }
     },
     update(dt, t) {
-      // a tampa metálica "respira": sobe e mostra o die de silício, depois assenta
-      const e = reduced ? 0.4 : 0.22 + 0.2 * Math.sin(t * 0.55);
-      cpu.asm.set(1, e);
       obj.rotation.set(0.12 + Math.sin(t * 0.3) * 0.05, -0.65 + Math.sin(t * 0.22) * 0.12 + pointer.x * 0.1, 0);
       camera.position.copy(dir).multiplyScalar(dist).add(target);
       camera.lookAt(target);

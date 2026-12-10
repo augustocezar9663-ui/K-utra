@@ -145,18 +145,18 @@ export function buildPhone() {
   asm.add(front, { fly: [-0.6, 2.9, 1.1], spin: [0.5, 0.8, -0.2], layer: [0, 0, 0.56], delay: 0.72 });
 
   // brilho da tela no ambiente (aparece quando liga)
-  const halo = glow(0x6f7dff, 2.4, 0);
+  const halo = glow(0x6f7dff, 2.4, 0, { back: 0.34 });
   halo.position.z = -0.1;
   root.add(halo);
 
   asm.set(1, 0);
   ready(root);
-  return {
+  const api = {
     root, asm, radius: 1.0,
+    power: null, // 0..1 liga a tela por fora; null: acende quando o vidro frontal encaixa
     anchors: { back: anchor(back, -GW / 2, 0, 0), screen: anchor(display, GW / 2, 0, 0) },
     tick(t) {
-      // a tela "acende" quando o vidro frontal encaixa
-      const on = Math.min(1, Math.max(0, (asm.a - 0.9) / 0.1));
+      const on = api.power ?? Math.min(1, Math.max(0, (asm.a - 0.9) / 0.1));
       scrMat.emissiveIntensity = 1.15 * on * on;
       halo.material.opacity = 0.16 * on * (1 - asm.e);
     },
@@ -167,4 +167,5 @@ export function buildPhone() {
       back: { pos: [1.35, 0.85, 2.0], look: [-0.15, 0.45, 0], fov: 30 },
     },
   };
+  return api;
 }

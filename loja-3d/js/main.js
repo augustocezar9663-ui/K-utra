@@ -8,7 +8,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-if (!finePointer) { const h = $('.lineup .hint'); if (h) h.textContent = 'Toque em um produto para ver a montagem'; }
+if (!finePointer) { const h = $('.lineup .hint'); if (h) h.textContent = 'Toque em um produto para ver em 360°'; }
 const pointer = { x: 0, y: 0 };
 const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
 const timeout = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -29,7 +29,7 @@ progress(8, 'Carregando fontes');
 // ---------- conteúdo da loja (js/config.js) -------------------------------------------------
 const lineup = PRODUCTS.filter((p) => p.id !== 'pc'); // o PC gamer tem o filme próprio
 $('.cards').innerHTML = lineup.map((p) => `
-  <article class="card" tabindex="0" role="button" data-id="${p.id}" data-cursor="Montar" aria-label="Ver montagem 3D: ${esc(p.name)}">
+  <article class="card" tabindex="0" role="button" data-id="${p.id}" data-cursor="Ver 360°" aria-label="Ver em 3D: ${esc(p.name)}">
     <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
     <h3>${esc(p.name)}</h3>
     <p class="cat">${esc(p.cat)}</p>
@@ -248,22 +248,26 @@ async function boot3D() {
 
   const hero = stage.add(heroScene($('[data-view=hero]'), opts));
   stage.add(ex.waveScene($('[data-view=wave]')));
-  progress(46, 'Montando a vista explodida');
+  progress(46, 'Criando as cenas');
   await nextFrame();
   const tech = stage.add(techScene($('[data-view=tech]'), { ...opts, callouts: $$('.callout') }));
   stage.add(ex.detailScene($('[data-view=detail]'), opts));
-  progress(58, 'Montando os produtos');
+  progress(58, 'Carregando os produtos');
   await nextFrame();
   for (const card of $$('.card')) {
     stage.add(cardScene(card.querySelector('.card-view'), card, builders[card.dataset.id](), opts));
     await nextFrame();
   }
   stage.add(ex.smokeScene($('[data-view=smoke]')));
-  progress(74, 'Montando o PC gamer');
+  progress(74, 'Preparando o PC gamer');
   await nextFrame();
   const film = stage.add(filmScene($('[data-view=film]'), {
     reduced,
-    ui: { s1: $('.film-step.s1'), s2: $('.film-step.s2'), s3: $('.film-step.s3'), title: $('.film-title'), shade: $('.film-shade'), bar: $('.film-progress i'), chapters: $$('.film-chapters li') },
+    ui: {
+      s1: $('.film-step.s1'), s2: $('.film-step.s2'), s3: $('.film-step.s3'), title: $('.film-title'), shade: $('.film-shade'), bar: $('.film-progress i'),
+      hud: $('.td-hud'), num: $('.td-count b'), stepTitle: $('.td-title'), stepDesc: $('.td-desc'), stepBar: $('.td-bar i'),
+      steps: $('.td-steps'), stepItems: $$('.td-steps li'), labels: $('.td-labels'),
+    },
   }));
   stage.add(globeScene($('[data-view=globe]'), opts));
   const viewer = stage.add(viewerScene($('[data-view=viewer]'), { builders, reduced, onReveal: revealName }));
@@ -284,12 +288,12 @@ async function boot3D() {
   });
   if (!reduced) {
     ScrollTrigger.create({
-      trigger: '.film', start: 'top top', end: () => `+=${innerHeight * 4.8}`, pin: '.film-pin', scrub: true,
+      trigger: '.film', start: 'top top', end: () => `+=${innerHeight * 10}`, pin: '.film-pin', scrub: true,
       anticipatePin: 1, invalidateOnRefresh: true,
       onUpdate: (s) => { film.state.target = s.progress; },
     });
   } else {
-    film.state.target = film.state.p = 0.95;
+    film.state.target = film.state.p = 0.985;
   }
 
   let last = performance.now();
@@ -334,7 +338,7 @@ function setupViewer(stage, viewer) {
       a.innerHTML = `<span>${esc(label)}</span><i class="arr">↗</i>`;
       return a;
     }));
-    $('[data-act=explode]').setAttribute('aria-pressed', 'false');
+    $('[data-act=teardown]').hidden = id !== 'pc'; // o PC tem a desmontagem no filme da página
     box.classList.add('open');
     box.setAttribute('aria-hidden', 'false');
     document.body.classList.add('viewer-open');
@@ -369,7 +373,10 @@ function setupViewer(stage, viewer) {
     setTimeout(() => scrollTo('#lojas'), 120);
   });
   $('[data-act=replay]').addEventListener('click', () => viewer.replay());
-  $('[data-act=explode]').addEventListener('click', (e) => e.currentTarget.setAttribute('aria-pressed', String(viewer.toggleExplode())));
+  $('[data-act=teardown]').addEventListener('click', () => {
+    close();
+    setTimeout(() => scrollTo('#montagem'), 120);
+  });
   // mantém o foco dentro do diálogo
   box.addEventListener('keydown', (e) => {
     if (e.key !== 'Tab') return;

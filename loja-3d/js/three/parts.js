@@ -208,7 +208,7 @@ export function dimmSlot(len, { latch } = {}) {
   const g = new THREE.Group();
   g.add(mesh(rbox(0.024, len, 0.032, 0.005, 1), M.blackMatte, 0, 0, 0.016));
   g.add(mesh(rbox(0.007, len * 0.96, 0.004, 0.001, 1), M.black, 0, 0, 0.0325));
-  for (const s of [-1, 1]) g.add(mesh(rbox(0.026, 0.03, 0.05, 0.006, 1), latch || M.whiteMatte, 0, s * (len / 2 + 0.012), 0.025));
+  if (latch !== false) for (const s of [-1, 1]) g.add(mesh(rbox(0.026, 0.03, 0.05, 0.006, 1), latch || M.whiteMatte, 0, s * (len / 2 + 0.012), 0.025));
   return g;
 }
 // slot PCIe x16 com blindagem de aço e trava

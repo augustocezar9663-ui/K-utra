@@ -67,18 +67,29 @@ export function motherboard(rgb) {
   const g = new THREE.Group();
   const B = 0.015;
   g.add(mesh(rbox(1.16, 1.42, 0.03, 0.01, 2), M.pcb));
-  // furos de fixação (anel estanhado + parafuso)
+  // furos de fixação (anel estanhado + parafuso). Peças móveis ficam fora da junção de malhas
+  // (userData.live): os parafusos giram e saem, a alavanca e a moldura do soquete abrem,
+  // as travas das memórias destravam.
+  const live = new THREE.Group();
+  live.userData.live = true;
+  g.add(live);
+  g.userData.screws = [];
   for (const [x, y] of [[-0.2, 0.69], [0.06, 0.69], [0.5, 0.69], [-0.535, 0.05], [0.11, 0.05], [0.535, 0.05], [-0.535, -0.685], [0.13, -0.685], [0.535, -0.685]]) {
     put(g, mesh(cyl(0.017, 0.017, 0.0016, 24), M.nickel), x, y, B + 0.0008, Math.PI / 2);
-    put(g, screw(0.011), x, y, B + 0.0016);
+    g.userData.screws.push(put(live, screw(0.011), x, y, B + 0.0016));
   }
 
   // soquete: base plástica, moldura de aço com a janela do processador, alavanca e dobradiça
   put(g, mesh(rbox(0.25, 0.27, 0.008, 0.003, 1), M.blackMatte), -0.12, 0.31, B + 0.004);
-  put(g, mesh(plate('ilm', 0.27, 0.29, 0.012, 0.012, [[0.212, 0.212, 0.006]], 0.002), M.steel), -0.12, 0.31, B + 0.007);
-  put(g, mesh(tube([[-0.262, 0.452, B + 0.009], [-0.262, 0.21, B + 0.009], [-0.265, 0.178, B + 0.01], [-0.292, 0.168, B + 0.012]], 0.0032, { seg: 28, rs: 6 }), M.steel));
-  put(g, mesh(rbox(0.026, 0.012, 0.012, 0.004, 1), M.blackGloss), -0.3, 0.168, B + 0.012);
+  const ilm = put(live, new THREE.Group(), -0.12, 0.455, B + 0.007);
+  put(ilm, mesh(plate('ilm', 0.27, 0.29, 0.012, 0.012, [[0.212, 0.212, 0.006]], 0.002), M.steel), 0, -0.145, 0);
+  const lever = put(live, new THREE.Group(), -0.262, 0, B + 0.009);
+  lever.add(mesh(tube([[0, 0.452, 0], [0, 0.21, 0], [-0.003, 0.178, 0.001], [-0.03, 0.168, 0.003]], 0.0032, { seg: 28, rs: 6 }), M.steel));
+  put(lever, mesh(rbox(0.026, 0.012, 0.012, 0.004, 1), M.blackGloss), -0.038, 0.168, 0.003);
   put(g, mesh(rbox(0.024, 0.018, 0.012, 0.003, 1), M.steel), -0.262, 0.458, B + 0.007);
+  put(g, mesh(rbox(0.014, 0.02, 0.008, 0.002, 1), M.steel), -0.3, 0.168, B + 0.004); // gancho da alavanca
+  g.userData.ilm = ilm;
+  g.userData.lever = lever;
 
   // VRM: dissipadores aletados, bobinas e capacitores sólidos
   put(g, mesh(finnedGeometry(0.46, 0.1, 0.085, { fins: 9 }), M.gunmetal), -0.12, 0.57, B);
@@ -96,7 +107,16 @@ export function motherboard(rgb) {
   ioPorts(g, B);
 
   // memória, alimentação, slots PCIe, M.2, chipset, SATA e conectores internos
-  for (const x of [0.16, 0.2, 0.24, 0.28]) put(g, dimmSlot(0.66, { latch: M.graphite }), x, 0.31, B);
+  g.userData.latches = {};
+  for (const x of [0.16, 0.2, 0.24, 0.28]) {
+    put(g, dimmSlot(0.66, { latch: false }), x, 0.31, B);
+    g.userData.latches[x] = [-1, 1].map((sy) => {
+      const l = put(live, new THREE.Group(), x, 0.31 + sy * 0.342, B);
+      put(l, mesh(rbox(0.026, 0.03, 0.05, 0.006, 1), M.graphite), 0, sy * 0.004, 0.025);
+      l.userData.side = sy;
+      return l;
+    });
+  }
   put(g, header(2, 12, 0.0168), 0.525, 0.2, B); // 24 pinos
   for (let i = 0; i < 4; i++) put(g, mesh(box(0.012, 0.007, 0.004), M.whiteGloss), 0.45, 0.42 + i * 0.024, B + 0.002); // LEDs de diagnóstico
   put(g, header(4, 1, 0.0118, { mat: M.whiteMatte }), 0.1, 0.645, B); // CPU_FAN
@@ -192,15 +212,27 @@ export function towerCooler(cover, zBase, zBoard) {
   const g = new THREE.Group();
   put(g, mesh(rbox(0.17, 0.17, 0.012, 0.004, 1), M.nickel), 0, 0, zBase + 0.006);
   put(g, mesh(rbox(0.15, 0.13, 0.03, 0.006, 2), M.copper), 0, 0, zBase + 0.027);
-  // barra de fixação com parafusos de mola
-  const zb = zBase + 0.052;
-  put(g, mesh(rbox(0.05, 0.36, 0.01, 0.004, 1), M.steel), 0, 0, zb);
-  for (const y of [-0.155, 0.155]) {
-    put(g, mesh(cyl(0.006, 0.006, zb - zBoard, 12), M.gold), 0, y, (zb + zBoard) / 2, Math.PI / 2);
-    put(g, mesh(spring(0.009, zb - zBoard - 0.012, 6, 0.0016), M.steel), 0, y, zBoard + 0.006);
-    put(g, mesh(cyl(0.012, 0.012, 0.012, 24), M.steel), 0, y, zb + 0.011, Math.PI / 2);
-    put(g, mesh(box(0.016, 0.003, 0.002), M.black), 0, y, zb + 0.0175);
+  // barra de fixação com parafusos de mola cativos (a mola fica entre a barra e a cabeça);
+  // os espaçadores dourados são da placa-mãe e ficam nela quando o cooler sai
+  const zb = zBase + 0.052, HS = 0.016;
+  put(g, mesh(rbox(0.05, 0.42, 0.01, 0.004, 1), M.steel), 0, 0, zb);
+  const standoffs = new THREE.Group();
+  const live = new THREE.Group();
+  live.userData.live = true;
+  g.add(live);
+  g.userData.springScrews = [];
+  for (const y of [-0.195, 0.195]) { // fora da moldura do soquete: ela abre sem bater
+    put(standoffs, mesh(cyl(0.006, 0.006, zb - zBoard - 0.005, 12), M.gold), 0, y, (zb - 0.005 + zBoard) / 2, Math.PI / 2);
+    put(standoffs, mesh(cyl(0.0085, 0.0085, 0.004, 6), M.gold), 0, y, zBoard + 0.002, Math.PI / 2);
+    const spr = put(live, mesh(spring(0.0085, HS, 5, 0.0014), M.steel), 0, y, zb + 0.005);
+    const head = put(live, new THREE.Group(), 0, y, zb + 0.005 + HS);
+    put(head, mesh(cyl(0.012, 0.012, 0.01, 24), M.steel), 0, 0, 0.005, Math.PI / 2);
+    put(head, mesh(box(0.016, 0.003, 0.002), M.black), 0, 0, 0.0105);
+    // haste: passa por dentro da mola e da barra e rosqueia no espaçador (aparece quando o cooler sai)
+    put(head, mesh(cyl(0.0038, 0.0038, HS + 0.026, 10), M.steel), 0, 0, -(HS + 0.026) / 2, Math.PI / 2);
+    g.userData.springScrews.push({ head, spring: spr, length: HS });
   }
+  g.userData.standoffs = standoffs;
   // 4 heat pipes em U: atravessam a base e sobem pelos dois lados da torre
   const zTop = 0.252;
   for (const [xb, xt, Y] of [[-0.06, -0.035, 0.21], [-0.02, -0.035, 0.07], [0.02, 0.035, 0.07], [0.06, 0.035, 0.21]]) {

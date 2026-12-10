@@ -1,5 +1,5 @@
-// VISUALIZADOR — abre um produto em tela cheia e roda o "filme" do vídeo:
-// 1) peças voam e se encaixam  2) close no detalhe  3) giro para mostrar o verso
+// VISUALIZADOR — abre um produto em tela cheia (sempre montado) e roda uma apresentação:
+// 1) o produto sobe girando até o lugar  2) close no detalhe  3) giro para mostrar o verso
 // 4) recuo para a pose de catálogo + nome revelado  5) o usuário gira com o dedo/mouse.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -18,7 +18,7 @@ export function viewerScene(el, { builders, reduced, onReveal }) {
 
   const cache = new Map();
   let model = null, tl = null, mode = 'film', revealed = false;
-  const S = { a: 1, e: 0, cam: 0, spin: 0, explode: 0 };
+  const S = { show: 1, cam: 0, spin: 0 };
   const pos = new THREE.Vector3(), look = new THREE.Vector3();
   let keys = null;
 
@@ -67,21 +67,21 @@ export function viewerScene(el, { builders, reduced, onReveal }) {
     mode = 'film';
     controls.enabled = false;
     controls.autoRotate = false;
-    Object.assign(S, { a: reduced ? 1 : 0, cam: reduced ? 1 : 0, spin: 0 });
+    Object.assign(S, { show: reduced ? 1 : 0, cam: reduced ? 1 : 0, spin: 0 });
     revealed = false;
     onReveal?.(false);
     if (reduced) return finish();
     // a linha do tempo anda pelo relógio da cena (dt limitado em update), não pelo
     // relógio de parede: se um quadro travar, o filme pausa em vez de pular cenas.
     tl = window.gsap.timeline({ paused: true, onComplete: finish });
-    tl.to(S, { a: 1, duration: 2.6, ease: 'power2.inOut' }, 0)
-      .to(S, { cam: 0.36, duration: 2.6, ease: 'power1.inOut' }, 0)
-      .to(S, { cam: 0.6, duration: 1.8, ease: 'power2.inOut' }, 2.6)
-      .to(S, { cam: 0.88, duration: 1.6, ease: 'power2.inOut' }, 4.4)
-      .to(S, { spin: Math.PI, duration: 1.6, ease: 'power2.inOut' }, 4.4)
-      .to(S, { cam: 1, duration: 1.5, ease: 'power3.inOut' }, 6.1)
-      .to(S, { spin: Math.PI * 2, duration: 1.5, ease: 'power3.inOut' }, 6.1)
-      .add(reveal, 6.7);
+    tl.to(S, { show: 1, duration: 1.9, ease: 'power3.out' }, 0)
+      .to(S, { cam: 0.36, duration: 2.4, ease: 'power1.inOut' }, 0)
+      .to(S, { cam: 0.6, duration: 1.8, ease: 'power2.inOut' }, 2.4)
+      .to(S, { cam: 0.88, duration: 1.6, ease: 'power2.inOut' }, 4.2)
+      .to(S, { spin: Math.PI, duration: 1.6, ease: 'power2.inOut' }, 4.2)
+      .to(S, { cam: 1, duration: 1.5, ease: 'power3.inOut' }, 5.9)
+      .to(S, { spin: Math.PI * 2, duration: 1.5, ease: 'power3.inOut' }, 5.9)
+      .add(reveal, 6.5);
   }
   function reveal() {
     if (revealed) return;
@@ -95,7 +95,7 @@ export function viewerScene(el, { builders, reduced, onReveal }) {
   function finish() {
     mode = 'free';
     tl?.kill(); tl = null;
-    S.a = 1; S.cam = 1; S.spin = 0;
+    S.show = 1; S.cam = 1; S.spin = 0;
     reveal();
     sampleShots(keys, 1, pos, look);
     camera.position.copy(pos);
@@ -109,9 +109,8 @@ export function viewerScene(el, { builders, reduced, onReveal }) {
     el, scene, camera, enabled: false,
     // monta todos os modelos de antemão (para o pré-aquecimento de shaders/texturas)
     prepare(ids) { return ids.map((id) => [get(id).root, view]); },
-    open(id) { load(id); S.explode = 0; S.e = 0; play(); },
+    open(id) { load(id); play(); },
     replay() { play(); },
-    toggleExplode() { S.explode = S.explode ? 0 : 1; return !!S.explode; },
     close() { tl?.kill(); tl = null; controls.enabled = false; },
     resize(w, h) {
       const a = w / h;
@@ -120,10 +119,11 @@ export function viewerScene(el, { builders, reduced, onReveal }) {
     update(dt, t) {
       if (!model) return;
       if (tl && mode === 'film') tl.time(tl.time() + dt);
-      S.e += (S.explode - S.e) * (1 - Math.exp(-5 * dt));
-      model.asm.set(S.a, S.e);
       model.tick(t);
-      pivot.rotation.y = S.spin;
+      const k = 1 - S.show;
+      pivot.rotation.y = S.spin - k * 2.4;
+      pivot.position.y = -k * fit * 0.55;
+      pivot.scale.setScalar(0.84 + 0.16 * S.show);
       if (mode === 'film') {
         sampleShots(keys, S.cam, pos, look);
         camera.position.copy(pos);

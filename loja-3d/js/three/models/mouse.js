@@ -176,7 +176,7 @@ export function buildMouse() {
   asm.add(sides, { fly: [-2.6, 0.4, 0.4], spin: [0, -0.8, 0], layer: [-0.34, 0.04, 0], delay: 0.78 });
 
   // brilho RGB debaixo do mouse
-  const under = glow(0x6d5cff, 1.9, 0.0);
+  const under = glow(0x6d5cff, 1.9, 0.0, { back: 0.25 });
   under.position.set(0, 0.03, 0);
   body.add(under);
 

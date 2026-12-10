@@ -32,7 +32,7 @@ const LINK = {
   cadeiras: `${SITE}/escrit-rio-vinik`,
 };
 
-// Produtos com modelo 3D (ilustrativos, sem marca): montam, desmontam e abrem no visualizador
+// Produtos com modelo 3D (ilustrativos, sem marca): giram nos cards e abrem no visualizador
 export const PRODUCTS = [
   {
     id: 'phone', name: 'Smartphone', cat: 'iPhones e celulares', tag: 'Celulares',

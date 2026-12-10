@@ -2,31 +2,23 @@
 // processador, cooler torre com heat pipes de cobre, memórias RGB, placa de vídeo na vertical
 // com três ventoinhas, fonte escondida na carenagem, ventoinhas RGB e cabos com malha branca.
 // Frente em +x, vidro lateral em +z (lado da câmera), traseira em -x.
-// As peças detalhadas estão em pc-parts.js; aqui ficam o gabinete, a montagem e a animação.
+// As peças detalhadas estão em pc-parts.js, os cabos em pc-cables.js e a desmontagem em
+// pc-teardown.js; aqui ficam o gabinete, a posição de cada peça e o "liga/desliga".
 import * as THREE from 'three';
 import { materials, rbox, cyl, mesh, torus, glow, decal, lathe, rgbMaterial, setRGB, syncRGB, ready, bake } from '../materials.js';
 import { fan, screw } from '../parts.js';
 import { ihsTexture, labelTexture, weaveNormal, padsTexture, rainbowTexture, perforated } from '../textures.js';
 import { Assembly, anchor } from '../assembly.js';
 import { motherboard, cpuPackage, cpuSubMaterial, towerCooler, ramStick, gpuBody, GPU_FANS, powerSupply, plate, hexField, box, put, plastic } from './pc-parts.js';
+import { SleevedCable } from './pc-cables.js';
+import { buildTeardown, FLOOR } from './pc-teardown.js';
 
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
-
-// fios de cabo com malha: n tubos lado a lado seguindo pontos de controle
-function cable(points, n, step, axis, mat, r = 0.0075) {
-  const g = new THREE.Group();
-  for (let i = 0; i < n; i++) {
-    const off = new THREE.Vector3(...axis).multiplyScalar((i - (n - 1) / 2) * step);
-    const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p).add(off)), false, 'centripetal');
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 48, r, 8), mat));
-  }
-  return g;
-}
 
 export function buildPC() {
   const M = materials();
   const root = new THREE.Group();
-  const asm = new Assembly();
+  const asm = new Assembly(); // o PC não "voa" montado: ele é desmontado de verdade (pc-teardown.js)
   const pc = new THREE.Group();
   root.add(pc);
   const rgb = rgbMaterial();
@@ -47,7 +39,14 @@ export function buildPC() {
     rotors.push(f.rotor);
     return f.group;
   };
-  const part = (g, opts) => { bake(g); pc.add(g); asm.add(g, opts); return g; };
+  const part = (g) => { bake(g); pc.add(g); return g; };
+  // parafusos soltos: ficam no espaço do gabinete (saem antes da peça que prendem e vão
+  // para a bandeja magnética na bancada)
+  // (com a haste rosqueada, que fica escondida dentro do furo enquanto o parafuso está preso)
+  const loose = (g, x, y, z, rx = 0, ry = 0, r = 0.0055, len = 0.024) => {
+    put(g, mesh(cyl(r, r * 0.8, len, 12), M.steel), 0, 0, -len / 2, Math.PI / 2);
+    g.position.set(x, y, z); g.rotation.set(rx, ry, 0); pc.add(g); return g;
+  };
 
   // ---- gabinete -------------------------------------------------------------------------------
   const bottom = new THREE.Group();
@@ -57,7 +56,7 @@ export function buildPC() {
     bottom.add(mesh(foot, M.rubber, fx, -1.15, fz));
     put(bottom, mesh(torus(0.079, 0.005, 8, 48), M.chrome), fx, -1.162, fz, Math.PI / 2);
   }
-  part(bottom, { fly: [0, -3.4, 0.6], spin: [0.4, 0.6, 0], layer: [0, -0.4, 0], delay: 0 });
+  part(bottom);
 
   const tray = new THREE.Group();
   tray.add(mesh(rbox(2.0, 2.2, 0.03, 0.01, 2), paintIn, 0, 0, -0.515));
@@ -65,7 +64,7 @@ export function buildPC() {
     tray.add(mesh(rbox(gw, gh, 0.012, 0.022, 2), M.rubber, gx, gy, -0.497));
     tray.add(mesh(box(gw > gh ? gw * 0.8 : 0.004, gw > gh ? 0.004 : gh * 0.85, 0.002), M.black, gx, gy, -0.4905));
   }
-  part(tray, { fly: [0, 0.2, -3.4], spin: [0, 0.5, 0], layer: [0, 0, -0.32], delay: 0.03 });
+  part(tray);
 
   // traseira: abertura do painel da placa-mãe, grade colmeia da ventoinha, 7 slots horizontais,
   // abertura vertical da placa de vídeo e da fonte (forma no plano zy, girada para o eixo x)
@@ -75,10 +74,13 @@ export function buildPC() {
   put(rear, mesh(plate('rear', 1.0, 2.2, 0.03, 0.012, rearHoles, 0.004), paint), -1.015, 0, 0, 0, -Math.PI / 2);
   const cover = plate('slotcover', 0.31, 0.056, 0.004, 0.004, [0, 1, 2, 3].map((k) => [0.05, 0.012, 0.006, -0.09 + k * 0.06, 0]));
   for (let i = 0; i < 7; i++) put(rear, mesh(cover, paintIn), -1.004, -0.1 - i * 0.075, -0.28, 0, -Math.PI / 2);
-  for (const [sy, sz] of [[-0.72, -0.32], [-0.72, 0.32], [-1.04, -0.32], [-1.04, 0.32]]) put(rear, screw(0.013, M.steel), -1.03, sy, sz, 0, -Math.PI / 2);
-  rear.userData.noCast = true;
+  // trilho do suporte vertical da placa de vídeo (as abas do suporte da placa apoiam nele)
+  put(rear, mesh(rbox(0.034, 0.64, 0.012, 0.003, 1), paintIn), -0.984, -0.3, 0.283);
+  for (const y of [-0.52, -0.08]) put(rear, mesh(cyl(0.0068, 0.0068, 0.002, 16), M.black), -0.982, y, 0.2895, Math.PI / 2);
   rear.traverse((o) => { o.userData.noCast = true; });
-  part(rear, { fly: [-3.4, 0.3, 0], spin: [0, -0.6, 0], layer: [-0.45, 0, 0], delay: 0.06 });
+  part(rear);
+  // os 4 parafusos da fonte, por fora da traseira
+  const psuScrews = [[-0.72, -0.32], [-0.72, 0.32], [-1.04, -0.32], [-1.04, 0.32]].map(([sy, sz]) => loose(screw(0.013, M.steel), -1.03, sy, sz, 0, -Math.PI / 2, 0.007, 0.028));
 
   // tampa superior com filtro de malha fina e painel frontal (liga, USB-A, USB-C, áudio)
   const top = new THREE.Group();
@@ -97,12 +99,12 @@ export function buildPC() {
   put(top, mesh(torus(0.008, 0.003, 8, 24), M.blackGloss), 0.84, 1.15, -0.04, Math.PI / 2);
   put(top, mesh(cyl(0.006, 0.006, 0.002, 16), M.black), 0.84, 1.149, -0.04);
   top.traverse((o) => { o.userData.noCast = true; });
-  part(top, { fly: [0, 3.4, -0.4], spin: [-0.5, 0.3, 0], layer: [0, 0.4, 0], delay: 0.1 });
+  part(top);
 
   // ---- fonte e carenagem -----------------------------------------------------------------------
   const psu = powerSupply();
   psu.position.set(-0.6, -0.88, 0);
-  part(psu, { fly: [-2.6, -1.6, 1.2], spin: [0.3, 0.8, 0], layer: [-0.1, -0.2, 0.12], delay: 0.12 });
+  part(psu);
 
   const shroud = new THREE.Group();
   shroud.add(mesh(rbox(1.72, 0.48, 1.0, 0.02, 3), paintIn, -0.14, -0.86, 0));
@@ -112,35 +114,42 @@ export function buildPC() {
   const lab = decal(0.42, 0.15, labelTexture('850W', { size: 132, weight: 600, sub: '80 PLUS GOLD · FULL MODULAR', color: 'rgba(236,240,245,.85)' }), { transparent: true });
   put(shroud, lab, -0.6, -0.88, 0.5025);
   for (let i = 0; i < 11; i++) shroud.add(mesh(box(0.014, 0.002, 0.34), M.black, 0.24 + i * 0.04, -0.6195, 0.12));
-  part(shroud, { fly: [0.6, -2.4, 2.8], spin: [0.5, 0, 0], layer: [0.3, -0.6, 0.35], delay: 0.18 });
+  part(shroud);
 
-  // ---- placa-mãe --------------------------------------------------------------------------------
+  // ---- placa-mãe (com os espaçadores do cooler) e cooler torre --------------------------------------
   const board = motherboard(rgb);
   board.position.set(-0.38, 0.24, -0.48);
-  part(board, { fly: [0.2, 0.6, 3.4], spin: [0.2, -0.9, 0], layer: [0, 0, -0.12], delay: 0.24 });
-
-  // ---- processador (com pasta térmica: aparece quando o cooler se afasta) -----------------------
-  const cpu = cpuPackage();
-  cpu.position.set(-0.5, 0.55, -0.452);
-  part(cpu, { fly: [0.5, 2.6, 2.0], spin: [1.3, 0.6, 0], layer: [0, 0, 0.16], delay: 0.32 });
-
-  // ---- cooler torre ------------------------------------------------------------------------------
   const cooler = towerCooler(paint, -0.4315, -0.465);
   cooler.position.set(-0.5, 0.55, 0);
-  part(cooler, { fly: [0, 1.4, 3.6], spin: [0.6, 0.6, 0.2], layer: [0, 0, 0.5], delay: 0.4 });
+  const standoffs = cooler.userData.standoffs;
+  standoffs.position.set(-0.12, 0.31, 0.48); // do espaço do cooler para o da placa
+  board.add(standoffs);
+  part(board);
+  // os 9 parafusos da placa saem antes dela: passam para o espaço do gabinete
+  pc.updateMatrixWorld(true);
+  const boardScrews = board.userData.screws.map((s) => {
+    pc.attach(s);
+    return loose(s, s.position.x, s.position.y, s.position.z);
+  });
+
+  // ---- processador (com pasta térmica: aparece quando o cooler sai) --------------------------------
+  const cpu = cpuPackage();
+  cpu.position.set(-0.5, 0.55, -0.452);
+  part(cpu);
+
+  part(cooler);
   const cfan = makeFan(0.56);
   cfan.position.set(-0.37, 0.55, -0.01);
   cfan.rotation.y = Math.PI / 2;
   addHalo(cfan, 0x7d8bff, 0.8, 0.16, 0, 0, 0.06);
   pc.add(cfan);
-  asm.add(cfan, { fly: [2.8, 0.8, 1.6], spin: [0, 0, 3], layer: [0.32, 0, 0.5], delay: 0.47 });
 
   // ---- memórias RGB ---------------------------------------------------------------------------------
   const rams = [];
-  for (const [i, x] of [[0, -0.18], [1, -0.1]]) {
+  for (const x of [-0.18, -0.1]) {
     const ram = ramStick(rgb);
     ram.position.set(x, 0.55, -0.45);
-    rams.push(part(ram, { fly: [0.6, 2.8, 0.8], spin: [0, 0, 0.9], layer: [0.05 * i, 0.06, 0.3 + i * 0.05], delay: 0.52 + i * 0.04 }));
+    rams.push(part(ram));
   }
 
   // ---- placa de vídeo (montagem vertical, ventoinhas para o vidro) ----------------------------------
@@ -151,43 +160,61 @@ export function buildPC() {
   for (const x of GPU_FANS) { const f = makeFan(0.43, { depth: 0.05, square: false, blades: 11, sweep: 0.7, arms: 3 }); f.position.set(x, 0, 0.068); gfans.add(f); }
   addHalo(gfans, 0x9a6bff, 1.7, 0.16, 0, 0, 0.16);
   gpu.add(gfans);
-  part(gpu, { fly: [0, -1.4, 3.8], spin: [0.5, 0.9, 0], layer: [0, -0.12, 0.42], delay: 0.6 });
-  asm.add(gfans, { fly: [0, 0.4, 2.4], spin: [0, 0, 2], layer: [0, 0, 0.32], delay: 0.68 });
+  // abas do suporte presas ao suporte vertical do gabinete por dois parafusos de dedo
+  // (as abas saem do suporte para fora da carenagem, para os parafusos ficarem à vista)
+  for (const y of [-0.22, 0.22]) put(gpu, mesh(rbox(0.04, 0.05, 0.004, 0.003, 1), M.steel), -0.76, y, 0.052);
+  part(gpu);
+  const thumb = () => {
+    const g = new THREE.Group();
+    put(g, mesh(cyl(0.0165, 0.0165, 0.014, 24), M.steel), 0, 0, 0.007, Math.PI / 2);
+    put(g, mesh(cyl(0.014, 0.0165, 0.004, 24), M.steel), 0, 0, 0.016, Math.PI / 2);
+    put(g, mesh(box(0.021, 0.0036, 0.003), M.black), 0, 0, 0.0175);
+    return g;
+  };
+  const gpuScrews = [-0.22, 0.22].map((y) => loose(thumb(), -0.22 - 0.76, -0.3 + y, 0.24 + 0.054, 0, 0, 0.0072, 0.03));
 
   // ---- ventoinhas da frente e traseira ------------------------------------------------------------
   const front = [];
-  [0.64, 0.05, -0.54].forEach((y, i) => {
+  [0.64, 0.05, -0.54].forEach((y) => {
     const f = makeFan(0.56, { screws: M.steel });
     f.position.set(0.92, y, 0);
     f.rotation.y = Math.PI / 2;
     addHalo(f, 0x5f7dff, 0.9, 0.18, 0, 0, 0.08);
     pc.add(f);
     front.push(f);
-    asm.add(f, { fly: [3.4, 0.6 - i * 0.4, 0.8], spin: [0, 1.4, 0], layer: [0.55, 0, 0], delay: 0.7 + i * 0.04 });
   });
   const rfan = makeFan(0.56, { screws: M.steel });
   rfan.position.set(-0.93, 0.55, 0.02);
   rfan.rotation.y = Math.PI / 2;
   pc.add(rfan);
-  asm.add(rfan, { fly: [-3.2, 0.5, 0.6], spin: [0, -1.2, 0], layer: [-0.42, 0, 0], delay: 0.64 });
 
-  // ---- cabos com malha branca, pentes e conectores ------------------------------------------------
+  // ---- cabos com malha branca, conectores e pentes (saem do encaixe e recolhem pelo passa-cabo) ------
   const sleeve = M.whiteMatte.clone();
   sleeve.normalMap = weaveNormal({ threads: 12, repeat: [60, 2] });
   sleeve.normalScale = new THREE.Vector2(0.7, 0.7);
-  const cables = new THREE.Group();
+  const rigid = (...meshes) => { const g = new THREE.Group(); for (const m of meshes) g.add(m); g.userData.live = true; pc.add(g); return g; };
+  const cables = [];
   // 24 pinos: sai do conector em pé, faz a curva e entra no passa-cabo de borracha
-  cables.add(mesh(rbox(0.046, 0.214, 0.03, 0.004, 1), M.blackMatte, 0.145, 0.44, -0.423));
-  cables.add(cable([[0.145, 0.44, -0.41], [0.15, 0.44, -0.33], [0.25, 0.4, -0.3], [0.335, 0.25, -0.4], [0.34, 0.22, -0.5]], 12, 0.0168, [0, 1, 0], sleeve));
-  cables.add(mesh(box(0.024, 0.212, 0.01), M.whiteGloss, 0.147, 0.44, -0.37));
+  const c24 = new SleevedCable({
+    path: [[0.145, 0.44, -0.41], [0.15, 0.44, -0.33], [0.25, 0.4, -0.3], [0.335, 0.25, -0.4], [0.34, 0.22, -0.5], [0.34, 0.2, -0.6], [0.22, 0.12, -0.66], [-0.15, 0.02, -0.69], [-0.7, -0.08, -0.7]],
+    grommet: [0.34, 0.22, -0.5], n: 12, step: 0.0168, axis: [0, 1, 0], radius: 0.0075, mat: sleeve, ref: [0, 1, 0], pull: [0, 0, 0.075],
+  });
+  c24.attach(rigid(mesh(rbox(0.046, 0.214, 0.03, 0.004, 1), M.blackMatte, 0.145, 0.44, -0.423), mesh(rbox(0.01, 0.026, 0.024, 0.003, 1), M.blackMatte, 0.172, 0.44, -0.42)), 0);
+  c24.attach(rigid(mesh(box(0.024, 0.212, 0.01), M.whiteGloss, 0.147, 0.44, -0.37)), 0.04);
   // placa de vídeo (16 pinos)
-  cables.add(mesh(rbox(0.098, 0.036, 0.042, 0.004, 1), M.blackMatte, 0.13, 0.008, 0.18));
-  cables.add(cable([[0.13, 0.026, 0.18], [0.13, 0.1, 0.17], [0.22, 0.12, 0.0], [0.33, 0.0, -0.3], [0.34, -0.18, -0.5]], 12, 0.0062, [1, 0, 0], sleeve, 0.0036));
-  cables.add(mesh(box(0.086, 0.01, 0.022), M.whiteGloss, 0.13, 0.07, 0.178));
+  const c16 = new SleevedCable({
+    path: [[0.13, 0.026, 0.18], [0.13, 0.1, 0.17], [0.22, 0.12, 0.0], [0.33, 0.0, -0.3], [0.34, -0.18, -0.5], [0.34, -0.24, -0.6], [0.3, -0.5, -0.66], [0.26, -0.95, -0.7]],
+    grommet: [0.34, -0.18, -0.5], n: 12, step: 0.0062, axis: [1, 0, 0], radius: 0.0036, mat: M.whiteMatte, ref: [1, 0, 0], pull: [0, 0.06, 0],
+  });
+  c16.attach(rigid(mesh(rbox(0.098, 0.036, 0.042, 0.004, 1), M.blackMatte, 0.13, 0.008, 0.18)), 0);
+  c16.attach(rigid(mesh(box(0.086, 0.01, 0.022), M.whiteGloss, 0.13, 0.07, 0.178)), 0.044);
   // EPS do processador: sobe pelo canto e entra atrás da bandeja
-  cables.add(mesh(rbox(0.09, 0.05, 0.03, 0.004, 1), M.blackMatte, -0.765, 0.902, -0.418));
-  cables.add(cable([[-0.765, 0.9, -0.403], [-0.765, 0.94, -0.38], [-0.765, 1.02, -0.4], [-0.765, 1.04, -0.5]], 8, 0.0105, [1, 0, 0], sleeve, 0.0052));
-  part(cables, { fly: [0.8, 2.8, 2.2], spin: [0.4, 0, 0.6], layer: [0.2, 0.1, 0.25], delay: 0.78 });
+  const ceps = new SleevedCable({
+    path: [[-0.765, 0.9, -0.403], [-0.765, 0.94, -0.38], [-0.765, 1.02, -0.4], [-0.765, 1.04, -0.5], [-0.765, 1.03, -0.6], [-0.75, 0.85, -0.66], [-0.73, 0.45, -0.7]],
+    grommet: [-0.765, 1.04, -0.5], n: 8, step: 0.0105, axis: [1, 0, 0], radius: 0.0052, mat: sleeve, ref: [1, 0, 0], pull: [0, 0, 0.055],
+  });
+  ceps.attach(rigid(mesh(rbox(0.09, 0.05, 0.03, 0.004, 1), M.blackMatte, -0.765, 0.902, -0.418)), 0);
+  for (const c of [c24, c16, ceps]) { pc.add(c.mesh); cables.push(c); }
 
   // ---- vidros temperados (borda serigrafada preta) ----------------------------------------------
   const shine = M.glassShine.clone();
@@ -206,11 +233,16 @@ export function buildPC() {
   frontGlass.position.set(1.032, 0, 0);
   frontGlass.rotation.y = Math.PI / 2;
   pc.add(frontGlass);
-  asm.add(frontGlass, { fly: [3.8, 0.4, 0.6], spin: [0, 0.6, 0], layer: [1.0, 0, 0], delay: 0.86 });
   const sideGlass = glassPanel(2.06, 2.2, true);
   sideGlass.position.set(0, 0, 0.532);
   pc.add(sideGlass);
-  asm.add(sideGlass, { fly: [0.2, 3.6, 0.9], spin: [0.25, 0, 0], layer: [0, 0, 1.25], delay: 0.92 });
+
+  // ---- bandeja magnética de parafusos (na bancada, à frente do gabinete) -----------------------------
+  const dish = new THREE.Group();
+  dish.add(mesh(lathe([[0, 0], [0.15, 0], [0.158, 0.004], [0.163, 0.03], [0.157, 0.031], [0.148, 0.008], [0, 0.008]], 56), M.graphite));
+  dish.add(mesh(cyl(0.142, 0.142, 0.002, 48), M.blackMatte, 0, 0.009, 0));
+  dish.position.set(0.95, FLOOR, 2.95);
+  pc.add(dish);
 
   // ---- luz que o RGB joga no interior branco --------------------------------------------------
   for (const [c, i, x, y, z] of [[0x5b78ff, 0.22, 0.62, 0.1, 0.1], [0x9b5cff, 0.16, -0.2, -0.25, 0.48]]) {
@@ -222,11 +254,16 @@ export function buildPC() {
   }
 
   pc.position.y = 0.02;
-  asm.set(1, 0);
   ready(root);
-  let last = 0, angle = 0;
+  let last = 0, angle = 0, speed = 0;
+  const parts = {
+    pc, cpu, cooler, coolerFan: cfan, gpu, gpuScrews, rams, board, boardScrews, sideGlass, frontGlass,
+    frontFans: front, rearFan: rfan, psu, psuScrews, shroud, cables, dish,
+  };
+  const td = buildTeardown(parts);
   const api = {
-    root, asm, radius: 1.95, power: null,
+    root, asm, radius: 1.95, power: null, parts,
+    teardown: td,
     anchors: {
       cpu: anchor(cpu, 0, 0, 0.03),
       cooler: anchor(cooler, 0, 0.3, 0.26),
@@ -235,20 +272,22 @@ export function buildPC() {
       fans: anchor(front[0], 0, 0.26, 0.05),
       psu: anchor(psu, 0.3, 0.13, 0.36),
     },
-    parts: { cpu, cooler, coolerFan: cfan, gpu, rams, board, sideGlass, frontGlass },
+    // u: 0 = montado, 1 = todas as peças na bancada
+    setTeardown(u) { td.set(u); },
     tick(t) {
       const dt = Math.min(0.1, Math.max(0, t - last));
       last = t;
-      const on = api.power ?? clamp01((asm.a - 0.93) / 0.07);
+      const on = api.power ?? 1;
       setRGB(rgb, on);
       syncRGB(rgb, root);
       blade.emissiveIntensity = on * 0.22;
       blade.color.setScalar(0.92 - 0.2 * on);
       syncRGB(blade, root);
-      const lit = on * (1 - asm.e * 0.5);
-      for (const h of halos) h.material.opacity = h.userData.o * lit;
-      for (const l of lights) l.intensity = l.userData.i * lit;
-      angle += dt * 7 * on;
+      for (const h of halos) h.material.opacity = h.userData.o * on;
+      for (const l of lights) l.intensity = l.userData.i * on;
+      // as ventoinhas têm inércia: aceleram e param devagar
+      speed += (7 * on - speed) * (1 - Math.exp(-dt * (on > speed / 7 ? 2.2 : 0.9)));
+      angle += dt * speed;
       for (const r of rotors) r.rotation.z = angle * r.userData.dir;
     },
     shots: {
