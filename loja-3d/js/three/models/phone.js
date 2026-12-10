@@ -130,6 +130,9 @@ export function buildPhone() {
   display.position.z = D / 2 - 0.016;
   display.add(mesh(rbox(GW - 0.006, GH - 0.006, 0.01, GR * 0.8, 2), M.blackGloss));
   const scrMat = screenMaterial(phoneScreen());
+  // o painel fica sob o vidro: quem reflete é o vidro, não a tela
+  scrMat.clearcoat = 0;
+  scrMat.specularIntensity = 0.25;
   const scr = mesh(flatRound(GW - 0.044, GH - 0.044, GR - 0.02), scrMat, 0, 0, 0.0052);
   display.add(scr);
   root.add(display);
@@ -138,7 +141,13 @@ export function buildPhone() {
   // ---- vidro frontal (só reflexos) -----------------------------------------------------------
   const front = new THREE.Group();
   front.position.z = D / 2 - 0.004;
-  const fg = mesh(slab(GW - 0.002, GH - 0.002, 0.007, GR, { bevel: 0.003 }), M.glassShine);
+  // uma só interface ar-vidro e reflexo contido: com verniz + reflexo cheio, a faixa de luz
+  // principal do estúdio estourava a tela inteira em branco em certos ângulos do giro.
+  // (envMapIntensity não vale aqui: com scene.environment o three usa environmentIntensity)
+  const frontGlass = M.glassShine.clone();
+  frontGlass.clearcoat = 0;
+  frontGlass.specularIntensity = 0.45;
+  const fg = mesh(slab(GW - 0.002, GH - 0.002, 0.007, GR, { bevel: 0.003 }), frontGlass);
   fg.renderOrder = 4;
   front.add(fg);
   root.add(front);

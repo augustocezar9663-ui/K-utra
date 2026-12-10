@@ -36,13 +36,13 @@ const LINK = {
 export const PRODUCTS = [
   {
     id: 'phone', name: 'Smartphone', cat: 'iPhones e celulares', tag: 'Celulares',
-    desc: 'Do vidro traseiro à tela, camada por camada. Na loja você encontra iPhones e celulares de outras marcas.',
+    desc: 'Tela brilhante, câmeras de alta resolução e bateria para o dia todo. Na loja você encontra iPhones e celulares de outras marcas.',
     parts: ['Vidro traseiro fosco', 'Estrutura metálica', 'Bateria', 'Placa principal', 'Módulo de câmeras', 'Tela', 'Vidro frontal'],
     links: [['Ver iPhones', LINK.iphones], ['Ver celulares', LINK.celulares]],
   },
   {
     id: 'notebook', name: 'Notebook', cat: 'Notebooks', tag: 'Notebooks',
-    desc: 'Carcaça, bateria, placa-mãe, teclado e tela se encaixam em poucos milímetros. Para trabalho, estudos ou lazer.',
+    desc: 'Leve, rápido e com bateria para o dia inteiro, em um corpo de poucos milímetros. Para trabalho, estudos ou lazer.',
     parts: ['Carcaça inferior', 'Bateria', 'Placa-mãe e processador', 'Ventoinhas', 'Teclado e touchpad', 'Tela'],
     links: [['Ver notebooks', LINK.notebooks]],
   },
@@ -54,7 +54,7 @@ export const PRODUCTS = [
   },
   {
     id: 'headset', name: 'Headset gamer', cat: 'Headsets e fones', tag: 'Áudio',
-    desc: 'Arco, conchas, almofadas e microfone. A iluminação acende quando tudo se encaixa.',
+    desc: 'Almofadas macias, microfone e iluminação RGB para longas partidas.',
     parts: ['Arco ajustável', 'Conchas', 'Drivers', 'Almofadas', 'Microfone', 'Iluminação'],
     links: [['Ver headsets', LINK.headsets], ['Ver fones', LINK.fones]],
   },
@@ -66,13 +66,13 @@ export const PRODUCTS = [
   },
   {
     id: 'controller', name: 'Controle', cat: 'Jogos', tag: 'Games',
-    desc: 'Carcaça, placa, botões, analógicos e gatilhos: cada peça de um controle se encaixando.',
+    desc: 'Analógicos precisos, gatilhos responsivos e pegada confortável para jogar por horas.',
     parts: ['Carcaça inferior', 'Placa', 'Motores de vibração', 'Botões e direcional', 'Analógicos', 'Gatilhos', 'Carcaça superior'],
     links: [['Ver jogos', LINK.jogos]],
   },
   {
     id: 'keyboard', name: 'Teclado mecânico', cat: 'Teclados', tag: 'Periféricos',
-    desc: 'Gabinete, placa, switches e teclas — fileira por fileira, com iluminação RGB.',
+    desc: 'Switches mecânicos, teclas firmes e iluminação RGB em cada tecla.',
     parts: ['Gabinete', 'Placa com RGB', 'Placa de montagem', 'Switches', 'Teclas'],
     links: [['Ver teclados', LINK.teclados]],
   },
