@@ -10,8 +10,8 @@ const _v = new THREE.Vector3();
 export function techScene(el, { callouts, pointer, reduced }) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 60);
-  studioLights(scene, { key: 2.4, rim: 4.2, fill: 0.25, blue: 0.8, violet: 0.5, keyPos: [-4, 6, 6], rimPos: [5, 2, -6] });
   const nb = buildNotebook();
+  studioLights(scene, { key: 2.4, rim: 4.2, fill: 0.25, blue: 0.4, violet: 0.25, keyPos: [-4, 6, 6], rimPos: [5, 2, -6], shadow: { size: nb.radius * 1.25 } });
   const pivot = new THREE.Group();
   pivot.add(nb.root);
   scene.add(pivot);

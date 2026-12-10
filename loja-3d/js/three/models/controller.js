@@ -2,8 +2,7 @@
 // placa, motores de vibração, direcional, quatro botões, dois analógicos, botão central
 // com LED, bumpers e gatilhos. Sem logotipos.
 import * as THREE from 'three';
-import { materials, rbox, cyl, mesh, lathe, torus, normalizeUV, glow } from '../materials.js';
-import { noiseNormal } from '../textures.js';
+import { materials, rbox, cyl, mesh, lathe, torus, normalizeUV, glow, ready } from '../materials.js';
 import { Assembly, anchor } from '../assembly.js';
 
 const OUTLINE = [
@@ -34,17 +33,15 @@ export function buildController() {
   const body = new THREE.Group();
   body.position.z = -0.12;
   root.add(body);
-  const TOP = 0.2;
-  // carcaças grandes com UV único: micro textura bem mais fina que a padrão
-  const fineN = noiseNormal({ periods: [32, 64, 128], strength: 2.2, seed: 31, repeat: [14, 14] });
-  const topMat = M.blackMatte.clone(); topMat.normalMap = fineN; topMat.normalScale.set(0.3, 0.3);
-  const botMat = M.graphite.clone(); botMat.normalMap = fineN; botMat.normalScale.set(0.25, 0.25);
+  const TOP = 0.16;
+  // plástico texturizado em cima, grafite acetinado embaixo (micro relevo vem do acabamento triplanar)
+  const topMat = M.blackMatte, botMat = M.graphite;
 
   // ---- carcaça inferior + pegadas --------------------------------------------------------------
   const bottom = new THREE.Group();
-  bottom.add(mesh(shell(0.985, 0.02, 0.07), botMat, 0, -0.09, 0));
+  bottom.add(mesh(shell(0.995, 0.02, 0.07), botMat, 0, -0.04, 0));
   for (const sx of [-1, 1]) {
-    const bulge = mesh(new THREE.SphereGeometry(1, 40, 24), botMat, sx * 0.6, -0.12, 0.4);
+    const bulge = mesh(new THREE.SphereGeometry(1, 40, 24), botMat, sx * 0.6, -0.075, 0.4);
     bulge.scale.set(0.2, 0.16, 0.3);
     bulge.rotation.y = sx * 0.35;
     bottom.add(bulge);
@@ -73,7 +70,7 @@ export function buildController() {
   asm.add(pcb, { fly: [-2.6, 0.4, -0.4], spin: [0.3, -1.6, 0.2], layer: [0, -0.18, 0], delay: 0.26 });
 
   // ---- carcaça superior ------------------------------------------------------------------------
-  const top = mesh(shell(1, 0.03, 0.08), topMat, 0, 0.09, 0);
+  const top = mesh(shell(1, 0.03, 0.08), topMat, 0, 0.05, 0);
   body.add(top);
   asm.add(top, { fly: [0.4, 2.4, -1.2], spin: [-1.0, 0.8, 0.2], layer: [0, 0.24, 0], delay: 0.42 });
 
@@ -129,7 +126,7 @@ export function buildController() {
   // ---- bumpers e gatilhos -------------------------------------------------------------------------
   for (const sx of [-1, 1]) {
     const sh = new THREE.Group();
-    sh.position.set(sx * 0.5, 0.11, -0.38);
+    sh.position.set(sx * 0.5, 0.07, -0.38);
     sh.rotation.y = -sx * 0.28;
     sh.add(mesh(rbox(0.42, 0.07, 0.13, 0.035, 3), M.blackMatte, 0, 0.04, 0));
     const trig = mesh(rbox(0.2, 0.18, 0.2, 0.07, 3), M.graphite, sx * 0.06, -0.08, -0.04);
@@ -140,6 +137,7 @@ export function buildController() {
   }
 
   asm.set(1, 0);
+  ready(root);
   return {
     root, asm, radius: 1.6,
     anchors: { stick: anchor(controls[0], 0, 0.1, 0), buttons: anchor(body, 0.6, 0.24, -0.12) },

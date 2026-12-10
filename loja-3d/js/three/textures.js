@@ -417,3 +417,260 @@ export function padsTexture() {
     return tex(c, { aniso: 8 });
   });
 }
+
+// ---------- acabamentos de superfície ---------------------------------------------------------
+// Um mapa RGBA que repete sem emenda: R,G = inclinação do micro relevo, B = variação de rugosidade.
+// É aplicado pelo shader de materials.js em projeção triplanar no espaço do objeto (densidade
+// igual em qualquer peça, sem depender de UV). Cada tipo imita um processo de fabricação.
+const FINISH = {
+  peel: { h: [[5, 0.55], [9, 0.3], [24, 0.15]], r: [[10, 0.5], [36, 0.5]], s: 16 }, // pintura eletrostática ("casca de laranja")
+  grain: { h: [[24, 0.3], [48, 0.4], [96, 0.3]], r: [[10, 0.5], [36, 0.5]], s: 5 }, // plástico injetado texturizado
+  blast: { h: [[64, 0.5], [128, 0.5]], r: [[14, 0.6], [48, 0.4]], s: 2.4 }, // metal jateado / anodizado
+  satin: { h: [[40, 0.5], [96, 0.5]], r: [[6, 0.5], [20, 0.5]], s: 2.2 }, // quase liso: só tira o aspecto "de computador"
+  rubber: { h: [[16, 0.4], [32, 0.35], [64, 0.25]], r: [[8, 0.5], [24, 0.5]], s: 7 }, // borracha / soft touch
+  leather: { cells: 26, r: [[6, 0.5], [18, 0.5]], s: 2.4 }, // grão de couro
+};
+export function finishTexture(kind) {
+  return once(`finish-${kind}`, () => {
+    const S = 256, f = FINISH[kind] || FINISH.grain;
+    const h = new Float32Array(S * S), rough = new Float32Array(S * S);
+    if (f.cells) {
+      const r = mulberry(77), n = f.cells;
+      const pts = Array.from({ length: n * n }, () => [r(), r()]);
+      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+        const u = x / S * n, v = y / S * n, cx = Math.floor(u), cy = Math.floor(v);
+        let f1 = 9, f2 = 9;
+        for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+          const gx = cx + i, gy = cy + j, p = pts[((gy + n) % n) * n + ((gx + n) % n)];
+          const d = Math.hypot(gx + p[0] - u, gy + p[1] - v);
+          if (d < f1) { f2 = f1; f1 = d; } else if (d < f2) f2 = d;
+        }
+        h[y * S + x] = Math.min(1, (f2 - f1) * 2.2);
+      }
+    } else {
+      f.h.forEach(([p, w], k) => { const n = valueNoise(S, p, 101 + k * 13 + kind.length * 7); for (let i = 0; i < h.length; i++) h[i] += n[i] * w; });
+    }
+    f.r.forEach(([p, w], k) => { const n = valueNoise(S, p, 211 + k * 7 + kind.length * 3); for (let i = 0; i < rough.length; i++) rough[i] += n[i] * w; });
+    const [c, g] = canvas(S);
+    const img = g.createImageData(S, S);
+    const H = (x, y) => h[((y + S) % S) * S + ((x + S) % S)];
+    const cl = (v) => Math.max(-1, Math.min(1, v));
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+      const i = (y * S + x) * 4;
+      img.data[i] = 128 + 127 * cl(-(H(x + 1, y) - H(x - 1, y)) * f.s);
+      img.data[i + 1] = 128 + 127 * cl((H(x, y + 1) - H(x, y - 1)) * f.s);
+      img.data[i + 2] = 255 * Math.max(0, Math.min(1, rough[y * S + x]));
+      img.data[i + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+    return tex(c, { srgb: false, aniso: 8, repeat: [1, 1] });
+  });
+}
+
+// ---------- placa de circuito realista --------------------------------------------------------
+// Máscara de solda preta fosca, trilhas em barramentos com curvas de 45° (levemente em relevo e
+// mais brilhantes), vias prateadas, pads dourados e serigrafia branca. Gera três mapas do mesmo
+// desenho: cor, relevo (normal) e rugosidade/metal (G/B), aplicados em projeção plana (box UV).
+export function pcbMaps(seed = 7, label = 'REV 2.1') {
+  return once(`pcbm${seed}${label}`, () => {
+    const S = 1024, r = mulberry(seed);
+    const [cc, gc] = canvas(S); // cor
+    const [hc, gh] = canvas(S); // relevo
+    const [oc, go] = canvas(S); // G = rugosidade, B = metal
+    gc.fillStyle = '#0a0c0d'; gc.fillRect(0, 0, S, S);
+    gh.fillStyle = '#000'; gh.fillRect(0, 0, S, S);
+    go.fillStyle = 'rgb(0,150,0)'; go.fillRect(0, 0, S, S);
+    const all = [[gc, '#14181a', '#0a0c0d'], [gh, '#787878', '#000'], [go, 'rgb(0,112,0)', 'rgb(0,150,0)']];
+    for (const [g] of all) { g.lineCap = 'butt'; g.lineJoin = 'miter'; }
+    // barramento: n trilhas paralelas (traço largo + traços estreitos alternando cor de trilha e de fundo)
+    const DIRS = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+    const ends = [];
+    for (let b = 0; b < 46; b++) {
+      const n = [1, 2, 3, 4, 4, 6, 8][Math.floor(r() * 7)], tw = 2.6, gw = 3.4;
+      let x = Math.round(r() * S / 16) * 16, y = Math.round(r() * S / 16) * 16, d = Math.floor(r() * 8);
+      const pts = [[x, y]];
+      for (let k = 0, segs = 2 + Math.floor(r() * 4); k < segs; k++) {
+        const len = 30 + r() * 190, [dx, dy] = DIRS[d], l = dx && dy ? len / Math.SQRT2 : len;
+        x += dx * l; y += dy * l; pts.push([x, y]);
+        d = (d + (r() < 0.5 ? 1 : 7)) % 8;
+      }
+      const W = n * tw + (n - 1) * gw;
+      for (const [g, on, off] of all) {
+        let w = W, trace = true;
+        while (w > 0.5) {
+          g.strokeStyle = trace ? on : off; g.lineWidth = w;
+          g.beginPath(); pts.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py))); g.stroke();
+          w -= 2 * (trace ? tw : gw); trace = !trace;
+        }
+      }
+      ends.push(pts[0], pts[pts.length - 1]);
+    }
+    // vias (anel prateado com furo) nas pontas e espalhadas
+    const via = (x, y, rad = 4.2) => {
+      gc.fillStyle = '#8d9297'; gc.beginPath(); gc.arc(x, y, rad, 0, Math.PI * 2); gc.fill();
+      gc.fillStyle = '#050606'; gc.beginPath(); gc.arc(x, y, rad * 0.42, 0, Math.PI * 2); gc.fill();
+      gh.fillStyle = '#9a9a9a'; gh.beginPath(); gh.arc(x, y, rad, 0, Math.PI * 2); gh.fill();
+      go.fillStyle = 'rgb(0,70,255)'; go.beginPath(); go.arc(x, y, rad, 0, Math.PI * 2); go.fill();
+    };
+    for (const [x, y] of ends) via(x, y);
+    for (let i = 0; i < 120; i++) via(r() * S, r() * S, 3.2);
+    // serigrafia: contornos de componentes com o nome ao lado
+    gc.font = `600 13px ${FONT}`;
+    const silk = (x, y, w, h, name) => {
+      for (const [g, col] of [[gc, 'rgba(214,218,222,.82)'], [gh, '#5a5a5a'], [go, 'rgb(0,190,0)']]) {
+        g.strokeStyle = col; g.lineWidth = 2;
+        g.strokeRect(x, y, w, h);
+        g.fillStyle = col; g.beginPath(); g.arc(x - 6, y - 6, 2.5, 0, Math.PI * 2); g.fill();
+      }
+      gc.fillStyle = 'rgba(214,218,222,.82)'; gc.fillText(name, x, y + h + 15);
+      // pads dourados nas pontas (componentes SMD)
+      if (w < 60 && h < 40) for (const px of [x + 2, x + w - 9]) {
+        gc.fillStyle = '#c9a25a'; gc.fillRect(px, y + 2, 7, h - 4);
+        go.fillStyle = 'rgb(0,60,255)'; go.fillRect(px, y + 2, 7, h - 4);
+        gh.fillStyle = '#a0a0a0'; gh.fillRect(px, y + 2, 7, h - 4);
+      }
+    };
+    const pre = ['C', 'R', 'U', 'Q', 'L', 'D', 'FB'];
+    for (let i = 0; i < 64; i++) {
+      const big = r() < 0.2, w = big ? 60 + r() * 90 : 20 + r() * 30, h = big ? 40 + r() * 70 : 12 + r() * 14;
+      silk(r() * (S - w - 30) + 15, r() * (S - h - 40) + 15, w, h, pre[Math.floor(r() * pre.length)] + (100 + Math.floor(r() * 400)));
+    }
+    // pontos de teste dourados
+    for (let i = 0; i < 40; i++) {
+      const x = r() * S, y = r() * S;
+      gc.fillStyle = '#d0aa60'; gc.beginPath(); gc.arc(x, y, 5, 0, Math.PI * 2); gc.fill();
+      go.fillStyle = 'rgb(0,55,255)'; go.beginPath(); go.arc(x, y, 5, 0, Math.PI * 2); go.fill();
+    }
+    gc.fillStyle = 'rgba(230,233,236,.9)'; gc.font = `600 24px ${FONT}`;
+    gc.fillText(`${BRAND.short} ${label}`, 40, S - 34);
+    // relevo → normal
+    const src = gh.getImageData(0, 0, S, S).data, hgt = new Float32Array(S * S);
+    for (let i = 0; i < hgt.length; i++) hgt[i] = src[i * 4] / 255;
+    const map = tex(cc, { aniso: 8 });
+    const normalMap = normalFromHeight(S, hgt, 1.6);
+    const orm = tex(oc, { srgb: false, aniso: 8 });
+    for (const t of [map, normalMap, orm]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; }
+    return { map, normalMap, orm };
+  });
+}
+
+// pasta térmica espalhada pela pressão do cooler (mancha em X com borda irregular)
+export function pasteTexture() {
+  return once('paste', () => {
+    const S = 256, [c, g] = canvas(S), r = mulberry(5), N = 96;
+    const R = Array.from({ length: N }, (_, i) => 0.33 + 0.08 * Math.cos((i / N) * Math.PI * 8) + r() * 0.04);
+    const Rs = R.map((_, i) => (R[(i + N - 1) % N] + R[i] * 2 + R[(i + 1) % N]) / 4);
+    g.beginPath();
+    Rs.forEach((v, i) => { const a = (i / N) * Math.PI * 2, x = S / 2 + Math.cos(a + 0.785) * v * S, y = S / 2 + Math.sin(a + 0.785) * v * S; if (i) g.lineTo(x, y); else g.moveTo(x, y); });
+    g.closePath();
+    const grd = g.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S * 0.42);
+    grd.addColorStop(0, 'rgba(158,162,168,.98)');
+    grd.addColorStop(0.7, 'rgba(142,146,152,.95)');
+    grd.addColorStop(1, 'rgba(120,124,130,.7)');
+    g.fillStyle = grd; g.fill();
+    g.save(); g.clip();
+    for (let i = 0; i < 90; i++) { // marcas da base do cooler ao sair
+      g.strokeStyle = `rgba(${r() > 0.5 ? '255,255,255' : '40,42,46'},${0.04 + r() * 0.08})`;
+      g.lineWidth = 1 + r() * 3;
+      const a = r() * Math.PI * 2, d = r() * S * 0.35;
+      g.beginPath(); g.arc(S / 2, S / 2, d, a, a + 0.3 + r() * 0.8); g.stroke();
+    }
+    g.restore();
+    return tex(c, { aniso: 8 });
+  });
+}
+
+// interior de uma lente de celular vista pelo vidro: anéis dos elementos, brilho do
+// revestimento anti-reflexo e o diafragma ('main' | 'wide' | 'tele' com prisma quadrado)
+export function lensTexture(kind = 'main') {
+  return once(`lens-${kind}`, () => {
+    const S = 512, [c, g] = canvas(S), m = S / 2, TAU = Math.PI * 2;
+    const disc = (r, fill) => { g.fillStyle = fill; g.beginPath(); g.arc(m, m, r * m, 0, TAU); g.fill(); };
+    const ring = (r, w, color, a0 = 0, a1 = TAU) => { g.strokeStyle = color; g.lineWidth = w; g.beginPath(); g.arc(m, m, r * m, a0, a1); g.stroke(); };
+    g.fillStyle = '#000'; g.fillRect(0, 0, S, S);
+    const bg = g.createRadialGradient(m, m, 0, m, m, m);
+    bg.addColorStop(0, '#0a0d17'); bg.addColorStop(0.55, '#040509'); bg.addColorStop(0.9, '#0b0c0f'); bg.addColorStop(1, '#16171a');
+    disc(1, bg);
+    // bordas dos elementos de vidro empilhados
+    const rings = { main: [0.93, 0.8, 0.66, 0.53], wide: [0.94, 0.84, 0.74, 0.62, 0.5], tele: [0.93, 0.78] }[kind];
+    rings.forEach((r, i) => {
+      ring(r, 5 - i * 0.7, `rgba(74,78,88,${0.85 - i * 0.12})`);
+      ring(r - 0.018, 2, 'rgba(0,0,0,.9)');
+      ring(r + 0.012, 1.2, `rgba(150,156,170,${0.25 - i * 0.03})`, -2.2, -0.9);
+    });
+    // revestimento: arcos coloridos que mudam de tom ao redor do elemento
+    g.filter = 'blur(3px)';
+    const tints = ['rgba(128,84,255,.55)', 'rgba(40,190,170,.45)', 'rgba(150,240,110,.35)', 'rgba(255,170,90,.3)'];
+    rings.forEach((r, i) => {
+      for (let k = 0; k < 4; k++) {
+        const a = 0.4 + k * 1.6 + i * 0.7;
+        ring(r - 0.05, 6, tints[(k + i) % 4], a, a + 0.55 + (k % 2) * 0.35);
+      }
+    });
+    g.filter = 'none';
+    if (kind === 'tele') {
+      // janela do prisma: quadrado arredondado com as faces internas
+      const s = 0.46 * m, rr = 0.09 * m;
+      g.save(); g.translate(m, m);
+      g.beginPath();
+      g.moveTo(-s + rr, -s); g.arcTo(s, -s, s, s, rr); g.arcTo(s, s, -s, s, rr); g.arcTo(-s, s, -s, -s, rr); g.arcTo(-s, -s, s, -s, rr); g.closePath();
+      const pg = g.createLinearGradient(-s, -s, s, s);
+      pg.addColorStop(0, '#0d1220'); pg.addColorStop(0.5, '#05060a'); pg.addColorStop(1, '#11131c');
+      g.fillStyle = pg; g.fill();
+      g.strokeStyle = 'rgba(90,96,110,.8)'; g.lineWidth = 4; g.stroke();
+      g.strokeStyle = 'rgba(120,90,255,.25)'; g.lineWidth = 2;
+      g.beginPath(); g.moveTo(-s, -s); g.lineTo(s, s); g.moveTo(-s * 0.4, -s); g.lineTo(s, s * 0.4); g.stroke();
+      g.restore();
+    } else {
+      // diafragma: abertura escura com borda acetinada
+      const ap = kind === 'wide' ? 0.4 : 0.34;
+      const ag = g.createRadialGradient(m, m, 0, m, m, ap * m);
+      ag.addColorStop(0, '#000'); ag.addColorStop(0.7, '#03040a'); ag.addColorStop(1, '#0d1020');
+      disc(ap, ag);
+      ring(ap, 3, 'rgba(96,100,118,.7)');
+      ring(ap * 0.55, 1.5, 'rgba(60,70,120,.35)');
+    }
+    // reflexos internos fixos (fantasmas dos elementos)
+    g.filter = 'blur(6px)';
+    g.fillStyle = 'rgba(170,150,255,.22)'; g.beginPath(); g.ellipse(m + 0.3 * m, m - 0.34 * m, 0.1 * m, 0.05 * m, -0.7, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(90,230,200,.16)'; g.beginPath(); g.arc(m - 0.22 * m, m + 0.25 * m, 0.05 * m, 0, TAU); g.fill();
+    g.filter = 'none';
+    return tex(c, { aniso: 8 });
+  });
+}
+
+// flash True Tone: difusor com anéis de Fresnel sobre dois LEDs amarelados
+export function flashTexture() {
+  return once('flash', () => {
+    const S = 256, [c, g] = canvas(S), m = S / 2, TAU = Math.PI * 2;
+    const bg = g.createRadialGradient(m, m, 0, m, m, m);
+    bg.addColorStop(0, '#f6e7b4'); bg.addColorStop(0.35, '#ece4cc'); bg.addColorStop(0.8, '#d6d4cf'); bg.addColorStop(1, '#a9a8a5');
+    g.fillStyle = bg; g.beginPath(); g.arc(m, m, m, 0, TAU); g.fill();
+    for (const [dx, col] of [[-0.16, '#f2c75e'], [0.16, '#f7e6a8']]) {
+      g.filter = 'blur(4px)'; g.fillStyle = col;
+      g.fillRect(m + dx * S - 13, m - 13, 26, 26);
+    }
+    g.filter = 'none';
+    for (let r = 5; r < m; r += 4.5) {
+      g.strokeStyle = 'rgba(255,255,255,.4)'; g.lineWidth = 1.2; g.beginPath(); g.arc(m, m, r, 0, TAU); g.stroke();
+      g.strokeStyle = 'rgba(110,100,80,.16)'; g.lineWidth = 1; g.beginPath(); g.arc(m, m, r + 1.8, 0, TAU); g.stroke();
+    }
+    return tex(c, { aniso: 8 });
+  });
+}
+
+// scanner LiDAR: círculo preto com emissor e receptor quase invisíveis
+export function lidarTexture() {
+  return once('lidar', () => {
+    const S = 256, [c, g] = canvas(S), m = S / 2, TAU = Math.PI * 2;
+    const bg = g.createRadialGradient(m, m, 0, m, m, m);
+    bg.addColorStop(0, '#0c0c12'); bg.addColorStop(0.8, '#050507'); bg.addColorStop(1, '#141416');
+    g.fillStyle = bg; g.beginPath(); g.arc(m, m, m, 0, TAU); g.fill();
+    for (const [x, y, r] of [[-0.2, 0, 0.36], [0.33, 0.02, 0.17]]) {
+      const cg = g.createRadialGradient(m + x * S, m + y * S, 0, m + x * S, m + y * S, r * S);
+      cg.addColorStop(0, '#1a1426'); cg.addColorStop(0.85, '#0a0910'); cg.addColorStop(1, 'rgba(70,72,84,.7)');
+      g.fillStyle = cg; g.beginPath(); g.arc(m + x * S, m + y * S, r * S, 0, TAU); g.fill();
+    }
+    return tex(c, { aniso: 8 });
+  });
+}

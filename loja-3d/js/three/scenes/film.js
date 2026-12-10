@@ -38,7 +38,7 @@ function track(keys, p) {
 export function filmScene(el, { ui, reduced }) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 60);
-  const L = studioLights(scene, { key: 2.3, rim: 5, fill: 0.2, blue: 0.9, violet: 0.6, keyPos: [-4, 6, 6], rimPos: [5, 3, -5] });
+  const L = studioLights(scene, { key: 2.3, rim: 5, fill: 0.2, blue: 0.45, violet: 0.3, keyPos: [-4, 6, 6], rimPos: [5, 3, -5], shadow: { size: 2.6 } });
   const top = new THREE.SpotLight(0xffffff, 34, 14, 0.5, 0.8, 1.2);
   top.position.set(1.5, 6, 4);
   scene.add(top, top.target);
@@ -53,14 +53,18 @@ export function filmScene(el, { ui, reduced }) {
   scene.add(pivot);
 
   // chão: sombra de contato e o reflexo colorido do RGB
-  const floorY = -1.2;
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 3.0), new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, opacity: 0.8, depthWrite: false }));
+  const floorY = -1.176;
+  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 3.0), new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, opacity: 0.6, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = floorY;
   const spill = new THREE.Mesh(new THREE.PlaneGeometry(6, 4.4), new THREE.MeshBasicMaterial({ map: glowSprite(), color: 0x6a5cff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
   spill.rotation.x = -Math.PI / 2;
   spill.position.set(0.2, floorY + 0.005, 0.5);
-  scene.add(shadow, spill);
+  const catcher = new THREE.Mesh(new THREE.PlaneGeometry(9, 7), new THREE.ShadowMaterial({ color: 0x000000, opacity: 0.42, transparent: true, depthWrite: false }));
+  catcher.rotation.x = -Math.PI / 2;
+  catcher.position.y = floorY + 0.002;
+  catcher.receiveShadow = true;
+  scene.add(shadow, catcher, spill);
 
   const S = { target: reduced ? 0.95 : 0, p: reduced ? 0.95 : 0 };
   const pos = new THREE.Vector3(), look = new THREE.Vector3();

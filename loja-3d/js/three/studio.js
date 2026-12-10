@@ -57,9 +57,10 @@ export function studioEnvironment() {
   panel(1.3, 10, 0xe8f1ff, 5.5, [8, 2.2, -3.8], [0, 1.5, 0]); // recorte (direita, atrás)
   panel(14, 1.6, 0xffffff, 1.2, [0, -0.6, 9.5]); // rebatedor baixo, de frente
   panel(1.2, 7, 0xffffff, 1.4, [3.5, 1.5, 9], [0, 1, 0]); // filete frontal: brilho vertical no vidro das telas
-  panel(11, 4.5, 0xffffff, 1.5, [0, 3.2, -11]); // softbox de fundo: dá corpo ao metal visto de trás
-  panel(5, 7, 0x2f6bff, 2.6, [-7, 2.2, -8]); // azul da marca
-  panel(4.5, 6.5, 0x9b5cff, 2.0, [7.6, 1.6, 5.2]); // violeta da marca
-  panel(3, 2, 0x2fe07a, 0.7, [-2, -2.8, -9]); // um toque de verde, baixo
+  panel(16, 6.5, 0xffffff, 1.2, [0, 3.2, -11]); // softbox de fundo: dá corpo ao metal visto de trás
+  panel(24, 24, 0xffffff, 0.12, [0, 10.3, 0]); // teto rebatendo pouca luz: metal virado para cima nunca fica preto chapado
+  panel(5, 7, 0x2f6bff, 1.5, [-7, 2.2, -8]); // azul da marca (discreto: só um filete nas bordas)
+  panel(4.5, 6.5, 0x9b5cff, 1.1, [7.6, 1.6, 5.2]); // violeta da marca
+  panel(3, 2, 0x2fe07a, 0.4, [-2, -2.8, -9]); // um toque de verde, baixo
   return scene;
 }

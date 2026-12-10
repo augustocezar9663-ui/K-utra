@@ -1,7 +1,7 @@
 // HEADSET GAMER — arco com almofada de couro, sliders de aço, garfos, conchas com
 // placa externa e anel de LED azul, drivers, almofadas de couro e microfone flexível.
 import * as THREE from 'three';
-import { materials, rbox, cyl, mesh, lathe, torus, glow } from '../materials.js';
+import { materials, rbox, cyl, mesh, lathe, torus, glow, ready } from '../materials.js';
 import { perforated } from '../textures.js';
 import { Assembly, anchor } from '../assembly.js';
 
@@ -14,6 +14,18 @@ function arc(r, a0, a1, cy = 0) {
     pts.push(new THREE.Vector3(Math.cos(a) * r, cy + Math.sin(a) * r, 0));
   }
   return new THREE.CatmullRomCurve3(pts);
+}
+
+// seção de um anel acolchoado (r0..r1, altura h) no sentido anti-horário, cantos arredondados
+function ringProfile(r0, r1, h, radTop, radBot, n = 6) {
+  const pts = [];
+  const corner = (cx, cy, rad, a0) => { for (let i = 0; i <= n; i++) { const a = a0 + (i / n) * (Math.PI / 2); pts.push([cx + Math.cos(a) * rad, cy + Math.sin(a) * rad]); } };
+  corner(r1 - radBot, radBot, radBot, -Math.PI / 2);
+  corner(r1 - radTop, h - radTop, radTop, 0);
+  corner(r0 + radTop, h - radTop, radTop, Math.PI / 2);
+  corner(r0 + radBot, radBot, radBot, Math.PI);
+  pts.push(pts[0]);
+  return pts;
 }
 
 export function buildHeadset() {
@@ -37,8 +49,10 @@ export function buildHeadset() {
   asm.add(band, { fly: [0, 2.6, -0.4], spin: [0.8, 0, 0.4], layer: [0, 0.55, 0], delay: 0.02 });
 
   // ---- cada lado: slider, garfo, concha, placa, driver, almofada --------------------------------
-  const cupGeo = lathe([[0, 0.17], [0.2, 0.165], [0.29, 0.13], [0.335, 0.06], [0.345, 0], [0.34, -0.05], [0.33, -0.06]], 64);
-  const cushGeo = torus(0.25, 0.085, 20, 64);
+  // perfis do torno em y crescente: normais para fora
+  const cupGeo = lathe([[0.33, -0.06], [0.34, -0.05], [0.345, 0], [0.335, 0.06], [0.29, 0.13], [0.2, 0.165], [0, 0.17]], 64);
+  // almofada de couro: anel de seção quase retangular, face do rosto abaulada
+  const cushGeo = lathe(ringProfile(0.16, 0.335, 0.13, 0.055, 0.02), 72);
   const grille = M.steel.clone();
   grille.alphaMap = perforated({ cols: 14, hole: 0.34, repeat: [6, 6] });
   grille.alphaTest = 0.5; grille.side = THREE.DoubleSide;
@@ -94,14 +108,16 @@ export function buildHeadset() {
 
     // almofada
     const cush = new THREE.Group();
-    cush.position.x = -sx * 0.14;
-    cush.rotation.y = Math.PI / 2;
+    cush.position.x = -sx * 0.075;
     const c = mesh(cushGeo, M.leather);
-    c.scale.z = 0.72;
+    c.rotation.z = sx * Math.PI / 2;
     cush.add(c);
-    const inner = mesh(new THREE.CircleGeometry(0.22, 48), M.fabric, 0, 0, sx * 0.01);
-    inner.rotation.y = sx > 0 ? Math.PI : 0;
+    const inner = mesh(new THREE.CircleGeometry(0.17, 48), M.fabric, -sx * 0.03, 0, 0);
+    inner.rotation.y = -sx * Math.PI / 2;
     cush.add(inner);
+    const seam = mesh(torus(0.328, 0.0025, 6, 96), M.blackMatte, -sx * 0.095, 0, 0);
+    seam.rotation.y = Math.PI / 2;
+    cush.add(seam);
     side.add(cush);
     asm.add(cush, { fly: [-sx * 0.4, 0.4, 2.4], spin: [0, 0, sx * 2], layer: [-sx * 0.42, 0, 0], delay: 0.72 });
     anchors[sx < 0 ? 'cupL' : 'cupR'] = anchor(plate, 0, 0, 0);
@@ -123,6 +139,7 @@ export function buildHeadset() {
 
   root.position.y = -0.12;
   asm.set(1, 0);
+  ready(root);
   return {
     root, asm, radius: 1.45, anchors,
     tick(t) {

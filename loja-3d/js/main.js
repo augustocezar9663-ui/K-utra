@@ -227,7 +227,7 @@ async function boot3D() {
   const [logo, { createStage }, tex] = await Promise.all([loadLogo(), import('./three/stage.js'), import('./three/textures.js')]);
   if (logo) tex.setLogo(logo); // aparece nas telas do celular e do notebook
   const dpr = Math.min(devicePixelRatio || 1, innerWidth < 760 ? 1.5 : 1.75);
-  const stage = createStage($('#gl'), { dpr });
+  const stage = createStage($('#gl'), { dpr, shadows: innerWidth < 760 ? 1024 : 2048 });
   progress(34, 'Modelando os produtos');
   await nextFrame();
   const [{ heroScene }, { techScene }, { cardScene }, { filmScene }, { viewerScene }, { globeScene }, ex, ...mods] = await Promise.all([

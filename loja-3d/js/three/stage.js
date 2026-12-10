@@ -4,9 +4,9 @@
 // recursos compartilhados e nada é desenhado fora da tela.
 import * as THREE from 'three';
 import { studioEnvironment } from './studio.js';
-import { tickMaterials } from './materials.js';
+import { tickMaterials, setQuality } from './materials.js';
 
-export function createStage(canvas, { dpr = 1.5 } = {}) {
+export function createStage(canvas, { dpr = 1.5, shadows = 2048 } = {}) {
   const renderer = new THREE.WebGLRenderer({
     canvas, antialias: true, alpha: true, powerPreference: 'high-performance',
   });
@@ -18,6 +18,10 @@ export function createStage(canvas, { dpr = 1.5 } = {}) {
   renderer.toneMappingExposure = 1.0;
   renderer.setClearColor(0x000000, 0);
   renderer.autoClear = false;
+  // sombras reais (PCF com raio: penumbra suave de softbox); shadows = resolução do mapa, 0 desliga
+  renderer.shadowMap.enabled = shadows > 0;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  setQuality({ shadowMap: shadows });
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   // estúdio de fotografia de produto: softboxes, faixas de recorte e dois painéis

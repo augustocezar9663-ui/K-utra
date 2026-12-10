@@ -1,13 +1,36 @@
 // SMARTPHONE — vidro traseiro fosco violeta, estrutura metálica, bateria, placa,
 // módulo de três câmeras, tela e vidro frontal. Explode em camadas ao longo da espessura.
 import * as THREE from 'three';
-import { materials, rbox, cyl, mesh, slab, flatRound, lathe, decal, screenMaterial, glow } from '../materials.js';
-import { phoneScreen, labelTexture } from '../textures.js';
+import { materials, rbox, cyl, mesh, slab, flatRound, lathe, decal, screenMaterial, glow, ready } from '../materials.js';
+import { phoneScreen, labelTexture, lensTexture, flashTexture, lidarTexture } from '../textures.js';
 import { Assembly, anchor } from '../assembly.js';
 
 const W = 0.76, H = 1.6, D = 0.086, R = 0.115; // corpo
 const WALL = 0.016; // espessura da moldura lateral
 const GW = W - WALL * 2, GH = H - WALL * 2, GR = R - WALL;
+
+let LENS = null;
+function lensMaterials() {
+  if (LENS) return LENS;
+  const shine = (o) => new THREE.MeshPhysicalMaterial({ color: 0x000000, metalness: 0, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, ...o });
+  // calota esférica com base de raio 0.04 e altura 0.008 (base no plano y = 0)
+  const a = 0.04, sag = 0.008, rs = (a * a + sag * sag) / (2 * sag), th = Math.asin(a / rs);
+  const dome = new THREE.SphereGeometry(rs, 48, 8, 0, Math.PI * 2, 0, th);
+  dome.translate(0, -rs * Math.cos(th), 0);
+  LENS = {
+    disc: new THREE.CircleGeometry(1, 64),
+    annulus: new THREE.RingGeometry(0.042, 0.0545, 64),
+    dome,
+    flashRim: lathe([[0.0236, 0], [0.0232, 0.0016], [0.0215, 0.0026], [0.0205, 0.0022]], 48),
+    ring: new THREE.MeshPhysicalMaterial({ color: 0xbdb8b0, metalness: 1, roughness: 0.13, envMapIntensity: 1.1 }),
+    interior: Object.fromEntries(['main', 'wide', 'tele'].map((k) => [k, new THREE.MeshPhysicalMaterial({ map: lensTexture(k), roughness: 0.45, metalness: 0, envMapIntensity: 0.25 })])),
+    coat: shine({ roughness: 0.03, ior: 2.0, iridescence: 1, iridescenceIOR: 1.9, iridescenceThicknessRange: [240, 560], envMapIntensity: 1.8 }),
+    cover: shine({ roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 0.75 }),
+    flash: new THREE.MeshPhysicalMaterial({ map: flashTexture(), roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.04 }),
+    lidar: new THREE.MeshPhysicalMaterial({ map: lidarTexture(), roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.03 }),
+  };
+  return LENS;
+}
 
 export function buildPhone() {
   const M = materials();
@@ -49,20 +72,34 @@ export function buildPhone() {
   asm.add(back, { fly: [-0.6, -0.4, -2.6], spin: [0.4, -2.2, 0.3], layer: [0, 0, -0.66], delay: 0 });
 
   // ---- módulo de câmeras ---------------------------------------------------------------------
+  // z = 0 é a face do platô; -z sai do aparelho. Cada lente: anel polido, vidro de safira plano,
+  // máscara preta, elemento abaulado com revestimento iridescente e o interior com os anéis.
+  const L = lensMaterials();
   const cams = new THREE.Group();
-  cams.position.set(PX, PY, -D / 2 - 0.02);
-  const barrel = lathe([[0.046, 0], [0.066, 0], [0.07, 0.005], [0.07, 0.026], [0.064, 0.031], [0.05, 0.031], [0.047, 0.024]], 48);
-  const lensAt = (x, y) => {
-    const g = new THREE.Group();
-    g.position.set(x, y, 0);
-    const b = mesh(barrel, M.titanium); b.rotation.x = -Math.PI / 2; g.add(b);
-    const glass = mesh(cyl(0.049, 0.049, 0.01, 40), M.lens, 0, 0, -0.022); glass.rotation.x = Math.PI / 2; g.add(glass);
-    const iris = mesh(cyl(0.018, 0.018, 0.004, 24), M.black, 0, 0, -0.027); iris.rotation.x = Math.PI / 2; g.add(iris);
-    cams.add(g);
+  cams.position.set(PX, PY, -D / 2 - 0.015);
+  const out = (m, h, x = 0, y = 0) => { m.position.set(x, y, -h); cams.add(m); return m; };
+  const facing = (m) => { m.rotation.y = Math.PI; return m; }; // círculos olham para -z
+  const axial = (m) => { m.rotation.x = -Math.PI / 2; return m; }; // torno/cúpula: +y -> -z
+  const bezel = lathe([[0.064, 0], [0.0695, 0.002], [0.0708, 0.008], [0.0705, 0.016], [0.0688, 0.0205], [0.0655, 0.0228],
+    [0.0615, 0.0234], [0.058, 0.0222], [0.0548, 0.0185], [0.054, 0.0152]], 64);
+  const wall = lathe([[0.0425, 0.0152], [0.0425, 0.003]], 48); // parede interna (normais para dentro)
+  const lensAt = (x, y, kind) => {
+    out(axial(mesh(bezel, L.ring)), 0, x, y);
+    out(axial(mesh(wall, M.blackMatte)), 0, x, y);
+    out(facing(mesh(L.disc, L.interior[kind])), 0.0032, x, y).scale.setScalar(0.0425);
+    const coat = out(axial(mesh(L.dome, L.coat)), 0.005, x, y);
+    coat.renderOrder = 3;
+    out(facing(mesh(L.annulus, M.black)), 0.0151, x, y);
+    const cover = out(facing(mesh(L.disc, L.cover)), 0.0154, x, y);
+    cover.scale.setScalar(0.0545); cover.renderOrder = 4;
   };
-  lensAt(-0.078, 0.078); lensAt(-0.078, -0.078); lensAt(0.08, 0);
-  const flash = mesh(cyl(0.022, 0.022, 0.006, 24), M.whiteGloss, 0.08, 0.105, -0.004); flash.rotation.x = Math.PI / 2; cams.add(flash);
-  const sensor = mesh(cyl(0.018, 0.018, 0.006, 24), M.blackGloss, 0.08, -0.105, -0.004); sensor.rotation.x = Math.PI / 2; cams.add(sensor);
+  lensAt(-0.078, 0.078, 'main'); lensAt(-0.078, -0.078, 'wide'); lensAt(0.08, 0, 'tele');
+  // flash e LiDAR rentes ao platô, microfone furado no vidro
+  out(axial(mesh(L.flashRim, M.graphite)), 0, 0.08, 0.105);
+  out(facing(mesh(L.disc, L.flash)), 0.0022, 0.08, 0.105).scale.setScalar(0.0205);
+  out(axial(mesh(L.flashRim, M.graphite)), 0, 0.08, -0.105).scale.set(0.92, 1, 0.92);
+  out(facing(mesh(L.disc, L.lidar)), 0.0022, 0.08, -0.105).scale.setScalar(0.0188);
+  out(facing(mesh(L.disc, M.black)), 0.0004, 0.012, 0.142).scale.setScalar(0.0045);
   root.add(cams);
   asm.add(cams, { fly: [-1.8, 1.6, -1.2], spin: [1.2, 0.8, -1.4], layer: [0, 0, -0.5], delay: 0.24 });
 
@@ -113,6 +150,7 @@ export function buildPhone() {
   root.add(halo);
 
   asm.set(1, 0);
+  ready(root);
   return {
     root, asm, radius: 1.0,
     anchors: { back: anchor(back, -GW / 2, 0, 0), screen: anchor(display, GW / 2, 0, 0) },

@@ -84,7 +84,7 @@ export function smokeScene(el) {
 export function detailScene(el, { pointer, reduced }) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 40);
-  studioLights(scene, { key: 2.4, rim: 6, fill: 0.15, blue: 1.2, violet: 0.8, keyPos: [-3, 5, 4], rimPos: [4, 2, -3] });
+  studioLights(scene, { key: 2.4, rim: 6, fill: 0.15, blue: 0.6, violet: 0.4, keyPos: [-3, 5, 4], rimPos: [4, 2, -3], shadow: { size: 1.5 } });
   const cpu = buildCPU();
   const obj = new THREE.Group();
   obj.add(cpu.root);

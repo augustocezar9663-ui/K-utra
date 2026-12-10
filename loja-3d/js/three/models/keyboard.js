@@ -3,7 +3,7 @@
 // chegam fileira por fileira na montagem.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { materials, rbox, mesh, rgbMaterial, setRGB } from '../materials.js';
+import { materials, rbox, mesh, rgbMaterial, setRGB, syncRGB, ready } from '../materials.js';
 import { legendTexture, noiseNormal } from '../textures.js';
 import { Assembly, anchor } from '../assembly.js';
 
@@ -113,12 +113,14 @@ export function buildKeyboard() {
 
   root.position.y = -0.04;
   asm.set(1, 0);
+  ready(root);
   return {
     root, asm, radius: 2.35,
     anchors: { keys: anchor(kb, 1.3, 0.2, 0), rgb: anchor(plate, 1.3, 0.01, 0.3) },
     tick() {
       const on = Math.min(1, Math.max(0, (asm.a - 0.88) / 0.12));
       setRGB(rgb, on);
+      syncRGB(rgb, root);
     },
     shots: {
       wide: { pos: [-4.6, 3.6, 5.6], look: [0, 0, 0], fov: 30 },

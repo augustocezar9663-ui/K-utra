@@ -3,13 +3,13 @@
 // 4) recuo para a pose de catálogo + nome revelado  5) o usuário gira com o dedo/mouse.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { studioLights } from '../materials.js';
+import { studioLights, fitShadow } from '../materials.js';
 import { sampleShots } from '../stage.js';
 
 export function viewerScene(el, { builders, reduced, onReveal }) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 60);
-  studioLights(scene, { key: 2.6, rim: 5, fill: 0.25, keyPos: [-5, 6, 6], rimPos: [6, 3, -6] });
+  const L = studioLights(scene, { key: 2.6, rim: 5, fill: 0.25, keyPos: [-5, 6, 6], rimPos: [6, 3, -6], shadow: { size: 2 } });
   const back = new THREE.DirectionalLight(0xffffff, 2.2);
   back.position.set(0, 2, -6);
   scene.add(back);
@@ -51,6 +51,7 @@ export function viewerScene(el, { builders, reduced, onReveal }) {
     if (model) pivot.remove(model.root);
     model = get(id);
     fit = model.radius;
+    fitShadow(L.key, fit * 1.25);
     // pose final: abre um pouco o quadro e sobe o produto para o nome revelado caber embaixo
     // (em telas pequenas o nome não aparece, então o produto fica maior)
     const r = el.getBoundingClientRect();

@@ -9,7 +9,7 @@ import { damp } from '../stage.js';
 export function heroScene(el, { pointer, reduced }) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
-  const L = studioLights(scene, { key: 2.4, rim: 4.5, fill: 0.2, blue: 1.4, violet: 0.9, keyPos: [-5, 7, 6], rimPos: [6, 4, -5] });
+  const L = studioLights(scene, { key: 2.4, rim: 4.5, fill: 0.2, blue: 0.7, violet: 0.45, keyPos: [-5, 7, 6], rimPos: [6, 4, -5], shadow: { size: 1.8 } });
   const spot = new THREE.SpotLight(0xffffff, 30, 14, 0.36, 0.75, 1.2);
   spot.position.set(0.4, 6.5, 1.5);
   scene.add(spot, spot.target);
@@ -38,6 +38,9 @@ export function heroScene(el, { pointer, reduced }) {
   const disc = new THREE.Mesh(new THREE.CircleGeometry(1.53, 96), new THREE.MeshBasicMaterial({ color: 0x0a0c12 }));
   disc.rotation.x = -Math.PI / 2; disc.position.y = 0.003;
   plat.add(disc);
+  const catcher = new THREE.Mesh(new THREE.CircleGeometry(1.9, 96), new THREE.ShadowMaterial({ color: 0x000000, opacity: 0.4, transparent: true, depthWrite: false }));
+  catcher.rotation.x = -Math.PI / 2; catcher.position.y = 0.013; catcher.receiveShadow = true;
+  plat.add(catcher);
   const pool = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 4.6), new THREE.MeshBasicMaterial({ map: glowSprite(), color: 0x3d6dff, transparent: true, opacity: 0.38, blending: THREE.AdditiveBlending, depthWrite: false }));
   pool.rotation.x = -Math.PI / 2; pool.position.y = 0.01;
   plat.add(pool);

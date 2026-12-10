@@ -2,7 +2,7 @@
 // botão lateral, botão de ação laranja, fundo com sensores e pulseira de silicone
 // laranja com ondas (as duas metades curvam para trás, como no pulso).
 import * as THREE from 'three';
-import { materials, rbox, cyl, mesh, slab, flatRound, torus, screenMaterial, glow } from '../materials.js';
+import { materials, rbox, cyl, mesh, slab, flatRound, torus, screenMaterial, glow, ready } from '../materials.js';
 import { watchFace, ridgeNormal } from '../textures.js';
 import { Assembly, anchor } from '../assembly.js';
 
@@ -129,6 +129,7 @@ export function buildWatch() {
 
   root.position.y = -0.02;
   asm.set(1, 0);
+  ready(root);
   return {
     root, asm, radius: 1.55,
     anchors: { crown: anchor(crown, 0.05, 0, 0), screen: anchor(display, 0.3, 0.3, 0.02) },

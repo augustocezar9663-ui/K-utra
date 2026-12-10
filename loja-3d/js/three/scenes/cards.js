@@ -8,7 +8,7 @@ import { damp } from '../stage.js';
 export function cardScene(el, card, model, { reduced }) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 50);
-  studioLights(scene, { key: 2.2, rim: 4, fill: 0.3, keyPos: [-4, 5, 6], rimPos: [5, 3, -5] });
+  studioLights(scene, { key: 2.2, rim: 4, fill: 0.3, keyPos: [-4, 5, 6], rimPos: [5, 3, -5], shadow: { size: model.radius * 1.2, map: 1024 } });
   const pivot = new THREE.Group();
   pivot.add(model.root);
   scene.add(pivot);

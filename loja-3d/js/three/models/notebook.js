@@ -2,7 +2,7 @@
 // processador, heat pipe de cobre e duas ventoinhas, teclado retroiluminado, touchpad,
 // e a tampa com tela. A vista explodida separa tudo em camadas (base) e ao longo da tampa.
 import * as THREE from 'three';
-import { materials, rbox, cyl, mesh, decal, screenMaterial, glow } from '../materials.js';
+import { materials, rbox, cyl, mesh, decal, screenMaterial, glow, ready } from '../materials.js';
 import { laptopScreen, labelTexture } from '../textures.js';
 import { Assembly, anchor } from '../assembly.js';
 
@@ -68,7 +68,7 @@ export function buildNotebook() {
 
   // ---- carcaça inferior ----------------------------------------------------------------------
   const bottom = new THREE.Group();
-  bottom.add(mesh(rbox(W, 0.026, D, 0.03, 3), M.alu, 0, 0.013, 0));
+  bottom.add(mesh(rbox(W, 0.026, D, 0.03, 3), M.aluBlast, 0, 0.013, 0));
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) bottom.add(mesh(rbox(0.36, 0.012, 0.05, 0.006), M.rubber, sx * 0.72, -0.004, sz * 0.58));
   for (let i = 0; i < 18; i++) bottom.add(mesh(rbox(0.016, 0.006, 0.12, 0.003), M.black, -0.6 + i * 0.07, 0.024, -0.54));
   base.add(bottom);
@@ -111,7 +111,7 @@ export function buildNotebook() {
   // ---- tampo com teclado e touchpad ----------------------------------------------------------
   const deck = new THREE.Group();
   deck.position.y = 0.083;
-  deck.add(mesh(rbox(W, 0.03, D, 0.03, 3), M.alu));
+  deck.add(mesh(rbox(W, 0.03, D, 0.03, 3), M.aluBlast));
   deck.add(mesh(rbox(1.92, 0.004, 0.8, 0.02, 2), M.gunmetal, 0, 0.014, -0.12)); // poço do teclado
   const touch = new THREE.MeshPhysicalMaterial({ color: 0xb7bbc1, metalness: 0.7, roughness: 0.22, clearcoat: 0.6, clearcoatRoughness: 0.1 });
   deck.add(mesh(rbox(0.86, 0.004, 0.5, 0.035, 2), touch, 0, 0.0145, 0.44));
@@ -145,7 +145,7 @@ export function buildNotebook() {
   hinge.rotation.z = Math.PI / 2;
   lid.add(hinge);
   const shell = new THREE.Group();
-  shell.add(mesh(rbox(W, 0.018, D, 0.03, 3), M.alu, 0, 0.022, D / 2));
+  shell.add(mesh(rbox(W, 0.018, D, 0.03, 3), M.aluBlast, 0, 0.022, D / 2));
   lid.add(shell);
   const panel = new THREE.Group();
   panel.add(mesh(rbox(W - 0.03, 0.012, D - 0.03, 0.025, 2), M.blackGloss, 0, 0.007, D / 2));
@@ -166,6 +166,7 @@ export function buildNotebook() {
   root.add(halo);
 
   asm.set(1, 0);
+  ready(root);
   return {
     root, asm, radius: 1.75,
     anchors: {

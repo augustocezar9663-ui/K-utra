@@ -2,7 +2,7 @@
 // botões separados, canal central com roda RGB, base preta com pés de PTFE, faixa RGB,
 // placa com sensor, micro switches e bateria. Frente voltada para +z.
 import * as THREE from 'three';
-import { materials, rbox, cyl, mesh, torus, glow, normalizeUV, rgbMaterial, setRGB } from '../materials.js';
+import { materials, rbox, cyl, mesh, torus, glow, normalizeUV, rgbMaterial, setRGB, syncRGB, ready } from '../materials.js';
 import { noiseNormal, ridgeNormal, labelTexture } from '../textures.js';
 import { Assembly, anchor } from '../assembly.js';
 
@@ -182,6 +182,7 @@ export function buildMouse() {
 
   root.position.y = -0.17;
   asm.set(1, 0);
+  ready(root);
   return {
     root, asm, radius: 1.05,
     anchors: {
@@ -193,6 +194,7 @@ export function buildMouse() {
     tick(time, dt = 0.016) {
       const on = Math.min(1, Math.max(0, (asm.a - 0.9) / 0.1));
       setRGB(rgb, on);
+      syncRGB(rgb, root);
       const lit = on * (1 - asm.e);
       halo.material.opacity = 0.35 * lit;
       under.material.opacity = 0.42 * lit;

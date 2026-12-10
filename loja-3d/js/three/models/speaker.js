@@ -2,7 +2,7 @@
 // passivos nas pontas (com anel RGB), tecido acústico, para-choques de borracha,
 // faixa de controles e base. O tecido desliza por cima de tudo na montagem.
 import * as THREE from 'three';
-import { materials, rbox, cyl, mesh, lathe, torus, glow } from '../materials.js';
+import { materials, rbox, cyl, mesh, lathe, torus, glow, rgbMaterial, setRGB, syncRGB, ready } from '../materials.js';
 import { ridgeNormal } from '../textures.js';
 import { Assembly, anchor } from '../assembly.js';
 
@@ -29,7 +29,7 @@ export function buildSpeaker() {
   const root = new THREE.Group();
   const asm = new Assembly();
   const coneMat = M.blackMatte.clone(); coneMat.side = THREE.DoubleSide;
-  const rgb = M.rgb.clone();
+  const rgb = rgbMaterial({ scale: 0.5, dir: [1, 0.35, 0] });
   const halos = [];
 
   // ---- chassi interno -------------------------------------------------------------------------
@@ -115,13 +115,15 @@ export function buildSpeaker() {
 
   root.position.y = -0.18;
   asm.set(1, 0);
+  ready(root);
   const col = new THREE.Color();
   return {
     root, asm, radius: 1.8,
     anchors: { cloth: anchor(sleeve, 0, 0, 0), ring: anchor(root, L / 2 + 0.08, 0.3, 0) },
     tick(t) {
       const on = Math.min(1, Math.max(0, (asm.a - 0.88) / 0.12));
-      rgb.color.setScalar(on);
+      setRGB(rgb, on);
+      syncRGB(rgb, root);
       col.setHSL((t * 0.07) % 1, 0.9, 0.6);
       for (const h of halos) { h.material.color.copy(col); h.material.opacity = 0.42 * on; }
     },
