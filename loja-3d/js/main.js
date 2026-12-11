@@ -1,5 +1,6 @@
 // Inicialização: carregador, rolagem suave, conteúdo da loja, animações de interface e as cenas 3D.
 import { BRAND, PRODUCTS, CATEGORIES, STORES } from './config.js';
+import { createIntro } from './intro.js';
 
 const gsap = window.gsap;
 const ScrollTrigger = window.ScrollTrigger;
@@ -25,6 +26,7 @@ function progress(to, label) {
   });
 }
 progress(8, 'Carregando fontes');
+const intro = createIntro(gsap, { reduced });
 
 // ---------- conteúdo da loja (js/config.js) -------------------------------------------------
 const lineup = PRODUCTS.filter((p) => p.id !== 'pc'); // o PC gamer tem o filme próprio
@@ -406,17 +408,22 @@ async function start() {
   setupReveals();
   setupProcess();
   ScrollTrigger.refresh();
+  await intro.ready; // a abertura do logo termina antes de abrir o site
+  const loader = $('.loader');
   const tl = gsap.timeline();
-  tl.to('.loader', { clipPath: 'inset(0 0 100% 0)', duration: reduced ? 0.01 : 1.1, ease: 'power4.inOut' })
-    .add(() => {
-      document.body.classList.remove('is-loading');
-      $('.loader').style.display = 'none';
-      lenis?.start();
-      scenes?.hero.intro(gsap);
-    }, reduced ? 0 : 0.55)
-    .add(heroIntro(), reduced ? 0 : 0.5);
+  const reveal = () => {
+    document.body.classList.remove('is-loading');
+    loader.style.pointerEvents = 'none';
+    lenis?.start();
+    scenes?.hero.intro(gsap);
+  };
+  if (reduced) {
+    tl.to(loader, { opacity: 0, duration: 0.2 }).add(reveal).add(() => { loader.style.display = 'none'; });
+    return;
+  }
+  intro.exit(tl, { brand: $('.nav .brand img'), onReveal: reveal });
+  tl.add(heroIntro(), 0.5).add(() => { loader.style.display = 'none'; }, 1.9);
 }
-gsap.set('.loader', { clipPath: 'inset(0 0 0% 0)' });
 start();
 
 // Rolagem suave precisa do mesmo relógio do GSAP

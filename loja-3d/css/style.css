@@ -65,8 +65,30 @@ main,.foot{position:relative;z-index:1}
 .chip:hover,.chip[aria-pressed=true]{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.06)}
 
 /* ---------- loader ---------- */
-.loader{position:fixed;inset:0;z-index:400;background:var(--bg);display:grid;place-items:center}
-.loader-mark img{display:block;width:min(300px,62vw);height:auto;filter:drop-shadow(0 10px 40px rgba(47,107,255,.35))}
+.loader{position:fixed;inset:0;z-index:400;display:grid;place-items:center;overflow:hidden}
+/* abertura: aurora nas cores do logo, feixe de luz, reflexo e faíscas */
+.loader-bg{position:absolute;inset:0;background:var(--bg)}
+.ld-aurora{position:absolute;left:50%;top:50%;border-radius:50%;filter:blur(70px);opacity:0;mix-blend-mode:screen;will-change:transform,opacity}
+.ld-aurora.a1{width:60vmax;height:22vmax;margin:-6vmax 0 0 -34vmax;background:radial-gradient(closest-side,rgba(47,224,122,.55),transparent);animation:ld-drift 9s ease-in-out infinite alternate}
+.ld-aurora.a2{width:52vmax;height:24vmax;margin:-2vmax 0 0 -14vmax;background:radial-gradient(closest-side,rgba(47,107,255,.6),transparent);animation:ld-drift 11s ease-in-out -3s infinite alternate-reverse}
+.ld-aurora.a3{width:34vmax;height:18vmax;margin:-14vmax 0 0 -6vmax;background:radial-gradient(closest-side,rgba(155,92,255,.5),transparent);animation:ld-drift 13s ease-in-out -6s infinite alternate}
+@keyframes ld-drift{0%{transform:translate(-4vmax,1vmax) rotate(-8deg) scale(1)}100%{transform:translate(5vmax,-2vmax) rotate(10deg) scale(1.18)}}
+.ld-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 30%,rgba(5,6,10,.85) 80%)}
+.ld-sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ld-line{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,rgba(120,200,255,.9) 30%,#fff 50%,rgba(120,255,170,.9) 70%,transparent);box-shadow:0 0 24px 4px rgba(77,139,255,.6);transform:scaleX(0);opacity:0}
+.ld-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px}
+.ld-logo{position:relative;width:min(600px,84vw);aspect-ratio:974/318;will-change:transform}
+.ld-logo img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ld-top{clip-path:inset(0 0 50% 0);opacity:0}
+.ld-bot{clip-path:inset(49% 100% 0 0)}
+.ld-glow{position:absolute;inset:-30% -12%;background:radial-gradient(closest-side,rgba(77,139,255,.38),rgba(47,224,122,.14) 55%,transparent);filter:blur(20px);opacity:0}
+.ld-scan{position:absolute;top:44%;bottom:-6%;left:0;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 18px 6px rgba(140,200,255,.9),0 0 60px 18px rgba(77,139,255,.55);opacity:0;border-radius:2px}
+.ld-shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.95) 48%,rgba(255,250,210,.9) 50%,transparent 60%) no-repeat;background-size:260% 100%;background-position:150% 0;-webkit-mask:url(../img/logo-inova.webp) center/100% 100% no-repeat;mask:url(../img/logo-inova.webp) center/100% 100% no-repeat;mix-blend-mode:screen}
+.ld-burst{position:absolute;left:46.7%;top:31%;width:22%;aspect-ratio:1;margin:-11% 0 0 -11%;border-radius:50%;border:2px solid rgba(140,200,255,.95);box-shadow:0 0 30px rgba(77,139,255,.9),inset 0 0 30px rgba(77,139,255,.6);opacity:0;transform:scale(0)}
+.ld-burst.b2{border-color:rgba(120,255,170,.8);box-shadow:0 0 30px rgba(47,224,122,.8)}
+.ld-tag{font-family:var(--sans);font-size:clamp(10px,1.4vw,13px);letter-spacing:.42em;text-transform:uppercase;color:var(--soft);margin:0;white-space:nowrap}
+.ld-tag span{display:inline-block;opacity:0}
+@media (max-width:600px){.ld-tag{font-size:9px;letter-spacing:.2em}}
 .loader-foot{position:absolute;left:var(--pad);right:var(--pad);bottom:48px;display:flex;justify-content:space-between;font-size:13px;color:var(--mute);letter-spacing:.04em}
 .loader-pct b{font-weight:400;color:var(--ink);font-variant-numeric:tabular-nums}
 .loader-bar{position:absolute;left:var(--pad);right:var(--pad);bottom:36px;height:1px;background:var(--line)}
