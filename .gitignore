@@ -33,3 +33,6 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Impeccable engine binaries (fetched per platform on first run)
+**/skills/impeccable/scripts/bin/
