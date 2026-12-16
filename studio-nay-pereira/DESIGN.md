@@ -158,14 +158,14 @@ The site is a printed wedding-style invitation suite laid on a bolt of wine sati
 
 Type behaves like engraved stationery: thin, high-contrast serif capitals carry the names, a formal calligraphic script signs beneath them, and widely tracked small sans capitals do the clerical work of labels and buttons. The world refuses the salon default of a full-bleed hero photo, a lone "Agende seu horário" button and a row of equal service cards, and it is meant to be recognisable with every word removed.
 
-Motion is stationery being handled, and each piece plays once. On load the hero print settles onto the satin, the invitation rises, its script line is written in ink, the seal stamps, the card presses flat and gold foil runs once around its border while the rule draws (about 1.9 s in all, content visible from the first frame). Further down, each arrival plays a single time as it is reached: prints are dealt, Nay's signature is written, the closing seal stamps and "Até breve" is written. The satin's light drifts with the scroll. Small acts answer touch: a chip gives, the composed message inks in, the seal presses on submit. Nothing loops, bounces or parallaxes; with reduced motion everything becomes a fade or an instant change of state.
+Motion is stationery being handled, and each piece plays once. On load the hero print settles onto the satin, the invitation rises, its script line is written in ink, the seal stamps, the card presses flat and gold foil runs once around its border while the rule draws (about 1.9 s in all, content visible from the first frame). Further down, each arrival plays a single time as it is reached: prints are dealt, Nay's signature is written, the closing seal stamps and "Até breve" is written. The satin is alive under the scroll: its folds slide and ripple, the cloth rises a little slower than the page and its light sways, and about half a second after the scroll stops it lies still again; at the top of the page it is the very photograph of the cloth, and a page opened further down keeps the photograph until the visitor's first scroll brings the cloth to life. Small acts answer touch: a chip gives, the composed message inks in, the seal presses on submit. Nothing loops, bounces or moves on its own; with reduced motion the satin stays still and everything else becomes a fade or an instant change of state.
 
 **Key Characteristics:**
 - Two materials only: wine satin (ground) and cream cotton stock (cards), plus white photo prints.
 - Gold appears as foil: hairlines, rules, stars and rings, never as a fill.
 - Serif capitals + script companion for every title.
 - Pills for anything tappable; circles for icons; paper keeps a near-square corner.
-- Motion is one-shot and physical (settle, press, stamp, write, deal); the only continuous motion is the satin light following the scroll. Reduced motion keeps the fades and drops everything that travels, turns or scales.
+- Motion is one-shot and physical (settle, press, stamp, write, deal); the satin is the one thing that answers the scroll continuously, and it comes to rest when the scroll does. Reduced motion keeps the fades and drops everything that travels, turns or scales, the living satin included.
 
 ## Colors
 
@@ -175,7 +175,7 @@ A two-material palette: near-black wine satin under cream cotton stock, with bra
 - **Brand Wine** (#5e1526): every booking action (wine pill buttons, selected chip, links and "Reservar" ctas on paper) and the script half of titles on cream. Hover deepens to **Brand Wine Hi** (#73192f).
 
 ### Neutral
-- **Satin Wine** (#14060a): page ground under the satin raster (`cetim.webp`, `cetim-retrato.webp` in portrait), solid header, theme color. Two relit copies of the same cloth (`cetim-luz.webp`, `cetim-retrato-luz.webp`) crossfade over it as the page scrolls.
+- **Satin Wine** (#14060a): page ground under the satin raster (`cetim.webp`, `cetim-retrato.webp` in portrait), solid header, theme color. Over it, `assets/js/cetim.js` redraws the same cloth in WebGL from the recipe that made the images (the same pixels at the top of the page) and moves it with the scroll, holding its highlights under small light text below the luminance that text needs for 4.5:1. Without WebGL, or if the context is lost, two relit copies of the cloth (`cetim-luz.webp`, `cetim-retrato-luz.webp`) crossfade over the image as the page scrolls instead.
 - **Cotton Cream** (#f6eee2): card stock, always with the `papel.webp` grain tile; also button text on wine.
 - **Print White** (#fbf6ee): the border of photo prints, a touch whiter than the card stock so prints read as a different paper.
 - **Ink** (#2a0f15) and **Ink Soft** (#6b4a4e): text on paper; soft for ledes, captions, legends and notes.
@@ -283,5 +283,5 @@ The seal (`selo-320`) is pressed at the invitation's top edge (68px, 84px at 64e
 - **Don't** use a full-bleed hero photo, a lone "Agende seu horário" button or a row of equal service cards.
 - **Don't** add rounded-rectangle buttons or chips; tappable controls are pills (999px), paper is 3px.
 - **Don't** add hard offset shadows, glows or shadows inside cards; shadows fall softly downward onto the satin.
-- **Don't** loop, bounce, parallax or auto-play anything; arrivals play once, state changes answer a touch, and the only continuous motion is the satin light following the scroll.
+- **Don't** loop, bounce or auto-play anything; arrivals play once, state changes answer a touch, and only the satin follows the scroll, coming to rest with it. Nothing else drifts or parallaxes.
 - **Don't** show the dock at 64em and up, or wider than 26rem.

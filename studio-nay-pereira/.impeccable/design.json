@@ -336,9 +336,14 @@
         "purpose": "Prints are dealt onto the satin as they are reached, once. Armed only below the fold, with a footer safety net so nothing stays hidden."
       },
       {
+        "name": "living-satin",
+        "value": "WebGL fragment shader of the satin recipe (assets/js/cetim.js); per 1000px scrolled the four fold families slide .10, -.15, .22, .075 cycles and their waviness travels .04, -.055, .03; the cloth rises at 0.1x the scroll; light sways ±0.24 rad over 2600px; a critically damped follow (ω 7) settles it ~0.6s after the scroll; waviness +22% at speed; starts only once the opening choreography has finished, takes over the image unseen at the top of the page, and anywhere else only on the visitor's first scroll",
+        "purpose": "The ground answers the scroll like cloth and lies still at rest (no frames drawn). Frame 0 equals cetim.webp/cetim-retrato.webp, so the canvas fades in over the image unseen. Highlights under small light text are held below that text's 4.5:1 ceiling. Adapts its resolution, hands back to the image if a device cannot keep up; absent under reduced motion and in print."
+      },
+      {
         "name": "sheen",
         "value": "animation-timeline: scroll(root), linear; opacity 0 to .9, behind @supports",
-        "purpose": "A relit copy of the satin fades in over the ground as the page is read. The only continuous motion; text over it holds AA."
+        "purpose": "Fallback for the living satin: where WebGL is missing or lost, a relit copy of the satin fades in over the ground as the page is read. Text over it holds AA."
       },
       {
         "name": "seal-press",
@@ -363,7 +368,7 @@
       {
         "name": "reduced-motion",
         "value": "fade .3s–.6s, ease",
-        "purpose": "Under prefers-reduced-motion nothing travels, turns or scales: the script line, seal and gold border fade in, arrivals fade in place, the satin light stays static, the chosen service fades instead of inking, the seal pulses its opacity on submit, and the dock fades instead of sliding."
+        "purpose": "Under prefers-reduced-motion nothing travels, turns or scales: the script line, seal and gold border fade in, arrivals fade in place, the satin stays still (no living satin, no scroll-lit sheen), the chosen service fades instead of inking, the seal pulses its opacity on submit, and the dock fades instead of sliding."
       }
     ],
     "breakpoints": [
@@ -477,13 +482,13 @@
   ],
   "narrative": {
     "northStar": "The Invitation Suite",
-    "overview": "The site is a printed wedding-style invitation suite laid on a bolt of wine satin: a cream cotton card with a double gold-foil border, a wax seal pressed on its top edge, photo prints of Nay's nails tucked beneath it at an angle, and small enclosure cards around it. Every surface is either the satin ground or a piece of stationery resting on it; nothing floats as a generic panel. The first card is an RSVP that really works: the service chips are a native radio group and the chosen service writes itself into the WhatsApp message.\n\nType behaves like engraved stationery: thin, high-contrast serif capitals carry the names, a formal calligraphic script signs beneath them, and widely tracked small sans capitals do the clerical work of labels and buttons. The world refuses the salon default of a full-bleed hero photo, a lone \"Agende seu horário\" button and a row of equal service cards, and it is meant to be recognisable with every word removed.\n\nMotion is stationery being handled, and each piece plays once. On load the hero print settles onto the satin, the invitation rises, its script line is written in ink, the seal stamps, the card presses flat and gold foil runs once around its border while the rule draws (about 1.9 s in all, content visible from the first frame). Further down, each arrival plays a single time as it is reached: prints are dealt, Nay's signature is written, the closing seal stamps and \"Até breve\" is written. The satin's light drifts with the scroll. Small acts answer touch: a chip gives, the composed message inks in, the seal presses on submit. Nothing loops, bounces or parallaxes; with reduced motion everything becomes a fade or an instant change of state.",
+    "overview": "The site is a printed wedding-style invitation suite laid on a bolt of wine satin: a cream cotton card with a double gold-foil border, a wax seal pressed on its top edge, photo prints of Nay's nails tucked beneath it at an angle, and small enclosure cards around it. Every surface is either the satin ground or a piece of stationery resting on it; nothing floats as a generic panel. The first card is an RSVP that really works: the service chips are a native radio group and the chosen service writes itself into the WhatsApp message.\n\nType behaves like engraved stationery: thin, high-contrast serif capitals carry the names, a formal calligraphic script signs beneath them, and widely tracked small sans capitals do the clerical work of labels and buttons. The world refuses the salon default of a full-bleed hero photo, a lone \"Agende seu horário\" button and a row of equal service cards, and it is meant to be recognisable with every word removed.\n\nMotion is stationery being handled, and each piece plays once. On load the hero print settles onto the satin, the invitation rises, its script line is written in ink, the seal stamps, the card presses flat and gold foil runs once around its border while the rule draws (about 1.9 s in all, content visible from the first frame). Further down, each arrival plays a single time as it is reached: prints are dealt, Nay's signature is written, the closing seal stamps and \"Até breve\" is written. The satin is alive under the scroll: its folds slide and ripple, the cloth rises a little slower than the page and its light sways, and about half a second after the scroll stops it lies still again; at the top of the page it is the very photograph of the cloth. Small acts answer touch: a chip gives, the composed message inks in, the seal presses on submit. Nothing loops, bounces or moves on its own; with reduced motion the satin stays still and everything else becomes a fade or an instant change of state.",
     "keyCharacteristics": [
       "Two materials only: wine satin (ground) and cream cotton stock (cards), plus white photo prints.",
       "Gold appears as foil: hairlines, rules, stars and rings, never as a fill.",
       "Serif capitals + script companion for every title.",
       "Pills for anything tappable; circles for icons; paper keeps a near-square corner.",
-      "Motion is one-shot and physical (settle, press, stamp, write, deal); the only continuous motion is the satin light following the scroll. Reduced motion keeps the fades and drops everything that travels, turns or scales."
+      "Motion is one-shot and physical (settle, press, stamp, write, deal); the satin is the one thing that answers the scroll continuously, and it comes to rest when the scroll does. Reduced motion keeps the fades and drops everything that travels, turns or scales, the living satin included."
     ],
     "rules": [
       {
@@ -525,7 +530,7 @@
       "**Don't** use a full-bleed hero photo, a lone \"Agende seu horário\" button or a row of equal service cards.",
       "**Don't** add rounded-rectangle buttons or chips; tappable controls are pills (999px), paper is 3px.",
       "**Don't** add hard offset shadows, glows or shadows inside cards; shadows fall softly downward onto the satin.",
-      "**Don't** loop, bounce, parallax or auto-play anything; arrivals play once, state changes answer a touch, and the only continuous motion is the satin light following the scroll.",
+      "**Don't** loop, bounce or auto-play anything; arrivals play once, state changes answer a touch, and only the satin follows the scroll, coming to rest with it. Nothing else drifts or parallaxes.",
       "**Don't** show the dock at 64em and up, or wider than 26rem."
     ]
   }
