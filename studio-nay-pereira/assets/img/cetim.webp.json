@@ -1,0 +1,4 @@
+{
+  "prompt": "ORIGIN: procedural texture, no image model. Wine satin generated in code with numpy: FFT-blurred noise into a directional height field, Phong-shaded folds in the brand wine (#14060a to #73192f), exported to WebP (gen/textures.py satin). Landscape 2400x1600 and portrait 1200x2000 cuts.\n",
+  "createdAt": "2026-12-16T01:05:15.926Z"
+}

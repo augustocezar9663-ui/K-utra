@@ -1,0 +1,4 @@
+{
+  "prompt": "ORIGIN: procedural raster, no image model. Wine wax seal rendered in code with numpy/PIL from a heightmap (smoothed irregular rim, pooled wax, shaded relief) with an embossed NP monogram set in Noto Serif Display (instanced static wght 420/300 via fontTools) and gold leaf fill; 720px master downscaled to 320px WebP/PNG, favicon 48px and apple-touch-icon 180px on #14060a (gen/textures.py seal).\n",
+  "createdAt": "2026-12-16T01:05:16.013Z"
+}
