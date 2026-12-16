@@ -63,6 +63,18 @@ typography:
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: "0em"
+  body-sm:
+    fontFamily: "Jost, Futura, Avenir Next, Century Gothic, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.5
+    letterSpacing: "0em"
+  small:
+    fontFamily: "Noto Serif Display, Didot, Bodoni 72, Georgia, serif"
+    fontSize: "0.875rem"
+    fontWeight: 400
+    lineHeight: 1.35
+    letterSpacing: "0em"
   label:
     fontFamily: "Jost, Futura, Avenir Next, Century Gothic, system-ui, sans-serif"
     fontSize: "0.75rem"
@@ -105,7 +117,7 @@ components:
     padding: "10px 28px"
     height: "54px"
   chip:
-    backgroundColor: "rgb(255 255 255 / .38)"
+    backgroundColor: "rgba(251, 246, 238, 0.38)"
     textColor: "{colors.ink}"
     rounded: "{rounded.pill}"
     padding: "5px 16px"
@@ -113,7 +125,7 @@ components:
   chip-selected:
     backgroundColor: "{colors.brand-wine}"
     textColor: "{colors.cotton-cream}"
-    padding: "5px 16px 5px 13px"
+    padding: "5px 10px 5px 22px"
   card:
     backgroundColor: "{colors.cotton-cream}"
     textColor: "{colors.ink}"
@@ -146,14 +158,14 @@ The site is a printed wedding-style invitation suite laid on a bolt of wine sati
 
 Type behaves like engraved stationery: thin, high-contrast serif capitals carry the names, a formal calligraphic script signs beneath them, and widely tracked small sans capitals do the clerical work of labels and buttons. The world refuses the salon default of a full-bleed hero photo, a lone "Agende seu horário" button and a row of equal service cards, and it is meant to be recognisable with every word removed.
 
-Motion is a single authored moment: the hero print settles, the invitation rises, and the seal stamps. Everything after it is quiet state change.
+Motion is stationery being handled, and each piece plays once. On load the hero print settles onto the satin, the invitation rises, its script line is written in ink, the seal stamps, the card presses flat and gold foil runs once around its border while the rule draws (about 1.9 s in all, content visible from the first frame). Further down, each arrival plays a single time as it is reached: prints are dealt, Nay's signature is written, the closing seal stamps and "Até breve" is written. The satin's light drifts with the scroll. Small acts answer touch: a chip gives, the composed message inks in, the seal presses on submit. Nothing loops, bounces or parallaxes; with reduced motion everything becomes a fade or an instant change of state.
 
 **Key Characteristics:**
 - Two materials only: wine satin (ground) and cream cotton stock (cards), plus white photo prints.
 - Gold appears as foil: hairlines, rules, stars and rings, never as a fill.
 - Serif capitals + script companion for every title.
 - Pills for anything tappable; circles for icons; paper keeps a near-square corner.
-- One entrance sequence, with a fade-only reduced-motion alternative.
+- Motion is one-shot and physical (settle, press, stamp, write, deal); the only continuous motion is the satin light following the scroll. Reduced motion keeps the fades and drops everything that travels, turns or scales.
 
 ## Colors
 
@@ -163,7 +175,7 @@ A two-material palette: near-black wine satin under cream cotton stock, with bra
 - **Brand Wine** (#5e1526): every booking action (wine pill buttons, selected chip, links and "Reservar" ctas on paper) and the script half of titles on cream. Hover deepens to **Brand Wine Hi** (#73192f).
 
 ### Neutral
-- **Satin Wine** (#14060a): page ground under the satin raster (`cetim.webp`, `cetim-retrato.webp` in portrait), solid header, theme color.
+- **Satin Wine** (#14060a): page ground under the satin raster (`cetim.webp`, `cetim-retrato.webp` in portrait), solid header, theme color. Two relit copies of the same cloth (`cetim-luz.webp`, `cetim-retrato-luz.webp`) crossfade over it as the page scrolls.
 - **Cotton Cream** (#f6eee2): card stock, always with the `papel.webp` grain tile; also button text on wine.
 - **Print White** (#fbf6ee): the border of photo prints, a touch whiter than the card stock so prints read as a different paper.
 - **Ink** (#2a0f15) and **Ink Soft** (#6b4a4e): text on paper; soft for ledes, captions, legends and notes.
@@ -191,8 +203,10 @@ A two-material palette: near-black wine satin under cream cotton stock, with bra
 - **Script** (Ballet 400, 0.98em of its title, 1.1, offset 1.1em right): the companion line inside every title ("de serviços", "de trabalhos", "de recados", "da visita"); larger on the invitation ("Nails Designer") and at the close (clamp(3.4rem, 13vw, 6rem)).
 - **Title** (400, min(1.375rem, 11cqi), 1.15, 0.06em, uppercase): menu item names; reviewer names reuse the same voice at 1.0625rem in Brand Wine.
 - **Quote** (italic 400, 1.3125rem, 1.45): guest-book review text.
-- **Caption** (italic 400, 0.9375rem, 1.35; 0.875rem in the album): print captions.
+- **Caption** (italic 400, 0.9375rem, 1.35; 1rem under the desktop hero and menu prints): print captions.
+- **Small** (italic 400, 0.875rem, 1.35): album print captions; the compact chips under 23.75em use the same size in Jost.
 - **Body** (Jost 400, 1.0625rem, 1.6): reading text, measures capped between 30ch and 52ch.
+- **Body Small** (Jost 400, 1rem, 1.5): the menu note and each menu item's description.
 - **Label** (Jost 500, 0.6875–0.75rem, 0.18–0.26em, uppercase): form legend, fact terms, review source, brand lockup, nav.
 - **Button** (Jost 500, 0.8125rem, 0.16em, uppercase; 0.12em under 26.1875em).
 
@@ -218,6 +232,8 @@ Depth is physical: stationery resting on cloth. Cards and prints cast long, soft
 - **Print shadow** (`0 1px 1px rgb(0 0 0 / .3), 0 16px 30px -14px rgb(0 0 0 / .8)`): photo prints; lifts to `0 26px 40px -16px` on hover while the print straightens.
 - **Wine button** (`0 1px 0 rgb(255 255 255 / .12) inset, 0 14px 24px -14px rgb(40 4 12 / .95)`): the slight sheen of a lacquered pill.
 - **Seal drop** (`drop-shadow(0 4px 5px rgb(0 0 0 / .45))`): the wax seal raster.
+- **Air shadow** (`0 2px 4px rgb(0 0 0 / .17), 0 46px 58px -24px rgb(0 0 0 / .52)`): paper held above the cloth. It is only ever the first frame of an arrival (settle, land), so a print is seen coming down onto the satin.
+- **Press shadow** (`0 1px 1px rgb(0 0 0 / .4), 0 12px 22px -14px rgb(0 0 0 / .8)`): the invitation pressed flat. It is only ever the middle frame of the card's press.
 
 ### Named Rules
 **The Resting Paper Rule.** Shadows only fall downward from objects lying on the satin; no glows, no hard offsets, no shadows inside a card.
@@ -235,7 +251,7 @@ Lacquered wine pills that always lead to WhatsApp or the map.
 - Focus: 2px outline, Brand Wine on paper, Gold Leaf on satin, 3px offset.
 
 ### Chips (RSVP)
-A native radio group in a fieldset under the tracked-caps legend "Escolha o serviço". Resting: 42px pill, Chip Line border, 38% white wash, Jost 0.9375rem. Hover: border to Brand Wine. Selected: fills Brand Wine with cream text and a check icon that grows in from zero width. Choosing one rewrites the italic message line ("Olá, Nay! Vim pelo site e quero agendar: …") with the service inked in from the left, and updates every booking link on the page.
+A native radio group in a fieldset under the tracked-caps legend "Escolha o serviço". Resting: 42px pill (38px under 23.75em), Chip Line border, 38% Print White wash, Jost 0.9375rem (0.875rem under 23.75em); the native input shows through 3px above and below, so the touch target is 48px (44px compact) while rows keep their 8px (6px) gap. Hover: border to Brand Wine; under the finger the chip gives (scale .96). Selected: fills Brand Wine with cream text; the check sits inside the label's own padding and the label slides over it (16 + 16 becomes 22 + 10), so the chip's outer size never changes and no row re-wraps. Choosing one rewrites the italic message line ("Olá, Nay! Vim pelo site e quero agendar: …") with the service inked in from the left, and updates every booking link on the page.
 
 ### Cards
 Cotton Cream with paper grain, 3px corners, card shadow, double gold hairline, and `container-type: inline-size`. Used for the invitation, the Cardápio menu, the two-page guest book (a gutter fold shading appears at 47.5em) and the Detalhes card.
@@ -250,7 +266,7 @@ White-bordered photos with an italic serif caption, rotated, with the print shad
 Header bar: seal + tracked two-line brand lockup, a gold-ringed pill cta "Agendar" with the WhatsApp icon (44px; icon only under 21.25em), and from 64em a tracked-caps nav whose Gold Leaf underline draws in from the left. On phones, a row of icon-ring shortcuts sits under the invitation.
 
 ### Signature: the wax seal and the reservation dock
-The seal (`selo-320`) is pressed at the invitation's top edge (68px, 84px at 64em) and closes the page at 92px. The dock is a fixed wine pill, max 26rem wide, shown only on phones and tablets below 64em, only after the RSVP has scrolled past and while no other booking button is on screen.
+The seal (`selo-320`) is pressed at the invitation's top edge (68px, 84px at 64em) and closes the page at 92px. It stamps on arrival, and on submit it presses once more (scale 1, 1.16, .93, 1 over 520 ms; an opacity pulse under reduced motion) as the WhatsApp tab opens. The dock is a fixed wine pill, max 26rem wide, shown only on phones and tablets below 64em, only after the RSVP has scrolled past and while no other booking button is on screen.
 
 ## Do's and Don'ts
 
@@ -259,13 +275,13 @@ The seal (`selo-320`) is pressed at the invitation's top edge (68px, 84px at 64e
 - **Do** pair every title's serif capitals with its script line (Brand Wine on paper, Gold Leaf on satin).
 - **Do** route every action to WhatsApp with the service already named in the message, styled as a wine pill (54px) or a tracked-caps "Reservar" link.
 - **Do** keep icons as thin-line SVGs (1.3–1.5 stroke) inside 54px rings or inline at 1.15em.
-- **Do** tilt prints by small fixed angles (under 5°) and let them straighten on hover only where hover exists.
-- **Do** give any new entrance motion a reduced-motion alternative that fades or switches instead of travelling or turning.
+- **Do** tilt prints by small fixed angles (under 5° at rest) and let them straighten on hover only where hover exists. An arrival may toss a print further (about 6° at the start of its deal) as long as it lands on the rest tilt.
+- **Do** play every arrival once, hold it back only below the fold so nothing on screen blinks out, and give any new motion a reduced-motion alternative that fades or switches instead of travelling, turning or scaling.
 
 ### Don't:
 - **Don't** fill areas with gold; it is foil (lines, rules, stars, rings) only.
 - **Don't** use a full-bleed hero photo, a lone "Agende seu horário" button or a row of equal service cards.
 - **Don't** add rounded-rectangle buttons or chips; tappable controls are pills (999px), paper is 3px.
 - **Don't** add hard offset shadows, glows or shadows inside cards; shadows fall softly downward onto the satin.
-- **Don't** add a second entrance moment; the settle, rise and stamp sequence is the only authored motion.
+- **Don't** loop, bounce, parallax or auto-play anything; arrivals play once, state changes answer a touch, and the only continuous motion is the satin light following the scroll.
 - **Don't** show the dock at 64em and up, or wider than 26rem.

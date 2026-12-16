@@ -1,0 +1,4 @@
+{
+  "prompt": "ORIGIN: procedural texture, no image model. Second lighting of the same wine satin: identical numpy height field and seeds as cetim.webp / cetim-retrato.webp, with the Phong light moved so it crosses each fold from the other side (gen/textures.py satin-luz). Used as the scroll-driven crossfade target behind the page. Landscape 2400x1600 and portrait 1200x2000 cuts.\n",
+  "createdAt": "2026-12-16T01:49:13.174Z"
+}

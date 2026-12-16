@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-16T01:20:00Z",
+  "generatedAt": "2026-12-16T15:14:22Z",
   "title": "Design System: Studio Nay Pereira – Nails Designer",
   "extensions": {
     "colorMeta": {
@@ -72,7 +72,7 @@
         "role": "neutral",
         "displayName": "Print White",
         "canonical": "#fbf6ee",
-        "source": "literal #fbf6ee in .print",
+        "source": "--print-white",
         "tonalRamp": [
           "#32291a",
           "#5f4926",
@@ -230,6 +230,14 @@
         "displayName": "Body",
         "purpose": "Reading text."
       },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "The menu note and each menu item's description."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Album print captions; compact chips under 23.75em."
+      },
       "label": {
         "displayName": "Label",
         "purpose": "Tracked small sans capitals: legends, fact terms, sources, nav."
@@ -266,6 +274,16 @@
         "purpose": "Wine pill in the floating dock."
       },
       {
+        "name": "shadow-air",
+        "value": "0 2px 4px rgb(0 0 0 / .17), 0 46px 58px -24px rgb(0 0 0 / .52)",
+        "purpose": "Paper held above the cloth: only ever the first frame of an arrival (settle, land)."
+      },
+      {
+        "name": "shadow-press",
+        "value": "0 1px 1px rgb(0 0 0 / .4), 0 12px 22px -14px rgb(0 0 0 / .8)",
+        "purpose": "The invitation pressed flat: only ever the middle frame of the card's press."
+      },
+      {
         "name": "seal-drop",
         "value": "drop-shadow(0 4px 5px rgb(0 0 0 / .45))",
         "purpose": "Wax seal on the invitation (0 6px 8px / .5 at the close)."
@@ -280,37 +298,72 @@
       {
         "name": "ease",
         "value": "cubic-bezier(.16, 1, .3, 1)",
-        "purpose": "All transitions and the entrance (--ease)."
+        "purpose": "State changes and the soft landings: settle, rise, deal (--ease)."
       },
       {
         "name": "settle",
-        "value": "1.2s; from translate(-14px,-22px) rotate(-5deg)",
-        "purpose": "Hero print (and enclosure, +.25s) settling onto the satin."
+        "value": "1s (enclosure card .15s later); from translate(-14px,-22px) rotate(-5deg) under the air shadow",
+        "purpose": "Hero print and enclosure card settling onto the satin on load."
       },
       {
         "name": "rise",
-        "value": "1s, .1s delay; from translateY(30px)",
-        "purpose": "Invitation card rising."
+        "value": ".8s, .05s delay; from translateY(16px)",
+        "purpose": "Invitation card rising into place."
+      },
+      {
+        "name": "write",
+        "value": "cubic-bezier(.3, .15, .35, 1); mask wipe left to right behind a soft ink edge. Invitation script .9s at .35s; Nay's signature 1.2s at .1s; closing \"Até breve\" 1.1s at .45s",
+        "purpose": "Script lines are written in ink rather than faded in."
       },
       {
         "name": "stamp",
-        "value": ".8s, .7s delay, cubic-bezier(.3, .7, .2, 1); scale 1.7 rotate -18deg to rest with overshoot",
-        "purpose": "Wax seal stamping."
+        "value": "cubic-bezier(.3, .7, .2, 1); scale 1.7 rotate -18deg to rest with a small overshoot. Invitation seal .7s at .65s; closing seal .8s",
+        "purpose": "The wax seal stamping, on the invitation and again at the close."
+      },
+      {
+        "name": "press",
+        "value": ".5s at 1s, cubic-bezier(.3, .7, .2, 1); scale .988 with the press shadow at 30%",
+        "purpose": "The card gives a little under the seal."
+      },
+      {
+        "name": "gild",
+        "value": ".75s at 1.05s (second hairline 1.15s), cubic-bezier(.5, 0, .25, 1); conic mask sweep from 0deg to 190deg; the ornamental rule draws in step (.6s, stroke-dashoffset 70 to 0)",
+        "purpose": "Gold foil runs out from under the seal both ways round the double border and meets at the foot. Foil stays a line."
+      },
+      {
+        "name": "deal",
+        "value": ".75s, --ease, 80ms stagger (at most 5 steps); from translate(0,-22px) scale 1.05 rotate(-5deg to 4.5deg), opacity in by 40%. The print's shadow lands from the air shadow",
+        "purpose": "Prints are dealt onto the satin as they are reached, once. Armed only below the fold, with a footer safety net so nothing stays hidden."
+      },
+      {
+        "name": "sheen",
+        "value": "animation-timeline: scroll(root), linear; opacity 0 to .9, behind @supports",
+        "purpose": "A relit copy of the satin fades in over the ground as the page is read. The only continuous motion; text over it holds AA."
+      },
+      {
+        "name": "seal-press",
+        "value": "520ms; scale 1, 1.16 at 30%, .93 at 65%, 1; cubic-bezier(.3, .7, .2, 1) on every leg (Web Animations API)",
+        "purpose": "The seal presses once more on submit while the WhatsApp tab opens. The link click stays synchronous."
+      },
+      {
+        "name": "chip-press",
+        "value": ".15s; scale .96 under the finger",
+        "purpose": "A chip gives when touched. Its padding slides 16+16 to 22+10 on selection so its outer size never changes."
       },
       {
         "name": "ink",
         "value": ".55s; clip-path inset(0 100% 0 0) to inset(0)",
-        "purpose": "Chosen service inking into the RSVP message."
+        "purpose": "The chosen service inking into the RSVP message."
       },
       {
         "name": "state",
         "value": ".25s–.5s with --ease",
-        "purpose": "Chip .25s, buttons/links .3s, arrows .35s, header .4s, prints and dock .5s."
+        "purpose": "Chip .25s, buttons and links .3s, arrows .35s, header .4s, prints and dock .5s."
       },
       {
         "name": "reduced-motion",
-        "value": "fade .3s ease",
-        "purpose": "Under prefers-reduced-motion: no entrance, ink becomes a fade, dock fades instead of sliding, nothing translates or rotates on hover."
+        "value": "fade .3s–.6s, ease",
+        "purpose": "Under prefers-reduced-motion nothing travels, turns or scales: the script line, seal and gold border fade in, arrivals fade in place, the satin light stays static, the chosen service fades instead of inking, the seal pulses its opacity on submit, and the dock fades instead of sliding."
       }
     ],
     "breakpoints": [
@@ -385,9 +438,9 @@
       "name": "RSVP Chips",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "Native radio group; the chosen service is written into the WhatsApp message.",
+      "description": "Native radio group; the chosen service is written into the WhatsApp message. The tick sits inside the label's own padding, so a chosen chip keeps its outer size, and the input shows through 3px above and below so the touch target reaches 44px or more.",
       "html": "<fieldset class=\"ds-rsvp\"><legend>Escolha o serviço</legend><div class=\"ds-chips\"><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-s\" checked><span><svg class=\"ds-check\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 6 9 17l-5-5\"/></svg>Molde F1</span></label><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-s\"><span><svg class=\"ds-check\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 6 9 17l-5-5\"/></svg>Manutenção</span></label><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-s\"><span><svg class=\"ds-check\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 6 9 17l-5-5\"/></svg>Nail art</span></label></div></fieldset>",
-      "css": ":root{--brand:#5e1526;--brand-hi:#73192f;--cream:#f6eee2;--ink:#2a0f15;--ink-2:#6b4a4e;--line:#9a7466;--gold:#b48c4c;--gold-hi:#d9b979;--on-wine:#f4e8dd;--wine-950:#14060a;--ease:cubic-bezier(.16,1,.3,1);--ring:color-mix(in srgb,#d9b979 55%,transparent)}.ds-rsvp{border:0;margin:0;padding:20px;background:var(--cream)}.ds-rsvp legend{display:block;width:100%;margin:0 0 12px;padding:0;font:500 .75rem/1.2 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);text-align:center}.ds-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.ds-chip{position:relative}.ds-chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.ds-chip span{display:inline-flex;align-items:center;gap:0;min-height:42px;padding:5px 16px;border:1px solid var(--line);border-radius:999px;background:rgb(255 255 255 / .38);font:400 .9375rem/1.15 'Jost',sans-serif;color:var(--ink);transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),padding .25s var(--ease),gap .25s var(--ease)}.ds-check{width:0;height:15px;opacity:0;transition:width .25s var(--ease),opacity .2s var(--ease)}.ds-chip:hover span{border-color:var(--brand)}.ds-chip input:checked+span{background:var(--brand);border-color:var(--brand);color:var(--cream);gap:6px;padding:5px 16px 5px 13px}.ds-chip input:checked+span .ds-check{width:15px;opacity:1}.ds-chip input:focus-visible+span{outline:2px solid var(--brand);outline-offset:3px}.ds-chip input:active+span{transform:translateY(1px)}"
+      "css": ":root{--brand:#5e1526;--brand-hi:#73192f;--cream:#f6eee2;--ink:#2a0f15;--ink-2:#6b4a4e;--line:#9a7466;--gold:#b48c4c;--gold-hi:#d9b979;--on-wine:#f4e8dd;--wine-950:#14060a;--ease:cubic-bezier(.16,1,.3,1);--ring:color-mix(in srgb,#d9b979 55%,transparent)}.ds-rsvp{border:0;margin:0;padding:20px;background:var(--cream)}.ds-rsvp legend{display:block;width:100%;margin:0 0 12px;padding:0;font:500 .75rem/1.2 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);text-align:center}.ds-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.ds-chip{position:relative;cursor:pointer}.ds-chip input{position:absolute;top:-3px;left:0;width:100%;height:calc(100% + 6px);margin:0;opacity:0;cursor:pointer}.ds-chip span{position:relative;display:inline-flex;align-items:center;min-height:42px;padding:5px 16px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,#fbf6ee 38%,transparent);font:400 .9375rem/1.15 'Jost',sans-serif;color:var(--ink);text-align:center;transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),padding .25s var(--ease),scale .15s var(--ease)}.ds-check{position:absolute;inset-block:0;left:6px;margin-block:auto;width:12px;height:12px;opacity:0;stroke-width:2.2;transition:opacity .2s var(--ease)}.ds-chip:hover span{border-color:var(--brand)}.ds-chip input:checked+span{background:var(--brand);border-color:var(--brand);color:var(--cream);padding-left:22px;padding-right:10px}.ds-chip input:checked+span .ds-check{opacity:1}.ds-chip input:focus-visible+span{outline:2px solid var(--brand);outline-offset:3px}.ds-chip input:active+span{scale:.96}"
     },
     {
       "name": "Cotton Card",
@@ -424,13 +477,13 @@
   ],
   "narrative": {
     "northStar": "The Invitation Suite",
-    "overview": "The site is a printed wedding-style invitation suite laid on a bolt of wine satin: a cream cotton card with a double gold-foil border, a wax seal pressed on its top edge, photo prints of Nay's nails tucked beneath it at an angle, and small enclosure cards around it. Every surface is either the satin ground or a piece of stationery resting on it; nothing floats as a generic panel. The first card is an RSVP that really works: the service chips are a native radio group and the chosen service writes itself into the WhatsApp message.\n\nType behaves like engraved stationery: thin, high-contrast serif capitals carry the names, a formal calligraphic script signs beneath them, and widely tracked small sans capitals do the clerical work of labels and buttons. The world refuses the salon default of a full-bleed hero photo, a lone \"Agende seu horário\" button and a row of equal service cards, and it is meant to be recognisable with every word removed.\n\nMotion is a single authored moment: the hero print settles, the invitation rises, and the seal stamps. Everything after it is quiet state change.",
+    "overview": "The site is a printed wedding-style invitation suite laid on a bolt of wine satin: a cream cotton card with a double gold-foil border, a wax seal pressed on its top edge, photo prints of Nay's nails tucked beneath it at an angle, and small enclosure cards around it. Every surface is either the satin ground or a piece of stationery resting on it; nothing floats as a generic panel. The first card is an RSVP that really works: the service chips are a native radio group and the chosen service writes itself into the WhatsApp message.\n\nType behaves like engraved stationery: thin, high-contrast serif capitals carry the names, a formal calligraphic script signs beneath them, and widely tracked small sans capitals do the clerical work of labels and buttons. The world refuses the salon default of a full-bleed hero photo, a lone \"Agende seu horário\" button and a row of equal service cards, and it is meant to be recognisable with every word removed.\n\nMotion is stationery being handled, and each piece plays once. On load the hero print settles onto the satin, the invitation rises, its script line is written in ink, the seal stamps, the card presses flat and gold foil runs once around its border while the rule draws (about 1.9 s in all, content visible from the first frame). Further down, each arrival plays a single time as it is reached: prints are dealt, Nay's signature is written, the closing seal stamps and \"Até breve\" is written. The satin's light drifts with the scroll. Small acts answer touch: a chip gives, the composed message inks in, the seal presses on submit. Nothing loops, bounces or parallaxes; with reduced motion everything becomes a fade or an instant change of state.",
     "keyCharacteristics": [
       "Two materials only: wine satin (ground) and cream cotton stock (cards), plus white photo prints.",
       "Gold appears as foil: hairlines, rules, stars and rings, never as a fill.",
       "Serif capitals + script companion for every title.",
       "Pills for anything tappable; circles for icons; paper keeps a near-square corner.",
-      "One entrance sequence, with a fade-only reduced-motion alternative."
+      "Motion is one-shot and physical (settle, press, stamp, write, deal); the only continuous motion is the satin light following the scroll. Reduced motion keeps the fades and drops everything that travels, turns or scales."
     ],
     "rules": [
       {
@@ -464,15 +517,15 @@
       "**Do** pair every title's serif capitals with its script line (Brand Wine on paper, Gold Leaf on satin).",
       "**Do** route every action to WhatsApp with the service already named in the message, styled as a wine pill (54px) or a tracked-caps \"Reservar\" link.",
       "**Do** keep icons as thin-line SVGs (1.3–1.5 stroke) inside 54px rings or inline at 1.15em.",
-      "**Do** tilt prints by small fixed angles (under 5°) and let them straighten on hover only where hover exists.",
-      "**Do** give any new entrance motion a reduced-motion alternative that fades or switches instead of travelling or turning."
+      "**Do** tilt prints by small fixed angles (under 5° at rest) and let them straighten on hover only where hover exists. An arrival may toss a print further (about 6° at the start of its deal) as long as it lands on the rest tilt.",
+      "**Do** play every arrival once, hold it back only below the fold so nothing on screen blinks out, and give any new motion a reduced-motion alternative that fades or switches instead of travelling, turning or scaling."
     ],
     "donts": [
       "**Don't** fill areas with gold; it is foil (lines, rules, stars, rings) only.",
       "**Don't** use a full-bleed hero photo, a lone \"Agende seu horário\" button or a row of equal service cards.",
       "**Don't** add rounded-rectangle buttons or chips; tappable controls are pills (999px), paper is 3px.",
       "**Don't** add hard offset shadows, glows or shadows inside cards; shadows fall softly downward onto the satin.",
-      "**Don't** add a second entrance moment; the settle, rise and stamp sequence is the only authored motion.",
+      "**Don't** loop, bounce, parallax or auto-play anything; arrivals play once, state changes answer a touch, and the only continuous motion is the satin light following the scroll.",
       "**Don't** show the dock at 64em and up, or wider than 26rem."
     ]
   }

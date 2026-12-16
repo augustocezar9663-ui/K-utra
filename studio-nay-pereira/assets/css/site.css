@@ -38,6 +38,7 @@
   --brand: #5e1526;
   --brand-hi: #73192f;
   --cream: #f6eee2;
+  --print-white: #fbf6ee;
   --ink: #2a0f15;
   --ink-2: #6b4a4e;
   --line: #9a7466;
@@ -58,6 +59,8 @@
   --ease: cubic-bezier(.16, 1, .3, 1);
   --shadow-card: 0 1px 2px rgb(0 0 0 / .35), 0 26px 50px -20px rgb(0 0 0 / .75);
   --shadow-print: 0 1px 1px rgb(0 0 0 / .3), 0 16px 30px -14px rgb(0 0 0 / .8);
+  --shadow-air: 0 2px 4px rgb(0 0 0 / .17), 0 46px 58px -24px rgb(0 0 0 / .52);
+  --shadow-press: 0 1px 1px rgb(0 0 0 / .4), 0 12px 22px -14px rgb(0 0 0 / .8);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -239,7 +242,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .print {
   margin: 0;
   padding: 8px;
-  background: #fbf6ee;
+  background: var(--print-white);
   box-shadow: var(--shadow-print);
 }
 .print img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -288,8 +291,11 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   font: 300 min(clamp(2.15rem, 10vw, 4.4rem), 21cqi)/.98 var(--serif);
   letter-spacing: .04em;
 }
+/* script lines carry padding that holds their swashes, so the writing mask never clips them;
+   the negative margins give the space back */
 .invite__script {
-  margin-top: .06em;
+  margin-top: calc(.06em - .3em); margin-bottom: -.24em;
+  padding: .3em .12em .24em;
   font: 400 min(clamp(2rem, 8.6vw, 3.1rem), 28cqi)/1.05 var(--script);
   color: var(--brand);
 }
@@ -307,27 +313,36 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   color: var(--ink-2); text-align: center;
 }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.chip { position: relative; }
+.chip { position: relative; cursor: pointer; }
+/* the pill is 38-42px tall; the input shows through 3px above and below it, so the target reaches
+   44px or more. Rows sit 6-8px apart, so the slop never overlaps a neighbour */
 .chip input {
-  position: absolute; inset: 0; width: 100%; height: 100%;
+  position: absolute; top: -3px; left: 0; width: 100%; height: calc(100% + 6px);
   margin: 0; opacity: 0; cursor: pointer;
 }
 .chip span {
-  display: inline-flex; align-items: center; gap: 0;
+  position: relative;
+  display: inline-flex; align-items: center;
   min-height: 42px; padding: 5px 16px;
   border: 1px solid var(--line); border-radius: 999px;
-  background: rgb(255 255 255 / .38);
+  background: color-mix(in srgb, var(--print-white) 38%, transparent);
   font: 400 .9375rem/1.15 var(--sans); color: var(--ink);
   text-align: center;
-  transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), padding .25s var(--ease), gap .25s var(--ease);
+  transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), padding .25s var(--ease), scale .15s var(--ease);
 }
-.chip .i--check { width: 0; height: 15px; opacity: 0; stroke-width: 2; transition: width .25s var(--ease), opacity .2s var(--ease); }
+/* the tick sits in the label's own padding and the label slides over for it (16+16 becomes 22+10),
+   so a chosen chip keeps its size: neighbours never move and no row ever re-wraps */
+.chip .i--check {
+  position: absolute; inset-block: 0; left: 6px; margin-block: auto;
+  width: 12px; height: 12px; opacity: 0; stroke-width: 2.2;
+  transition: opacity .2s var(--ease);
+}
 .chip:hover span { border-color: var(--brand); }
 .chip input:checked + span {
   background: var(--brand); border-color: var(--brand); color: var(--cream);
-  gap: 6px; padding: 5px 16px 5px 13px;
+  padding-left: 22px; padding-right: 10px;
 }
-.chip input:checked + span .i--check { width: 15px; opacity: 1; }
+.chip input:checked + span .i--check { opacity: 1; }
 .chip input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 3px; }
 
 .rsvp__msg {
@@ -415,7 +430,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .menu__cta:hover .i { translate: 3px 0; }
 
 /* álbum */
-.album { max-width: 1280px; margin: 0 auto; }
+.album { max-width: 1280px; margin: 0 auto; overflow-x: clip; }
 .sec-head { text-align: center; margin-bottom: clamp(28px, 5vw, 48px); }
 .sec-head .rule { color: var(--gold-hi); }
 .sec-head p { color: var(--on-wine-2); max-width: 40ch; margin: 0 auto; }
@@ -425,10 +440,10 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 }
 .prints li { break-inside: avoid; padding: 6px 2px 16px; }
 .prints .print { padding: 6px 6px 0; rotate: var(--tilt, 0deg); transition: rotate .5s var(--ease), translate .5s var(--ease), box-shadow .5s var(--ease); }
-.prints li:nth-child(4n+1) { --tilt: -1.4deg; }
-.prints li:nth-child(4n+2) { --tilt: 1.1deg; }
-.prints li:nth-child(4n+3) { --tilt: .6deg; }
-.prints li:nth-child(4n+4) { --tilt: -.8deg; }
+.prints li:nth-child(4n+1) { --tilt: -1.4deg; --toss: -5deg; }
+.prints li:nth-child(4n+2) { --tilt: 1.1deg; --toss: 4.5deg; }
+.prints li:nth-child(4n+3) { --tilt: .6deg; --toss: 4deg; }
+.prints li:nth-child(4n+4) { --tilt: -.8deg; --toss: -4.5deg; }
 .prints .print figcaption { font-size: .875rem; padding: 8px 4px 10px; }
 @media (hover: hover) {
   .prints .print:hover { rotate: 0deg; translate: 0 -4px; box-shadow: 0 1px 1px rgb(0 0 0 / .3), 0 26px 40px -16px rgb(0 0 0 / .85); }
@@ -461,7 +476,11 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   box-shadow: 0 0 0 1px var(--gold-hi), 0 0 0 7px var(--wine-950), 0 0 0 8px var(--ring), 0 20px 40px -16px rgb(0 0 0 / .9);
 }
 .about__text p:not(.about__sign) { margin-top: 14px; color: var(--on-wine-2); max-width: 52ch; }
-.about__sign { margin-top: 10px; font: 400 2.4rem/1 var(--script); color: var(--gold-hi); }
+.about__sign {
+  width: fit-content;
+  margin: calc(16px - .34em) auto -.26em; padding: .34em .12em .26em;
+  font: 400 2.4rem/1 var(--script); color: var(--gold-hi);
+}
 
 /* detalhes */
 .details { display: grid; justify-items: center; }
@@ -481,7 +500,10 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 /* closing */
 .close { display: grid; justify-items: center; text-align: center; padding: clamp(72px, 10vw, 128px) var(--gutter) clamp(72px, 9vw, 112px); }
 .close__seal { width: 92px; height: 92px; filter: drop-shadow(0 6px 8px rgb(0 0 0 / .5)); }
-.close__title { margin-top: 10px; font: 400 clamp(3.4rem, 13vw, 6rem)/1.05 var(--script); color: var(--gold-hi); }
+.close__title {
+  margin: calc(16px - .32em) 0 -.08em; padding: .32em .12em .08em;
+  font: 400 clamp(3.4rem, 13vw, 6rem)/1.05 var(--script); color: var(--gold-hi);
+}
 .close p { max-width: 36ch; margin: 8px auto 28px; color: var(--on-wine-2); }
 
 /* footer */
@@ -531,7 +553,8 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 @media (max-width: 23.75em) {
   .chips { gap: 6px; }
   .chip span { padding: 5px 12px; font-size: .875rem; }
-  .chip input:checked + span { padding: 5px 12px 5px 10px; }
+  .chip .i--check { left: 4px; width: 10px; height: 10px; }
+  .chip input:checked + span { padding-left: 17px; padding-right: 7px; }
 }
 
 /* ---------- wider screens ---------- */
@@ -546,7 +569,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   .book { grid-template-columns: 1fr 1fr; }
   .book {
     background-image:
-      linear-gradient(90deg, transparent 46%, rgb(60 18 24 / .07) 49.2%, rgb(60 18 24 / .2) 50%, rgb(60 18 24 / .07) 50.8%, transparent 54%),
+      linear-gradient(90deg, transparent 46%, color-mix(in srgb, var(--ink) 7%, transparent) 49.2%, color-mix(in srgb, var(--ink) 20%, transparent) 50%, color-mix(in srgb, var(--ink) 7%, transparent) 50.8%, transparent 54%),
       url("../img/papel.webp");
   }
   .book__page { padding: 64px 48px 56px; }
@@ -556,6 +579,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   .about { grid-template-columns: auto 1fr; justify-items: start; text-align: left; gap: 36px; align-items: center; }
   .about .title { text-align: left; }
   .about .title__script { padding-left: 1.1em; }
+  .about__sign { margin-left: -.12em; }
 }
 
 @media (min-width: 64em) {
@@ -665,13 +689,24 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   .invite { padding: 72px 56px 36px; }
 }
 
-/* ---------- motion ---------- */
+/* ---------- motion ----------
+   One stationery choreography. On load the invitation is placed, written, sealed and
+   gilded; further down a few things arrive once, when reached. Nothing loops. */
+@property --sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 190deg;
+}
+
 @keyframes settle {
-  from { transform: translate(-14px, -22px) rotate(-5deg); }
+  from {
+    transform: translate(-14px, -22px) rotate(-5deg);
+    box-shadow: var(--shadow-air);
+  }
   to { transform: none; }
 }
 @keyframes rise {
-  from { transform: translateY(30px); }
+  from { transform: translateY(16px); }
   to { transform: none; }
 }
 @keyframes stamp {
@@ -680,6 +715,39 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   78% { transform: scale(1.03) rotate(-1deg); }
   100% { transform: none; }
 }
+/* the card gives a little under the seal */
+@keyframes press {
+  30% { scale: .988; box-shadow: var(--shadow-press); }
+}
+/* gold foil runs out from under the seal, both ways round the card, and meets at the foot */
+@keyframes gild {
+  from { --sweep: 0deg; }
+  to { --sweep: 190deg; }
+}
+@keyframes rule-draw {
+  from { stroke-dashoffset: 70; }
+  to { stroke-dashoffset: 0; }
+}
+/* script lines are written left to right behind a soft ink edge */
+@keyframes write {
+  from {
+    -webkit-mask: linear-gradient(90deg, currentColor 45%, transparent 55%) 100% 0 / 222.22% 100% no-repeat;
+    mask: linear-gradient(90deg, currentColor 45%, transparent 55%) 100% 0 / 222.22% 100% no-repeat;
+  }
+  to {
+    -webkit-mask: linear-gradient(90deg, currentColor 45%, transparent 55%) 0 0 / 222.22% 100% no-repeat;
+    mask: linear-gradient(90deg, currentColor 45%, transparent 55%) 0 0 / 222.22% 100% no-repeat;
+  }
+}
+/* prints are dealt onto the satin: dropped from a little above, landing on their tilt */
+@keyframes deal {
+  from { opacity: 0; translate: 0 -22px; scale: 1.05; rotate: var(--toss, 4deg); }
+  40% { opacity: 1; }
+  to { opacity: 1; translate: 0 0; scale: 1; rotate: 0deg; }
+}
+@keyframes land {
+  from { box-shadow: var(--shadow-air); }
+}
 @keyframes ink {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0 0 0 0); }
@@ -687,21 +755,75 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 @keyframes fade {
   from { opacity: 0; }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .print--hero { animation: settle 1.2s var(--ease) both; }
-  .invite { animation: rise 1s .1s var(--ease) both; }
-  .invite__seal { animation: stamp .8s .7s cubic-bezier(.3, .7, .2, 1) both; }
-  .enclosure { animation: settle 1.2s .25s var(--ease) both; }
+@keyframes sheen {
+  to { opacity: .9; }
 }
 
-/* reduced motion: nothing travels or turns; state changes fade or switch */
+/* arrivals are hidden only after the script arms them, and only below the fold */
+.prints > li[data-motion="armed"],
+.about__sign[data-motion="armed"],
+.close[data-motion="armed"] :is(.close__seal, .close__title) { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* placed, written, sealed, gilded */
+  .print--hero { animation: settle 1s var(--ease) backwards; }
+  .invite { animation: rise .8s .05s var(--ease) backwards, press .5s 1s cubic-bezier(.3, .7, .2, 1) backwards; }
+  .invite__script { animation: write .9s .35s cubic-bezier(.3, .15, .35, 1) backwards; }
+  .invite__seal { animation: stamp .7s .65s cubic-bezier(.3, .7, .2, 1) backwards; }
+  .invite::before,
+  .invite::after {
+    -webkit-mask: conic-gradient(currentColor var(--sweep), transparent 0deg calc(360deg - var(--sweep)), currentColor 0deg);
+    mask: conic-gradient(currentColor var(--sweep), transparent 0deg calc(360deg - var(--sweep)), currentColor 0deg);
+    animation: gild .75s 1.05s cubic-bezier(.5, 0, .25, 1) backwards;
+  }
+  .invite::after { animation-delay: 1.15s; }
+  .invite .rule { stroke-dasharray: 70; animation: rule-draw .6s 1.05s cubic-bezier(.5, 0, .25, 1) backwards; }
+  .enclosure { animation: settle 1s .15s var(--ease) backwards; }
+
+  /* arrivals */
+  .prints > li[data-motion="play"] { animation: deal .75s var(--d, 0ms) var(--ease) backwards; }
+  .prints > li[data-motion="play"] .print { animation: land .75s var(--d, 0ms) var(--ease) backwards; }
+  .about__sign[data-motion="play"] { animation: write 1.2s .1s cubic-bezier(.3, .15, .35, 1) backwards; }
+  .close[data-motion="play"] .close__seal { animation: stamp .8s cubic-bezier(.3, .7, .2, 1) backwards; }
+  .close[data-motion="play"] .close__title { animation: write 1.1s .45s cubic-bezier(.3, .15, .35, 1) backwards; }
+
+  /* a chip gives under the finger */
+  .chip input:active + span { scale: .96; }
+
+  /* the light on the satin moves as the page is read */
+  @supports (animation-timeline: scroll()) {
+    .ground::after {
+      content: ""; position: absolute; inset: 0;
+      background: url("../img/cetim-retrato-luz.webp") center / cover no-repeat;
+      opacity: 0;
+      animation: sheen linear both;
+      animation-timeline: scroll(root);
+    }
+    @media (min-aspect-ratio: 1/1) {
+      .ground::after { background-image: url("../img/cetim-luz.webp"); }
+    }
+  }
+}
+
+/* reduced motion: nothing travels, turns or scales; arrivals and state changes fade */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .invite__script { animation: fade .6s .25s ease backwards; }
+  .invite__seal { animation: fade .5s .45s ease backwards; }
+  .invite::before,
+  .invite::after { animation: fade .6s .7s ease backwards; }
+  .prints > li[data-motion="play"],
+  .about__sign[data-motion="play"],
+  .close[data-motion="play"] :is(.close__seal, .close__title) { animation: fade .6s var(--d, 0ms) ease backwards; }
+  .close[data-motion="play"] .close__title { animation-delay: .2s; }
   .rsvp__msg .is-inked { animation: fade .3s ease both; }
   .btn:hover .i--arrow, .menu__cta:hover .i, .btn:active { translate: none; transform: none; }
   .prints .print:hover { rotate: var(--tilt, 0deg); translate: none; }
   .chip span, .chip .i--check { transition-property: background-color, color, border-color, opacity; }
   .dock { translate: none; opacity: 0; transition: opacity .3s ease, visibility 0s linear .3s; }
   .dock.is-on { opacity: 1; transition: opacity .3s ease, visibility 0s; }
+}
+
+@media print {
+  [data-motion="armed"], [data-motion="armed"] * { opacity: 1 !important; }
 }
