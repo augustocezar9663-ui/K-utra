@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T01:20:00Z",
+  "title": "Design System: Studio Nay Pereira – Nails Designer",
+  "extensions": {
+    "colorMeta": {
+      "satin-wine": {
+        "role": "neutral",
+        "displayName": "Satin Wine",
+        "canonical": "#14060a",
+        "source": "--wine-950",
+        "tonalRamp": [
+          "#311c22",
+          "#5b2938",
+          "#84384e",
+          "#ac4965",
+          "#be6f86",
+          "#cd98a7",
+          "#dfc4cb",
+          "#f5eff1"
+        ]
+      },
+      "brand-wine": {
+        "role": "primary",
+        "displayName": "Brand Wine",
+        "canonical": "#5e1526",
+        "source": "--brand",
+        "tonalRamp": [
+          "#321a20",
+          "#602533",
+          "#8b3146",
+          "#b5405b",
+          "#c5687e",
+          "#d293a2",
+          "#e1c1c9",
+          "#f6eff0"
+        ]
+      },
+      "brand-wine-hi": {
+        "role": "primary",
+        "displayName": "Brand Wine Hi",
+        "canonical": "#73192f",
+        "source": "--brand-hi",
+        "tonalRamp": [
+          "#331a20",
+          "#602433",
+          "#8c3147",
+          "#b53f5c",
+          "#c5677e",
+          "#d293a2",
+          "#e1c1c9",
+          "#f6eff0"
+        ]
+      },
+      "cotton-cream": {
+        "role": "neutral",
+        "displayName": "Cotton Cream",
+        "canonical": "#f6eee2",
+        "source": "--cream",
+        "tonalRamp": [
+          "#30281c",
+          "#5b472a",
+          "#846639",
+          "#ab844a",
+          "#bd9e70",
+          "#cdb898",
+          "#ded4c4",
+          "#f5f3ef"
+        ]
+      },
+      "print-white": {
+        "role": "neutral",
+        "displayName": "Print White",
+        "canonical": "#fbf6ee",
+        "source": "literal #fbf6ee in .print",
+        "tonalRamp": [
+          "#32291a",
+          "#5f4926",
+          "#8a6833",
+          "#b38842",
+          "#c4a169",
+          "#d1ba94",
+          "#e1d5c1",
+          "#f6f3ef"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#2a0f15",
+        "source": "--ink",
+        "tonalRamp": [
+          "#2f1d21",
+          "#582c36",
+          "#803d4c",
+          "#a64f62",
+          "#b97483",
+          "#ca9ba5",
+          "#ddc5ca",
+          "#f5f0f1"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#6b4a4e",
+        "source": "--ink-2",
+        "tonalRamp": [
+          "#2a2324",
+          "#4b3a3c",
+          "#6b5155",
+          "#8b6a6e",
+          "#a4898c",
+          "#bca9ac",
+          "#d6ccce",
+          "#f3f1f1"
+        ]
+      },
+      "chip-line": {
+        "role": "neutral",
+        "displayName": "Chip Line",
+        "canonical": "#9a7466",
+        "source": "--line",
+        "tonalRamp": [
+          "#2a2422",
+          "#4c3e39",
+          "#6d5850",
+          "#8d7268",
+          "#a59087",
+          "#bdaea8",
+          "#d6cfcc",
+          "#f3f2f1"
+        ]
+      },
+      "gold-foil": {
+        "role": "tertiary",
+        "displayName": "Gold Foil",
+        "canonical": "#b48c4c",
+        "source": "--gold",
+        "tonalRamp": [
+          "#2e281e",
+          "#55472f",
+          "#7b6541",
+          "#a08355",
+          "#b49d78",
+          "#c7b79e",
+          "#dbd3c7",
+          "#f5f3f0"
+        ]
+      },
+      "gold-leaf": {
+        "role": "tertiary",
+        "displayName": "Gold Leaf",
+        "canonical": "#d9b979",
+        "source": "--gold-hi",
+        "tonalRamp": [
+          "#312a1c",
+          "#5c4b28",
+          "#866c37",
+          "#ae8b47",
+          "#bfa46e",
+          "#cebc97",
+          "#dfd6c3",
+          "#f5f3ef"
+        ]
+      },
+      "on-wine": {
+        "role": "neutral",
+        "displayName": "On Wine",
+        "canonical": "#f4e8dd",
+        "source": "--on-wine",
+        "tonalRamp": [
+          "#30261c",
+          "#5a412b",
+          "#835d3a",
+          "#a9784b",
+          "#bc9571",
+          "#ccb199",
+          "#ded1c4",
+          "#f5f2ef"
+        ]
+      },
+      "on-wine-soft": {
+        "role": "neutral",
+        "displayName": "On Wine Soft",
+        "canonical": "#d3bab0",
+        "source": "--on-wine-2",
+        "tonalRamp": [
+          "#2c2421",
+          "#503d35",
+          "#72564a",
+          "#956f60",
+          "#ab8e82",
+          "#c1aca4",
+          "#d8ceca",
+          "#f4f2f1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The studio name on the invitation only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles in thin serif capitals."
+      },
+      "script": {
+        "displayName": "Script",
+        "purpose": "Companion line inside every title."
+      },
+      "script-display": {
+        "displayName": "Script Display",
+        "purpose": "Closing sign-off \"Até breve\"; the invitation's \"Nails Designer\" uses min(clamp(2rem, 8.6vw, 3.1rem), 28cqi)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Menu item names; reviewer names at 1.0625rem."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Guest-book review text, italic."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Photo print captions, italic."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tracked small sans capitals: legends, fact terms, sources, nav."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Pill button labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-card",
+        "value": "0 1px 2px rgb(0 0 0 / .35), 0 26px 50px -20px rgb(0 0 0 / .75)",
+        "purpose": "Every cream card resting on the satin (--shadow-card)."
+      },
+      {
+        "name": "shadow-print",
+        "value": "0 1px 1px rgb(0 0 0 / .3), 0 16px 30px -14px rgb(0 0 0 / .8)",
+        "purpose": "Photo prints (--shadow-print)."
+      },
+      {
+        "name": "shadow-print-lift",
+        "value": "0 1px 1px rgb(0 0 0 / .3), 0 26px 40px -16px rgb(0 0 0 / .85)",
+        "purpose": "Album print on hover, hover-capable devices only."
+      },
+      {
+        "name": "shadow-button-wine",
+        "value": "0 1px 0 rgb(255 255 255 / .12) inset, 0 14px 24px -14px rgb(40 4 12 / .95)",
+        "purpose": "Lacquer sheen of the wine pill."
+      },
+      {
+        "name": "shadow-dock",
+        "value": "0 1px 0 rgb(255 255 255 / .12) inset, 0 18px 34px -10px rgb(0 0 0 / .85)",
+        "purpose": "Wine pill in the floating dock."
+      },
+      {
+        "name": "seal-drop",
+        "value": "drop-shadow(0 4px 5px rgb(0 0 0 / .45))",
+        "purpose": "Wax seal on the invitation (0 6px 8px / .5 at the close)."
+      },
+      {
+        "name": "portrait-frame",
+        "value": "0 0 0 1px var(--gold-hi), 0 0 0 7px var(--wine-950), 0 0 0 8px var(--ring), 0 20px 40px -16px rgb(0 0 0 / .9)",
+        "purpose": "Round portrait of Nay: gold line, satin gap, faint ring."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "All transitions and the entrance (--ease)."
+      },
+      {
+        "name": "settle",
+        "value": "1.2s; from translate(-14px,-22px) rotate(-5deg)",
+        "purpose": "Hero print (and enclosure, +.25s) settling onto the satin."
+      },
+      {
+        "name": "rise",
+        "value": "1s, .1s delay; from translateY(30px)",
+        "purpose": "Invitation card rising."
+      },
+      {
+        "name": "stamp",
+        "value": ".8s, .7s delay, cubic-bezier(.3, .7, .2, 1); scale 1.7 rotate -18deg to rest with overshoot",
+        "purpose": "Wax seal stamping."
+      },
+      {
+        "name": "ink",
+        "value": ".55s; clip-path inset(0 100% 0 0) to inset(0)",
+        "purpose": "Chosen service inking into the RSVP message."
+      },
+      {
+        "name": "state",
+        "value": ".25s–.5s with --ease",
+        "purpose": "Chip .25s, buttons/links .3s, arrows .35s, header .4s, prints and dock .5s."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "fade .3s ease",
+        "purpose": "Under prefers-reduced-motion: no entrance, ink becomes a fade, dock fades instead of sliding, nothing translates or rotates on hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "cta-icon-only",
+        "value": "max-width: 21.25em"
+      },
+      {
+        "name": "chips-tight",
+        "value": "max-width: 23.75em"
+      },
+      {
+        "name": "buttons-tight",
+        "value": "max-width: 26.1875em"
+      },
+      {
+        "name": "sm",
+        "value": "37.5em"
+      },
+      {
+        "name": "md",
+        "value": "47.5em"
+      },
+      {
+        "name": "lg",
+        "value": "64em"
+      },
+      {
+        "name": "xl",
+        "value": "75em"
+      },
+      {
+        "name": "xxl",
+        "value": "90em"
+      },
+      {
+        "name": "phone-short",
+        "value": "max-width: 37.5em and max-height: 50em"
+      },
+      {
+        "name": "desktop-short",
+        "value": "min-width: 64em and max-height: 53.75em"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Wine Button",
+      "kind": "button",
+      "refersTo": "button-wine",
+      "description": "Primary booking action: lacquered wine pill that opens WhatsApp.",
+      "html": "<button class=\"ds-btn ds-btn-wine\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z\"/></svg><span>Reservar pelo WhatsApp</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></g></svg></button>",
+      "css": ":root{--brand:#5e1526;--brand-hi:#73192f;--cream:#f6eee2;--ink:#2a0f15;--ink-2:#6b4a4e;--line:#9a7466;--gold:#b48c4c;--gold-hi:#d9b979;--on-wine:#f4e8dd;--wine-950:#14060a;--ease:cubic-bezier(.16,1,.3,1);--ring:color-mix(in srgb,#d9b979 55%,transparent)}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:10px 28px;border:1px solid transparent;border-radius:999px;font:500 .8125rem/1.2 'Jost',Futura,'Avenir Next',sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background-color .3s var(--ease),box-shadow .3s var(--ease),transform .3s var(--ease)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid var(--brand);outline-offset:3px}.ds-btn svg:last-child{transition:translate .35s var(--ease)}.ds-btn:hover svg:last-child{translate:4px 0}.ds-btn-wine{background:var(--brand);color:var(--cream);box-shadow:0 1px 0 rgb(255 255 255 / .12) inset,0 14px 24px -14px rgb(40 4 12 / .95)}.ds-btn-wine:hover{background:var(--brand-hi)}"
+    },
+    {
+      "name": "Wine Button on Satin",
+      "kind": "button",
+      "refersTo": "button-wine",
+      "description": "Wine pill floating on the satin (closing section, dock): gains a gold hairline ring.",
+      "html": "<div class=\"ds-satin\"><button class=\"ds-btn ds-btn-wine ds-btn-ringed\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z\"/></svg><span>Reservar pelo WhatsApp</span><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></g></svg></button></div>",
+      "css": ":root{--brand:#5e1526;--brand-hi:#73192f;--cream:#f6eee2;--ink:#2a0f15;--ink-2:#6b4a4e;--line:#9a7466;--gold:#b48c4c;--gold-hi:#d9b979;--on-wine:#f4e8dd;--wine-950:#14060a;--ease:cubic-bezier(.16,1,.3,1);--ring:color-mix(in srgb,#d9b979 55%,transparent)}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:10px 28px;border:1px solid transparent;border-radius:999px;font:500 .8125rem/1.2 'Jost',Futura,'Avenir Next',sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background-color .3s var(--ease),box-shadow .3s var(--ease),transform .3s var(--ease)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid var(--brand);outline-offset:3px}.ds-btn svg:last-child{transition:translate .35s var(--ease)}.ds-btn:hover svg:last-child{translate:4px 0}.ds-satin{background:var(--wine-950);padding:24px}.ds-btn-wine{background:var(--brand);color:var(--cream);box-shadow:0 1px 0 rgb(255 255 255 / .12) inset,0 18px 34px -10px rgb(0 0 0 / .85)}.ds-btn-ringed{border-color:var(--ring)}.ds-btn-ringed:hover{background:var(--brand-hi);border-color:var(--gold-hi)}.ds-btn-ringed:focus-visible{outline-color:var(--gold-hi)}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action on paper, e.g. directions.",
+      "html": "<button class=\"ds-btn ds-btn-line\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></g></svg><span>Como chegar</span></button>",
+      "css": ":root{--brand:#5e1526;--brand-hi:#73192f;--cream:#f6eee2;--ink:#2a0f15;--ink-2:#6b4a4e;--line:#9a7466;--gold:#b48c4c;--gold-hi:#d9b979;--on-wine:#f4e8dd;--wine-950:#14060a;--ease:cubic-bezier(.16,1,.3,1);--ring:color-mix(in srgb,#d9b979 55%,transparent)}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:10px 28px;border:1px solid transparent;border-radius:999px;font:500 .8125rem/1.2 'Jost',Futura,'Avenir Next',sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background-color .3s var(--ease),box-shadow .3s var(--ease),transform .3s var(--ease)}.ds-btn:active{transform:translateY(1px)}.ds-btn:focus-visible{outline:2px solid var(--brand);outline-offset:3px}.ds-btn svg:last-child{transition:translate .35s var(--ease)}.ds-btn:hover svg:last-child{translate:4px 0}.ds-btn-line{background:transparent;color:var(--brand);border-color:var(--brand)}.ds-btn-line:hover{background:color-mix(in srgb,var(--brand) 7%,transparent)}"
+    },
+    {
+      "name": "RSVP Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Native radio group; the chosen service is written into the WhatsApp message.",
+      "html": "<fieldset class=\"ds-rsvp\"><legend>Escolha o serviço</legend><div class=\"ds-chips\"><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-s\" checked><span><svg class=\"ds-check\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 6 9 17l-5-5\"/></svg>Molde F1</span></label><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-s\"><span><svg class=\"ds-check\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 6 9 17l-5-5\"/></svg>Manutenção</span></label><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-s\"><span><svg class=\"ds-check\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M20 6 9 17l-5-5\"/></svg>Nail art</span></label></div></fieldset>",
+      "css": ":root{--brand:#5e1526;--brand-hi:#73192f;--cream:#f6eee2;--ink:#2a0f15;--ink-2:#6b4a4e;--line:#9a7466;--gold:#b48c4c;--gold-hi:#d9b979;--on-wine:#f4e8dd;--wine-950:#14060a;--ease:cubic-bezier(.16,1,.3,1);--ring:color-mix(in srgb,#d9b979 55%,transparent)}.ds-rsvp{border:0;margin:0;padding:20px;background:var(--cream)}.ds-rsvp legend{display:block;width:100%;margin:0 0 12px;padding:0;font:500 .75rem/1.2 'Jost',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);text-align:center}.ds-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.ds-chip{position:relative}.ds-chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.ds-chip span{display:inline-flex;align-items:center;gap:0;min-height:42px;padding:5px 16px;border:1px solid var(--line);border-radius:999px;background:rgb(255 255 255 / .38);font:400 .9375rem/1.15 'Jost',sans-serif;color:var(--ink);transition:background-color .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),padding .25s var(--ease),gap .25s var(--ease)}.ds-check{width:0;height:15px;opacity:0;transition:width .25s var(--ease),opacity .2s var(--ease)}.ds-chip:hover span{border-color:var(--brand)}.ds-chip input:checked+span{background:var(--brand);border-color:var(--brand);color:var(--cream);gap:6px;padding:5px 16px 5px 13px}.ds-chip input:checked+span .ds-check{width:15px;opacity:1}.ds-chip input:focus-visible+span{outline:2px solid var(--brand);outline-offset:3px}.ds-chip input:active+span{transform:translateY(1px)}"
+    },
+    {
+      "name": "Cotton Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Cream card stock with the double gold-foil hairline and a serif + script title.",
+      "html": "<article class=\"ds-card\"><h2 class=\"ds-title\">Cardápio <span class=\"ds-title-script\">de serviços</span></h2><svg class=\"ds-rule\" viewBox=\"0 0 160 12\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"><path d=\"M0 6h68\"/><path d=\"M92 6h68\"/><path d=\"M80 1.5 84.5 6 80 10.5 75.5 6z\"/></g></svg><p class=\"ds-note\">Valores sob consulta. Toque em reservar e combine tudo com a Nay pelo WhatsApp.</p></article>",
+      "css": ":root{--brand:#5e1526;--brand-hi:#73192f;--cream:#f6eee2;--ink:#2a0f15;--ink-2:#6b4a4e;--line:#9a7466;--gold:#b48c4c;--gold-hi:#d9b979;--on-wine:#f4e8dd;--wine-950:#14060a;--ease:cubic-bezier(.16,1,.3,1);--ring:color-mix(in srgb,#d9b979 55%,transparent)}.ds-card{position:relative;max-width:520px;padding:52px 32px 34px;background:var(--cream);color:var(--ink);border-radius:3px;box-shadow:0 1px 2px rgb(0 0 0 / .35),0 26px 50px -20px rgb(0 0 0 / .75);text-align:center;container-type:inline-size}.ds-card::before,.ds-card::after{content:'';position:absolute;pointer-events:none;border-radius:2px}.ds-card::before{inset:8px;border:1px solid var(--gold)}.ds-card::after{inset:12px;border:1px solid color-mix(in srgb,var(--gold) 38%,transparent)}.ds-title{margin:0;font:300 min(clamp(2rem,7.4vw,3.3rem),16.5cqi)/.95 'Noto Serif Display',Didot,Georgia,serif;letter-spacing:.08em;text-transform:uppercase}.ds-title-script{display:block;padding-left:1.1em;font:400 .98em/1.1 'Ballet','Snell Roundhand',cursive;letter-spacing:0;text-transform:none;color:var(--brand)}.ds-rule{display:block;width:136px;height:12px;margin:18px auto;color:var(--gold)}.ds-note{margin:0 auto;max-width:40ch;color:var(--ink-2);font:400 1rem/1.6 'Jost',sans-serif}"
+    },
+    {
+      "name": "Photo Print",
+      "kind": "card",
+      "refersTo": "print",
+      "description": "White-bordered photo of Nay's work, tilted, with an italic serif caption.",
+      "html": "<figure class=\"ds-print\"><div class=\"ds-photo\" role=\"img\" aria-label=\"Unhas\"></div><figcaption>Francesinha preta com fios dourados</figcaption></figure>",
+      "css": ":root{--brand:#5e1526;--brand-hi:#73192f;--cream:#f6eee2;--ink:#2a0f15;--ink-2:#6b4a4e;--line:#9a7466;--gold:#b48c4c;--gold-hi:#d9b979;--on-wine:#f4e8dd;--wine-950:#14060a;--ease:cubic-bezier(.16,1,.3,1);--ring:color-mix(in srgb,#d9b979 55%,transparent)}.ds-print{margin:0;width:240px;padding:6px 6px 0;background:#fbf6ee;box-shadow:0 1px 1px rgb(0 0 0 / .3),0 16px 30px -14px rgb(0 0 0 / .8);rotate:-1.4deg;transition:rotate .5s var(--ease),translate .5s var(--ease),box-shadow .5s var(--ease)}.ds-print:hover{rotate:0deg;translate:0 -4px;box-shadow:0 1px 1px rgb(0 0 0 / .3),0 26px 40px -16px rgb(0 0 0 / .85)}.ds-photo{aspect-ratio:4/5;background:linear-gradient(160deg,#73192f,#2a0f15)}.ds-print figcaption{padding:8px 4px 10px;font:italic 400 .875rem/1.35 'Noto Serif Display',Georgia,serif;color:var(--ink-2);text-align:center}"
+    },
+    {
+      "name": "Icon Ring Shortcut",
+      "kind": "nav",
+      "refersTo": "icon-ring",
+      "description": "Thin-line round icon shortcut on the satin (phones and tablets).",
+      "html": "<nav class=\"ds-quick\"><a href=\"#\"><span class=\"ds-ring\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></g></svg></span>Endereço</a></nav>",
+      "css": ":root{--brand:#5e1526;--brand-hi:#73192f;--cream:#f6eee2;--ink:#2a0f15;--ink-2:#6b4a4e;--line:#9a7466;--gold:#b48c4c;--gold-hi:#d9b979;--on-wine:#f4e8dd;--wine-950:#14060a;--ease:cubic-bezier(.16,1,.3,1);--ring:color-mix(in srgb,#d9b979 55%,transparent)}.ds-quick{display:flex;gap:6px;padding:16px;background:var(--wine-950)}.ds-quick a{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:66px;padding:4px 2px;color:var(--on-wine);text-decoration:none;font:400 .75rem/1.2 'Jost',sans-serif;letter-spacing:.02em}.ds-ring{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;border:1px solid var(--ring);background:color-mix(in srgb,var(--wine-950) 45%,transparent);color:var(--on-wine);transition:background-color .3s var(--ease),border-color .3s var(--ease)}.ds-quick a:hover .ds-ring{border-color:var(--gold-hi);background:color-mix(in srgb,var(--brand) 70%,transparent)}.ds-quick a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}.ds-quick a:active .ds-ring{background:var(--brand)}"
+    },
+    {
+      "name": "Header CTA",
+      "kind": "button",
+      "refersTo": "bar-cta",
+      "description": "Gold-ringed pill in the header bar.",
+      "html": "<div class=\"ds-bar\"><a class=\"ds-cta\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z\"/></svg><span>Agendar</span></a></div>",
+      "css": ":root{--brand:#5e1526;--brand-hi:#73192f;--cream:#f6eee2;--ink:#2a0f15;--ink-2:#6b4a4e;--line:#9a7466;--gold:#b48c4c;--gold-hi:#d9b979;--on-wine:#f4e8dd;--wine-950:#14060a;--ease:cubic-bezier(.16,1,.3,1);--ring:color-mix(in srgb,#d9b979 55%,transparent)}.ds-bar{display:flex;justify-content:flex-end;padding:8px 16px;background:var(--wine-950)}.ds-cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--ring);border-radius:999px;color:var(--on-wine);text-decoration:none;font:500 .75rem/1 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;transition:background-color .3s var(--ease),border-color .3s var(--ease)}.ds-cta svg{color:var(--gold-hi);width:18px;height:18px}.ds-cta:hover{background:color-mix(in srgb,var(--gold-hi) 12%,transparent);border-color:var(--gold-hi)}.ds-cta:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}.ds-cta:active{background:color-mix(in srgb,var(--gold-hi) 20%,transparent)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Invitation Suite",
+    "overview": "The site is a printed wedding-style invitation suite laid on a bolt of wine satin: a cream cotton card with a double gold-foil border, a wax seal pressed on its top edge, photo prints of Nay's nails tucked beneath it at an angle, and small enclosure cards around it. Every surface is either the satin ground or a piece of stationery resting on it; nothing floats as a generic panel. The first card is an RSVP that really works: the service chips are a native radio group and the chosen service writes itself into the WhatsApp message.\n\nType behaves like engraved stationery: thin, high-contrast serif capitals carry the names, a formal calligraphic script signs beneath them, and widely tracked small sans capitals do the clerical work of labels and buttons. The world refuses the salon default of a full-bleed hero photo, a lone \"Agende seu horário\" button and a row of equal service cards, and it is meant to be recognisable with every word removed.\n\nMotion is a single authored moment: the hero print settles, the invitation rises, and the seal stamps. Everything after it is quiet state change.",
+    "keyCharacteristics": [
+      "Two materials only: wine satin (ground) and cream cotton stock (cards), plus white photo prints.",
+      "Gold appears as foil: hairlines, rules, stars and rings, never as a fill.",
+      "Serif capitals + script companion for every title.",
+      "Pills for anything tappable; circles for icons; paper keeps a near-square corner.",
+      "One entrance sequence, with a fade-only reduced-motion alternative."
+    ],
+    "rules": [
+      {
+        "name": "The Foil Rule",
+        "body": "Gold is a line, never a surface: hairlines, rules, stars, rings and outlines only. If gold fills an area larger than an icon, it is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Action Color Rule",
+        "body": "Brand Wine marks booking and nothing decorative competes with it on paper; the script half of a title is the only non-action use.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signature Rule",
+        "body": "Every title is a pair: thin serif capitals, then the script line in Brand Wine on paper or Gold Leaf on satin. A title without its script companion, or a script line standing alone as a heading, breaks the suite (the closing \"Até breve\" is the one signed sign-off).",
+        "section": "typography"
+      },
+      {
+        "name": "The Card-Width Rule",
+        "body": "Display and headline sizes are capped in `cqi` against their card, so a name never outgrows the paper it is printed on.",
+        "section": "typography"
+      },
+      {
+        "name": "The Resting Paper Rule",
+        "body": "Shadows only fall downward from objects lying on the satin; no glows, no hard offsets, no shadows inside a card.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put every piece of content on either the satin ground or a cream card with the double gold hairline (8px solid Gold Foil, 12px at 38%).",
+      "**Do** pair every title's serif capitals with its script line (Brand Wine on paper, Gold Leaf on satin).",
+      "**Do** route every action to WhatsApp with the service already named in the message, styled as a wine pill (54px) or a tracked-caps \"Reservar\" link.",
+      "**Do** keep icons as thin-line SVGs (1.3–1.5 stroke) inside 54px rings or inline at 1.15em.",
+      "**Do** tilt prints by small fixed angles (under 5°) and let them straighten on hover only where hover exists.",
+      "**Do** give any new entrance motion a reduced-motion alternative that fades or switches instead of travelling or turning."
+    ],
+    "donts": [
+      "**Don't** fill areas with gold; it is foil (lines, rules, stars, rings) only.",
+      "**Don't** use a full-bleed hero photo, a lone \"Agende seu horário\" button or a row of equal service cards.",
+      "**Don't** add rounded-rectangle buttons or chips; tappable controls are pills (999px), paper is 3px.",
+      "**Don't** add hard offset shadows, glows or shadows inside cards; shadows fall softly downward onto the satin.",
+      "**Don't** add a second entrance moment; the settle, rise and stamp sequence is the only authored motion.",
+      "**Don't** show the dock at 64em and up, or wider than 26rem."
+    ]
+  }
+}
