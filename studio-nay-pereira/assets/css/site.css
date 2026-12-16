@@ -178,6 +178,8 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
   box-shadow: 0 1px 0 rgb(255 255 255 / .12) inset, 0 14px 24px -14px rgb(40 4 12 / .95);
 }
 .btn--wine:hover { background: var(--brand-hi); }
+.close .btn--wine, .dock .btn--wine { border-color: var(--ring); }
+.close .btn--wine:hover, .dock .btn--wine:hover { border-color: var(--gold-hi); }
 .btn--line { border-color: var(--brand); color: var(--brand); background: transparent; }
 .btn--line:hover { background: color-mix(in srgb, var(--brand) 7%, transparent); }
 .card .btn--wine:focus-visible { outline-color: var(--brand); outline-offset: 3px; }
@@ -448,7 +450,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
 .entry { margin: 0; padding: 24px 0; border-top: 1px solid var(--hairline); }
 .entry blockquote { margin: 0; }
 .entry p { font: italic 400 1.3125rem/1.45 var(--serif); color: var(--ink); text-wrap: pretty; }
-.entry figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-top: 12px; }
+.entry figcaption { display: grid; justify-items: start; gap: 4px; margin-top: 12px; }
 .entry__name { font: 400 1.0625rem/1.3 var(--serif); letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
 .entry__src { font: 500 .6875rem/1.2 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-2); }
 
@@ -604,7 +606,7 @@ h1, h2, h3 { margin: 0; font-weight: inherit; }
     padding: 64px 48px 32px;
   }
   .invite__seal { width: 84px; height: 84px; top: -42px; }
-  .enclosure__title { font: 400 1.05rem/1 var(--serif); letter-spacing: .3em; padding-left: .3em; text-transform: uppercase; color: var(--ink); }
+  .enclosure__title { font: 500 .8125rem/1 var(--sans); letter-spacing: .3em; padding-left: .3em; text-transform: uppercase; color: var(--ink); }
   .enclosure p + p { margin-top: 10px; }
   .enclosure__when { color: var(--ink); }
   .enclosure .link { margin-top: 6px; font-size: .75rem; }
