@@ -13,6 +13,17 @@
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/archivo-var-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <script>
+    /* Entrada do hero: a página nasce apagada e o primeiro raio acende tudo (main.js tira a classe).
+       Sem animação para quem pediu menos movimento ou pausou; 4 s de rede de segurança se o JS falhar. */
+    (function (h) {
+      var pausa = false;
+      try { pausa = localStorage.getItem('vip-pausa') === '1'; } catch (e) { /* sem armazenamento */ }
+      if (pausa || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      h.classList.add('entrada');
+      setTimeout(function () { h.classList.remove('entrada'); }, 4000);
+    })(document.documentElement);
+  </script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -86,10 +97,10 @@
     <section class="hero" aria-roledescription="carrossel" aria-label="Destaques" data-hero>
       <svg class="hero__marmore" aria-hidden="true" data-marmore></svg>
       <div class="hero__texto">
-        <h1 class="hero__titulo" data-hero-titulo>Atitude que veste&nbsp;bem.</h1>
+        <h1 class="hero__titulo" data-hero-titulo><span>Atitude que veste <span class="ouro">bem.</span></span></h1>
         <p class="hero__sub" data-hero-sub>Country de verdade, camisas com mensagem de fé e oversized de rua. Tudo escolhido a dedo em Nova Mamoré.</p>
         <div class="hero__acoes">
-          <a class="btn btn--ouro" href="#vitrine" data-hero-link>Ver a vitrine <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ouro" href="#vitrine" data-hero-link data-filtro-link="country">Ver peças Country <svg><use href="#i-arrow"/></svg></a>
           <a class="btn btn--linha" href="#" data-wa="Olá, VIP Concept! Vim pelo site e quero atendimento.">
             <svg><use href="#i-chat"/></svg> Chamar no WhatsApp
           </a>
@@ -228,7 +239,7 @@
     <p class="rodape__base">© <span data-ano>2026</span> VIP Concept. Fotos da loja e dos clientes.</p>
   </footer>
 
-  <a class="wa-flutuante" href="#" aria-label="Falar no WhatsApp" data-wa="Olá, VIP Concept! Vim pelo site e quero atendimento.">
+  <a class="wa-flutuante is-escondido" href="#" aria-label="Falar no WhatsApp" data-wa="Olá, VIP Concept! Vim pelo site e quero atendimento.">
     <svg><use href="#i-chat"/></svg>
   </a>
 

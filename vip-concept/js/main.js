@@ -1,5 +1,5 @@
 import { WHATSAPP, INSTAGRAM, categorias, filtros, produtos, looks, instagram } from './produtos.js';
-import { marmore, golpe, reduzir } from './raio.js';
+import { marmore, golpe, fenda, reduzir } from './raio.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -96,11 +96,15 @@ function hero() {
   pontos.innerHTML = slides.map((s, i) => `<button class="hero__ponto" type="button" aria-current="${i === 0}" aria-label="Destaque ${s.rotulo}">${s.rotulo}</button>`).join('');
   const botoes = $$('.hero__ponto', pontos);
   botoes.forEach((b, i) => b.addEventListener('click', () => { parado = true; ir(i); }));
-  titulo.innerHTML = tituloHTML(slides[0]);
+  // o HTML já traz o primeiro destaque pronto (é o maior elemento da primeira tela): só reescreve se mudou
+  if (titulo.innerHTML !== tituloHTML(slides[0])) titulo.innerHTML = tituloHTML(slides[0]);
   link.dataset.filtroLink = slides[0].filtro;
 
   // Reserva a altura do maior título e do maior texto: na troca, botões e o resto da página não pulam.
+  let medida;
   function reservar() {
+    // medir troca o texto do título: no meio da entrada ou de uma troca, mede depois
+    if (ocupado || titulo.getAnimations({ subtree: true }).length) { clearTimeout(medida); medida = setTimeout(reservar, 300); return; }
     const t0 = titulo.innerHTML;
     const s0 = sub.textContent;
     titulo.style.minHeight = '';
@@ -127,7 +131,6 @@ function hero() {
   }
   reservar();
   document.fonts?.ready.then(reservar);
-  let medida;
   addEventListener('resize', () => { clearTimeout(medida); medida = setTimeout(reservar, 120); });
   link.firstChild.textContent = `Ver peças ${slides[0].rotulo} `;
 
@@ -157,6 +160,8 @@ function hero() {
       sub.textContent = s.sub;
       link.firstChild.textContent = `Ver peças ${s.rotulo} `;
     };
+    // rótulo do botão: a tinta (texto e seta) some antes da troca e volta já no lugar novo, sem a seta saltar à vista
+    const tinta = getComputedStyle(link).color;
     const fim = () => {
       velha.remove(); nova.classList.add('is-ativa'); nova.style.cssText = '';
       nova.getAnimations().forEach((a) => a.cancel());
@@ -166,14 +171,13 @@ function hero() {
     if (reduzir.matches) {
       nova.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, fill: 'forwards' }).finished.then(fim);
       trocarTexto();
+      link.animate([{ color: 'transparent' }, { color: tinta }], { duration: 320, easing: 'ease-out' });
       return;
     }
-    const { tempo } = golpe(svgRaio, foto);
+    const { tempo, pts, w } = golpe(svgRaio, foto);
     nova.style.opacity = 1;
-    nova.animate([
-      { clipPath: 'inset(0 0 0 100%)', filter: 'brightness(2.2) sepia(.6)' },
-      { clipPath: 'inset(0 0 0 0)', filter: 'brightness(1) sepia(0)' },
-    ], { duration: 900, delay: tempo * 0.6, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }).finished.then(fim);
+    fenda(svgRaio, nova, pts, w, { duracao: 950, atraso: tempo * 0.55 }).finished.then(fim, fim);
+    nova.animate([{ filter: 'brightness(2.2) sepia(.6)' }, { filter: 'brightness(1) sepia(0)' }], { duration: 950, delay: tempo * 0.55, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
     // flash dourado no momento do golpe
     foto.animate([{ boxShadow: 'inset 0 0 0 0 rgba(246,220,138,0)' }, { boxShadow: 'inset 0 0 120px 20px rgba(246,220,138,.45)' }, { boxShadow: 'inset 0 0 0 0 rgba(246,220,138,0)' }], { duration: 700, delay: tempo * 0.5 });
     // Texto numa linha do tempo só: a entrada nasce antes (fica por baixo, segurando o
@@ -181,6 +185,7 @@ function hero() {
     // Nada termina preso e nenhuma animação nova surge no meio da troca.
     titulo.animate([{ opacity: 0, transform: 'translateX(32px) skewX(-8deg)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 260, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
     sub.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 410, fill: 'backwards' });
+    link.animate([{ color: tinta, easing: 'ease-in' }, { color: 'transparent', offset: 0.45, easing: 'ease-out' }, { color: tinta }], { duration: 580 });
     const saida = titulo.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-24px) skewX(-8deg)' }], { duration: 260, easing: 'ease-in' });
     sub.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220 });
     saida.finished.then(trocarTexto, trocarTexto);
@@ -193,21 +198,204 @@ function hero() {
       ir((atual + 1) % slides.length);
     }, 6500);
   }
-  // entrada: o primeiro raio abre a página
-  if (!reduzir.matches) {
-    const primeira = $('.hero__img', foto);
-    golpe(svgRaio, foto);
-    primeira.animate([{ clipPath: 'inset(0 0 0 100%)', filter: 'brightness(2) sepia(.6)' }, { clipPath: 'inset(0 0 0 0)', filter: 'none' }], { duration: 1000, delay: 250, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
-    titulo.animate([{ opacity: 0, transform: 'translateY(30px) skewX(-8deg)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 150, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
-    $$('.hero__sub, .hero__pontos').forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 450 + i * 240, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
-    // os botões de compra ficam visíveis desde o primeiro quadro; só deslizam
-    $('.hero__acoes').animate([{ transform: 'translateY(16px)' }, { transform: 'none' }], { duration: 900, delay: 200, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+  // Entrada: o raio rasga o escuro. O CSS segura o hero apagado (html.entrada) desde a
+  // primeira pintura; o raio só cai quando a foto e a fonte estão prontas (até 1,2 s).
+  const raiz = document.documentElement;
+  function entrada(primeira) {
+    if (!raiz.classList.contains('entrada')) return; // a rede de segurança do head já mostrou tudo
+    ocupado = true; // sem troca, toque-raio ou arrasto até a entrada assentar
+    setTimeout(() => { ocupado = false; }, 1500);
+    const ease = 'cubic-bezier(.16,1,.3,1)';
+    const { tempo, pts, w } = golpe(svgRaio, foto);
+    const impacto = tempo * 0.5;
+    // a foto abre pela fenda do raio, ainda estourada de luz
+    fenda(svgRaio, primeira, pts, w, { duracao: 1050, atraso: impacto });
+    primeira.animate([{ filter: 'brightness(2.4) sepia(.6)' }, { filter: 'none' }], { duration: 1050, delay: impacto, easing: ease, fill: 'backwards' });
+    foto.animate([{ boxShadow: 'inset 0 0 0 0 rgba(246,220,138,0)' }, { boxShadow: 'inset 0 0 120px 20px rgba(246,220,138,.45)' }, { boxShadow: 'inset 0 0 0 0 rgba(246,220,138,0)' }], { duration: 700, delay: impacto });
+    // trovão: o bloco de texto sente o impacto
+    $('.hero__texto').animate([{ transform: 'none' }, { transform: 'translate(-4px, 2px)' }, { transform: 'translate(3px, -2px)' }, { transform: 'translate(-2px, 1px)' }, { transform: 'none' }], { duration: 240, delay: impacto });
+    // título: palavra por palavra, com peso
+    const ps = palavras(titulo);
+    ps.forEach((el, i) => el.animate([
+      { opacity: 0, transform: 'translateY(.35em) scale(1.35)', filter: 'blur(12px)' },
+      { opacity: 1, transform: 'none', filter: 'blur(0)' },
+    ], { duration: 700, delay: impacto + 140 + i * 95, easing: ease, fill: 'backwards' }));
+    // o "bem." acende por último
+    const ouro = $('.ouro', titulo);
+    if (ouro) ouro.animate([{ color: '#fff6d6', textShadow: '0 0 26px rgba(246,220,138,.95)' }, { color: '#f6dc8a', textShadow: '0 2px 24px rgba(0,0,0,.5)' }], { duration: 1200, delay: impacto + 140 + ps.length * 95 + 260, easing: 'ease-out' });
+    $$('.hero__sub, .hero__pontos').forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: impacto + 520 + i * 200, easing: ease, fill: 'backwards' }));
+    // os botões de compra ficam visíveis desde o primeiro quadro; só sobem com o trovão
+    $('.hero__acoes').animate([{ transform: 'translateY(16px)' }, { transform: 'none' }], { duration: 900, delay: impacto, easing: ease, fill: 'backwards' });
+    raiz.classList.remove('entrada'); // no mesmo quadro: as animações já seguram o estado inicial
   }
+  if (raiz.classList.contains('entrada') && !reduzir.matches && !pausado()) {
+    const primeira = $('.hero__img', foto);
+    const pronto = Promise.all([primeira.decode().catch(() => {}), document.fonts ? document.fonts.ready : 0]);
+    Promise.race([pronto, new Promise((r) => { setTimeout(r, 1200); })]).then(() => entrada(primeira));
+  } else raiz.classList.remove('entrada');
   reiniciar();
   const secao = $('[data-hero]');
   secao.addEventListener('focusin', () => { parado = true; });
   secao.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') sobre = true; });
   secao.addEventListener('pointerleave', () => { sobre = false; });
+
+  // Toque: arrastar para o lado troca o destaque; tocar na foto chama um raio no ponto.
+  let gesto = null;
+  let ultimoRaio = 0;
+  const voltarFoto = () => {
+    const de = foto.style.translate;
+    if (!de) return;
+    foto.style.translate = '';
+    foto.animate([{ translate: de }, { translate: '0 0' }], { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' });
+  };
+  secao.addEventListener('pointerdown', (e) => {
+    gesto = (e.pointerType === 'mouse' || !e.isPrimary || e.target.closest('a, button')) ? null : { x: e.clientX, y: e.clientY, t: performance.now() };
+  }, { passive: true });
+  secao.addEventListener('pointermove', (e) => {
+    if (!gesto || ocupado || reduzir.matches) return;
+    const dx = e.clientX - gesto.x;
+    if (Math.abs(dx) > Math.abs(e.clientY - gesto.y)) foto.style.translate = `${(dx * 0.12).toFixed(1)}px 0`;
+  }, { passive: true });
+  secao.addEventListener('pointercancel', () => { gesto = null; voltarFoto(); });
+  secao.addEventListener('pointerup', (e) => {
+    if (!gesto) return;
+    const dx = e.clientX - gesto.x;
+    const dy = e.clientY - gesto.y;
+    const rapido = performance.now() - gesto.t < 450;
+    gesto = null;
+    voltarFoto();
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      parado = true;
+      ir((atual + (dx < 0 ? 1 : slides.length - 1)) % slides.length);
+      return;
+    }
+    const agora = performance.now();
+    if (!rapido || Math.hypot(dx, dy) > 10 || ocupado || reduzir.matches || pausado() || agora - ultimoRaio < 700) return;
+    const r = foto.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+    ultimoRaio = agora;
+    const { tempo } = golpe(svgRaio, foto, { x: e.clientX, y: e.clientY });
+    setTimeout(() => faisca(e.clientX, e.clientY, { forte: true }), tempo * 0.85);
+  });
+}
+
+/* separa o texto em palavras (span.palavra) para a entrada do título */
+function palavras(el) {
+  const textos = [];
+  const andar = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  while (andar.nextNode()) textos.push(andar.currentNode);
+  const lista = [];
+  textos.forEach((t) => {
+    const frag = document.createDocumentFragment();
+    t.textContent.split(/(\s+)/).forEach((parte) => {
+      if (!parte) return;
+      if (/^\s+$/.test(parte)) { frag.append(parte); return; }
+      const sp = document.createElement('span');
+      sp.className = 'palavra';
+      sp.textContent = parte;
+      frag.append(sp);
+      lista.push(sp);
+    });
+    t.replaceWith(frag);
+  });
+  return lista;
+}
+
+/* ---------- Toque (dedo ou caneta) ----------
+   O que se aperta afunda e acende; ao soltar, uma faísca dourada sai do dedo.
+   Foto de peça só se aproxima enquanto o dedo segura (é o hover de quem não tem mouse). */
+const AFUNDA = '.btn, .icone-btn, .chip, .peca__add, .hero__ponto, .faixa__pausa, .wa-flutuante, .marca, .nav a, .look a, .qtd button, .item__tirar, .rodape a, .mesa__vazio a';
+const CARTAO = '.cat, .mundo, .insta__trilho a';
+const ESPIA = '.peca__foto, .look__foto';
+const DOURADO = '.btn--ouro, .faixa__pausa, .wa-flutuante, .chip[aria-pressed="true"]';
+/* movimento reduzido ou animações pausadas: sem faísca, raio ou tacada; o aperto vira só um esmaecer */
+const calmo = () => reduzir.matches || pausado();
+
+function faisca(x, y, { forte = false, escura = false } = {}) {
+  if (calmo()) return;
+  const f = document.createElement('span');
+  f.className = `faisca${forte ? ' faisca--forte' : ''}${escura ? ' faisca--escura' : ''}`;
+  f.setAttribute('aria-hidden', 'true');
+  f.style.left = `${x}px`;
+  f.style.top = `${y}px`;
+  const n = forte ? 10 : 7;
+  const giro = Math.random() * 360;
+  for (let i = 0; i < n; i++) {
+    const r = document.createElement('i');
+    r.style.setProperty('--a', `${(giro + (i * 360) / n + (Math.random() - 0.5) * 16).toFixed(1)}deg`);
+    r.style.setProperty('--d', `${((forte ? 30 : 18) + Math.random() * (forte ? 20 : 10)).toFixed(1)}px`);
+    f.append(r);
+  }
+  document.body.append(f);
+  setTimeout(() => f.remove(), forte ? 700 : 520);
+}
+
+/* toque curto de dedo ou caneta, sem arrastar */
+function aoTocar(el, fn) {
+  const ini = new Map();
+  el.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' && e.isPrimary) ini.set(e.pointerId, { x: e.clientX, y: e.clientY, t: performance.now() });
+  }, { passive: true });
+  el.addEventListener('pointercancel', (e) => ini.delete(e.pointerId));
+  el.addEventListener('pointerup', (e) => {
+    const s = ini.get(e.pointerId);
+    ini.delete(e.pointerId);
+    if (s && Math.hypot(e.clientX - s.x, e.clientY - s.y) < 12 && performance.now() - s.t < 500) fn(e);
+  });
+}
+
+function toque() {
+  let t = null; // o aperto em curso
+  const mola = 'cubic-bezier(.34,1.56,.64,1)';
+  // espera um instante antes de afundar: quem só está rolando a página não vê nada piscar
+  const premir = () => {
+    t.premido = true;
+    t.el.classList.add('is-premido');
+    if (t.tipo === 'espia') return;
+    t.anim = calmo()
+      ? t.el.animate([{ opacity: 1 }, { opacity: 0.72 }], { duration: 100, fill: 'forwards' })
+      : t.el.animate([{ scale: 1 }, { scale: t.fundo }], { duration: 140, easing: 'cubic-bezier(.2,0,0,1)', fill: 'forwards' });
+  };
+  const soltar = (e) => {
+    if (!t) return;
+    const { el, tipo, fundo, anim, premido, timer } = t;
+    t = null;
+    clearTimeout(timer);
+    const valeu = e?.type === 'pointerup';
+    if (tipo === 'espia') { el.classList.remove('is-premido'); return; }
+    if (premido) {
+      // volta de onde estiver, com um leve passe do ponto
+      const cs = getComputedStyle(el);
+      const de = calmo() ? cs.opacity : cs.scale;
+      anim?.cancel();
+      el.classList.remove('is-premido');
+      if (calmo()) el.animate([{ opacity: de }, { opacity: 1 }], { duration: 200 });
+      else if (de !== 'none') el.animate([{ scale: de }, { scale: 1 }], { duration: 420, easing: mola });
+    } else if (valeu) {
+      // toque rápido: afunda e volta de uma vez, e a cor acende por um instante
+      el.classList.add('is-premido');
+      setTimeout(() => el.classList.remove('is-premido'), 150);
+      if (calmo()) el.animate([{ opacity: 1 }, { opacity: 0.72 }, { opacity: 1 }], { duration: 260 });
+      else el.animate([{ scale: 1, easing: 'cubic-bezier(.2,0,0,1)' }, { scale: fundo, offset: 0.3, easing: mola }, { scale: 1 }], { duration: 440 });
+    }
+    if (valeu) faisca(e.clientX, e.clientY, { escura: el.matches(DOURADO) });
+  };
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || !e.isPrimary) return;
+    soltar();
+    const el = e.target.closest(`${AFUNDA}, ${CARTAO}, ${ESPIA}`);
+    if (!el) return;
+    const tipo = el.matches(ESPIA) ? 'espia' : el.matches(CARTAO) ? 'cartao' : 'controle';
+    const w = el.offsetWidth;
+    const fundo = tipo === 'cartao' || w > 240 ? 0.97 : w < 64 ? 0.9 : 0.94;
+    t = { el, tipo, fundo, x: e.clientX, y: e.clientY, premido: false, anim: null };
+    t.timer = setTimeout(premir, tipo === 'espia' ? 160 : 70);
+  }, { passive: true });
+  document.addEventListener('pointermove', (e) => {
+    if (t && e.isPrimary && Math.hypot(e.clientX - t.x, e.clientY - t.y) > 12) soltar();
+  }, { passive: true });
+  document.addEventListener('pointerup', (e) => { if (e.isPrimary) soltar(e); });
+  document.addEventListener('pointercancel', () => soltar());
 }
 
 /* ---------- Pausar animações (WCAG 2.2.2) ---------- */
@@ -326,10 +514,36 @@ function vitrine() {
   bolaDeSinuca();
 }
 
-/* Bola branca segue o cursor sobre o feltro (só mouse). */
+/* Bola branca: segue o cursor sobre o feltro; no toque, sai do dedo numa tacada. */
 function bolaDeSinuca() {
   const mesa = $('[data-mesa]');
   const bola = $('[data-bola]');
+  // tocar no feltro livre dá uma tacada: a bola mira o meio da mesa, rola e para antes da tabela
+  aoTocar(mesa, (e) => {
+    if (calmo() || e.target.closest('a, button, input, select, label, .peca')) return;
+    const r = mesa.getBoundingClientRect();
+    const x0 = e.clientX - r.left;
+    const y0 = e.clientY - r.top;
+    const ang = Math.atan2(r.height / 2 - y0, r.width / 2 - x0) + (Math.random() - 0.5) * 1.6;
+    const cx = Math.cos(ang);
+    const cy = Math.sin(ang);
+    const m = 30;
+    const ate = Math.min(
+      cx > 0 ? (r.width - m - x0) / cx : cx < 0 ? (m - x0) / cx : Infinity,
+      cy > 0 ? (r.height - m - y0) / cy : cy < 0 ? (m - y0) / cy : Infinity,
+    );
+    const dist = Math.max(0, Math.min(170 + Math.random() * 130, ate));
+    const x1 = x0 + cx * dist;
+    const y1 = y0 + cy * dist;
+    bola.getAnimations().forEach((a) => a.cancel());
+    const rola = bola.animate([
+      { transform: `translate(${x0 - 17}px, ${y0 - 17}px) rotate(0deg)` },
+      { transform: `translate(${x1 - 17}px, ${y1 - 17}px) rotate(${(dist * 2.2 * Math.sign(cx || 1)).toFixed(0)}deg)` },
+    ], { duration: 900 + dist * 1.5, easing: 'cubic-bezier(.12,.72,.3,1)', fill: 'forwards' });
+    bola.animate([{ opacity: 0 }, { opacity: 1, offset: 0.04 }, { opacity: 1, offset: 0.78 }, { opacity: 0 }], { duration: 1900 + dist * 1.5 })
+      .finished.then(() => rola.cancel(), () => {});
+    faisca(e.clientX, e.clientY);
+  });
   if (!matchMedia('(pointer: fine)').matches) return;
   let alvo = { x: 0, y: 0 };
   let pos = { x: 0, y: 0 };
@@ -349,7 +563,7 @@ function bolaDeSinuca() {
     const r = mesa.getBoundingClientRect();
     alvo = { x: e.clientX - r.left + 26, y: e.clientY - r.top + 26 };
     mesa.classList.toggle('is-controle', !!e.target.closest('button, a, input, select'));
-    if (!ativo) { ativo = true; pos = { ...alvo }; mesa.classList.add('is-bola'); raf = requestAnimationFrame(loop); }
+    if (!ativo) { bola.getAnimations().forEach((a) => a.cancel()); ativo = true; pos = { ...alvo }; mesa.classList.add('is-bola'); raf = requestAnimationFrame(loop); }
   });
   mesa.addEventListener('pointerleave', parar);
 }
@@ -512,6 +726,7 @@ function revelar() {
 controleMovimento();
 topo();
 hero();
+toque();
 montarCategorias();
 vitrine();
 sacolaUI();
