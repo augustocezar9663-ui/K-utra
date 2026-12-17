@@ -18,6 +18,13 @@
   --feltro-claro: #fff4e6;
   --linha: rgba(217, 172, 72, .35);
   --ease: cubic-bezier(.16, 1, .3, 1);
+  /* botões que enchem de ouro: a borda do preenchimento é um raio (o mesmo das veias do logo), que atravessa
+     o botão da esquerda para a direita. Anima o próprio recorte, não a camada: uma camada recortada em
+     "difference" deslocada por transform deixa um fio de 1px na borda dela. */
+  --fenda-fora: polygon(0 0, 0 0, -23px 57%, -9px 43%, -32px 100%, 0 100%);
+  --fenda-cheia: polygon(0 0, calc(100% + 40px) 0, calc(100% + 17px) 57%, calc(100% + 31px) 43%, calc(100% + 8px) 100%, 0 100%);
+  --enche-entra: clip-path .5s cubic-bezier(.25, .8, .25, 1), opacity .2s;
+  --enche-sai: clip-path .32s cubic-bezier(.4, 0, .2, 1), opacity .2s;
   --pad: clamp(1rem, 4vw, 3rem);
   --largura: 1320px;
   --topo-h: 72px;
@@ -43,7 +50,7 @@ html { scrollbar-color: var(--ouro-fundo) var(--tinta); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 1rem; top: -4rem; z-index: 100; background: var(--ouro); color: var(--tinta); padding: .6rem 1rem; font-weight: 700; }
 .skip:focus { top: 1rem; }
-.vira { transform: scaleX(-1); }
+.vira { transform: scaleX(-1); --dir: -1; }
 
 .titulo-secao {
   margin: 0; font-style: italic; font-weight: 900; font-stretch: 118%;
@@ -51,30 +58,39 @@ html { scrollbar-color: var(--ouro-fundo) var(--tinta); }
   text-transform: uppercase; text-wrap: balance;
 }
 
-/* Botões */
+/* Botões
+   :hover só onde há mouse (no celular ele fica preso depois do toque).
+   .is-premido é o mesmo estado vindo do dedo ou do clique: main.js põe enquanto o cliente aperta. */
 .btn {
   --c: var(--ouro);
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .6em;
   min-height: 48px; padding: .8em 1.4em; border: 1px solid var(--c); overflow: hidden; isolation: isolate;
   font-weight: 800; font-stretch: 110%; font-size: .92rem; letter-spacing: .04em; text-transform: uppercase; text-decoration: none;
-  transition: color .2s var(--ease), background-color .2s var(--ease);
+  transition: color .25s var(--ease), background-color .25s var(--ease), border-color .25s var(--ease);
 }
+/* Dourado: um reflexo atravessa o metal de tempos em tempos (::before; main.js liga .is-brilho só com o
+   botão na tela) e outro atravessa quando o mouse chega (::after). Camadas separadas: animação e transição
+   na mesma propriedade não convivem. */
 .btn--ouro { background: var(--ouro); color: var(--tinta); }
-.btn--ouro::after {
-  content: ""; position: absolute; inset: 0; z-index: -1;
+.btn--ouro::before, .btn--ouro::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(105deg, transparent 30%, rgba(255, 248, 220, .75) 50%, transparent 70%);
-  transform: translateX(-120%); transition: transform .7s var(--ease);
+  transform: translateX(-120%);
 }
-/* :hover só onde há mouse (no celular ele fica preso depois do toque).
-   .is-premido é o mesmo estado vindo do dedo: main.js põe enquanto o cliente aperta. */
+.btn--ouro::after { transition: transform .7s var(--ease); }
+.btn--ouro.is-brilho::before { animation: brilho var(--brilho-ciclo, 7s) var(--brilho-atraso, 1s) infinite backwards; }
+.is-pausado .btn--ouro::before { animation: none; }
+@keyframes brilho {
+  0% { transform: translateX(-120%); animation-timing-function: cubic-bezier(.45, 0, .25, 1); }
+  14% { transform: translateX(120%); animation-timing-function: steps(1, end); }
+  15%, 100% { transform: translateX(-120%); }
+}
 @media (hover: hover) {
   .btn--ouro:hover::after { transform: translateX(120%); }
   .btn--ouro:hover { background: var(--ouro-claro); }
 }
 .btn--ouro.is-premido { background: var(--ouro-claro); }
-.btn--linha { color: var(--ouro-claro); background: transparent; }
-@media (hover: hover) { .btn--linha:hover { background: var(--ouro); color: var(--tinta); } }
-.btn--linha.is-premido { background: var(--ouro); color: var(--tinta); }
+.btn--linha { --c: var(--ouro-claro); color: var(--ouro-claro); background: transparent; }
 .btn--cheio { width: 100%; }
 .btn svg { width: 1.2em; height: 1.2em; }
 .icone-btn {
@@ -84,6 +100,38 @@ html { scrollbar-color: var(--ouro-fundo) var(--tinta); }
 .icone-btn svg { width: 24px; height: 24px; }
 @media (hover: hover) { .icone-btn:hover { color: var(--ouro-claro); } }
 .icone-btn.is-premido { color: var(--ouro-claro); }
+
+/* Enche de ouro atrás de um raio: botão de linha, Adicionar, setas dos looks, "Ver peças" das categorias e
+   o filtro escolhido. Entra com a fenda na frente e recua mais rápido do que entrou.
+   O ouro é a própria cor do texto, por cima dele, em "difference": onde a fenda já passou a letra fica preta
+   e onde ainda não chegou continua dourada, sem a palavra sumir no meio do caminho. */
+.peca__add, .chip, .cat__ver, .looks__setas .icone-btn { position: relative; overflow: hidden; isolation: isolate; }
+.btn--linha::before, .peca__add::before, .chip::before, .cat__ver::before, .looks__setas .icone-btn::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: currentColor; mix-blend-mode: difference;
+  clip-path: var(--fenda-fora); transition: var(--enche-sai);
+}
+.btn--linha:is(:focus-visible, .is-premido)::before, .peca__add:is(:focus-visible, .is-premido, .is-ok)::before,
+.looks__setas .icone-btn:is(:focus-visible, .is-premido)::before, .cat:is(:focus-visible, .is-premido) .cat__ver::before,
+.chip[aria-pressed="true"]::before { clip-path: var(--fenda-cheia); opacity: 1; transition: var(--enche-entra); }
+@media (hover: hover) {
+  .btn--linha:hover::before, .peca__add:hover::before, .looks__setas .icone-btn:hover::before, .cat:hover .cat__ver::before { clip-path: var(--fenda-cheia); opacity: 1; transition: var(--enche-entra); }
+}
+@media (forced-colors: active) {
+  .btn--linha::before, .peca__add::before, .chip::before, .cat__ver::before, .looks__setas .icone-btn::before { display: none; }
+}
+
+/* Ícones que acompanham o botão ativo: a seta avança, o X e o + giram.
+   Os gestos de um tiro (o balão fala, o pino pula, a sacola é pega...) ficam no main.js. */
+.btn svg, .icone-btn svg, .qtd svg { transition: translate .35s var(--ease), rotate .5s var(--ease); }
+.btn:is(:focus-visible, .is-premido) svg:has(> use[href="#i-arrow"]),
+.icone-btn:is(:focus-visible, .is-premido) svg:has(> use[href="#i-arrow"]) { translate: calc(var(--dir, 1) * 5px) 0; }
+.icone-btn:is(:focus-visible, .is-premido) svg:has(> use[href="#i-close"]),
+.qtd button:is(:focus-visible, .is-premido) svg:has(> use[href="#i-plus"]) { rotate: 90deg; }
+@media (hover: hover) {
+  .btn:hover svg:has(> use[href="#i-arrow"]), .icone-btn:hover svg:has(> use[href="#i-arrow"]) { translate: calc(var(--dir, 1) * 5px) 0; }
+  .icone-btn:hover svg:has(> use[href="#i-close"]), .qtd button:hover svg:has(> use[href="#i-plus"]) { rotate: 90deg; }
+}
 
 /* Faixa de avisos */
 .faixa { display: flex; background: var(--ouro); color: var(--tinta); font-size: .8rem; font-weight: 800; font-stretch: 112%; text-transform: uppercase; letter-spacing: .06em; }
@@ -138,8 +186,10 @@ html { scrollbar-color: var(--ouro-fundo) var(--tinta); }
 .hero__sub { margin: 0 0 2rem; max-width: 42ch; font-size: clamp(1rem, 1.4vw, 1.15rem); color: var(--areia); }
 .hero__acoes { display: flex; flex-wrap: wrap; gap: .8rem; }
 .hero__pontos { display: flex; gap: .5rem; margin-top: 2.5rem; }
-.hero__ponto { display: flex; align-items: center; gap: .6rem; min-height: 44px; padding: 0 .2rem; background: none; border: 0; color: var(--areia); font-weight: 800; font-stretch: 112%; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+.hero__ponto { display: flex; align-items: center; gap: .6rem; min-height: 44px; padding: 0 .2rem; background: none; border: 0; color: var(--areia); font-weight: 800; font-stretch: 112%; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; transition: color .25s var(--ease); }
 .hero__ponto::before { content: ""; width: 28px; height: 2px; background: currentColor; transition: width .4s var(--ease); }
+.hero__ponto:not([aria-current="true"]):is(:focus-visible, .is-premido) { color: var(--osso); }
+@media (hover: hover) { .hero__ponto:not([aria-current="true"]):hover { color: var(--osso); } }
 .hero__ponto[aria-current="true"] { color: var(--ouro-claro); }
 .hero__ponto[aria-current="true"]::before { width: 52px; }
 .hero__foto { position: relative; min-height: 420px; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%); mask-image: linear-gradient(90deg, transparent 0, #000 24%); }
@@ -169,7 +219,7 @@ html { scrollbar-color: var(--ouro-fundo) var(--tinta); }
 .cat img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease), filter .5s; filter: saturate(.9) brightness(.82); }
 .cat:focus-visible img, .cat.is-premido img { transform: scale(1.07); filter: saturate(1.05) brightness(.95); }
 @media (hover: hover) { .cat:hover img { transform: scale(1.07); filter: saturate(1.05) brightness(.95); } }
-.cat::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(11, 10, 8, .92) 0%, transparent 55%); }
+.cat::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgba(11, 10, 8, .92) 0%, rgba(11, 10, 8, .62) 30%, transparent 62%); }
 .cat::after { content: ""; position: absolute; inset: 8px; z-index: 1; border: 1px solid var(--ouro); opacity: 0; transform: scale(1.04); transition: opacity .4s, transform .5s var(--ease); }
 .cat:focus-visible::after, .cat.is-premido::after { opacity: 1; transform: none; }
 @media (hover: hover) { .cat:hover::after { opacity: 1; transform: none; } }
@@ -200,13 +250,18 @@ html { scrollbar-color: var(--ouro-fundo) var(--tinta); }
 .mesa__ferramentas { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
 .chips { display: flex; flex-wrap: wrap; gap: .45rem; }
 .chip {
+  flex: none; /* o overflow do preenchimento deixaria o filtro encolher na fileira que rola do celular */
   min-height: 40px; padding: .45rem 1rem; border: 1px solid rgba(255, 233, 214, .45); background: rgba(40, 0, 4, .25);
   font-size: .78rem; font-weight: 800; font-stretch: 110%; letter-spacing: .06em; text-transform: uppercase; color: var(--feltro-texto);
-  transition: background-color .2s, color .2s, border-color .2s;
+  transition: color .25s var(--ease) .3s, border-color .2s;
 }
 @media (hover: hover) { .chip:hover { border-color: var(--ouro-claro); } }
 .chip.is-premido { border-color: var(--ouro-claro); }
-.chip[aria-pressed="true"] { background: var(--ouro-claro); border-color: var(--ouro-claro); color: var(--tinta); }
+/* o filtro escolhido enche pela fenda (::before dos botões) e o que perdeu a vez esvazia; a tinta dele vira
+   ouro claro, que é a cor que o preenchimento usa, e só volta a creme depois que o ouro recuou */
+.chip[aria-pressed="true"] { border-color: var(--ouro-claro); color: var(--ouro-claro); transition-delay: 0s; }
+/* alto contraste: sem o ouro, o escolhido se marca com a cor de seleção do sistema */
+@media (forced-colors: active) { .chip[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; } }
 .busca { display: flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 .9rem; border: 1px solid rgba(255, 233, 214, .45); background: rgba(40, 0, 4, .3); min-width: min(280px, 100%); }
 .busca:focus-within { border-color: var(--ouro-claro); }
 .busca input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--feltro-texto); font: inherit; outline: none; caret-color: var(--ouro-claro); }
@@ -215,6 +270,9 @@ html { scrollbar-color: var(--ouro-fundo) var(--tinta); }
 .mesa__vazio { padding: 3rem 0; text-align: center; font-size: 1.1rem; }
 .mesa__vazio a { color: var(--ouro-claro); font-weight: 700; }
 .mesa__mais { display: flex; margin: 2.5rem auto 0; --c: var(--feltro-texto); color: var(--feltro-texto); }
+/* no feltro a tinta do botão é creme; ativo, ela vira ouro claro junto com o preenchimento */
+.mesa__mais:is(:focus-visible, .is-premido) { color: var(--ouro-claro); border-color: var(--ouro-claro); }
+@media (hover: hover) { .mesa__mais:hover { color: var(--ouro-claro); border-color: var(--ouro-claro); } }
 .bola {
   position: absolute; top: 0; left: 0; width: 34px; height: 34px; border-radius: 50%; pointer-events: none; z-index: 5; opacity: 0;
   background: radial-gradient(circle at 34% 30%, #fff 0 18%, #f1ede4 32%, #c9c1b2 70%, #8f877a 100%);
@@ -238,11 +296,10 @@ html { scrollbar-color: var(--ouro-fundo) var(--tinta); }
 .peca__add {
   display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px; margin-top: .7rem; border: 0;
   background: var(--tinta); color: var(--ouro-claro); font-weight: 800; font-stretch: 110%; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase;
-  transition: background-color .2s, color .2s;
 }
-@media (hover: hover) { .peca__add:hover { background: var(--ouro); color: var(--tinta); } }
-.peca__add.is-premido { background: var(--ouro); color: var(--tinta); }
-.peca__add.is-ok { background: var(--ouro-claro); color: var(--tinta); }
+/* Adicionado: o ouro fica e a sacola vira um visto que se desenha */
+.peca__add.is-ok svg { stroke-dasharray: 1; animation: risca .5s var(--ease) .08s both; }
+@keyframes risca { from { stroke-dashoffset: 1; } }
 .peca.is-nova { animation: entra .6s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
 @keyframes entra { from { opacity: 0; transform: translateY(18px) rotate(-1deg); } }
 .voando { position: fixed; z-index: 90; pointer-events: none; object-fit: cover; border: 2px solid var(--ouro); box-shadow: 0 18px 30px rgba(0, 0, 0, .5); }
@@ -275,8 +332,6 @@ html { scrollbar-color: var(--ouro-fundo) var(--tinta); }
 .looks__cab p { grid-column: 1; margin: 0; max-width: 52ch; color: var(--areia); }
 .looks__setas { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: .4rem; }
 .looks__setas .icone-btn { border: 1px solid var(--linha); color: var(--ouro-claro); }
-@media (hover: hover) { .looks__setas .icone-btn:hover { background: var(--ouro); color: var(--tinta); } }
-.looks__setas .icone-btn.is-premido { background: var(--ouro); color: var(--tinta); }
 .looks__trilho { list-style: none; margin: 0; padding: 0 0 1rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 22%); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
 .look { scroll-snap-align: start; display: flex; flex-direction: column; background: var(--tinta-2); border: 1px solid var(--linha); }
 .look__foto { aspect-ratio: 4 / 5; overflow: hidden; }
@@ -325,13 +380,15 @@ html { scrollbar-color: var(--ouro-fundo) var(--tinta); }
 .wa-flutuante { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 30; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--ouro); color: var(--tinta); box-shadow: 0 10px 24px rgba(0, 0, 0, .45); transition: transform .45s var(--ease), opacity .3s, background-color .2s, visibility 0s; }
 .wa-flutuante.is-escondido { transform: scale(.4) translateY(40px); opacity: 0; visibility: hidden; transition: transform .3s ease-in, opacity .2s, visibility 0s .3s; }
 .wa-flutuante svg { width: 28px; height: 28px; stroke-width: 1.8; }
-@media (hover: hover) {
-  .wa-flutuante:hover { background: var(--ouro-claro); }
-  .wa-flutuante:hover svg { animation: balanca .6s var(--ease); }
-}
+/* Chamando: quando o botão aparece, dois anéis saem dele três vezes e ele sossega.
+   O balão balança quando o mouse, o dedo ou o foco chegam (gesto no main.js). */
+.wa-flutuante::before, .wa-flutuante::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--ouro); border-radius: 50%; opacity: 0; pointer-events: none; }
+.wa-flutuante:not(.is-escondido)::before { animation: chama 4.5s var(--ease) 1.2s 3; }
+.wa-flutuante:not(.is-escondido)::after { animation: chama 4.5s var(--ease) 1.5s 3; }
+.is-pausado .wa-flutuante::before, .is-pausado .wa-flutuante::after { animation: none; }
+@keyframes chama { 0% { opacity: .9; transform: scale(1); } 30%, 100% { opacity: 0; transform: scale(1.8); } }
+@media (hover: hover) { .wa-flutuante:hover { background: var(--ouro-claro); } }
 .wa-flutuante.is-premido { background: var(--ouro-claro); }
-.wa-flutuante.is-premido svg { animation: balanca .6s var(--ease); }
-@keyframes balanca { 30% { transform: rotate(-14deg); } 60% { transform: rotate(10deg); } }
 
 /* Sacola */
 .veu { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .6); opacity: 0; transition: opacity .3s; }
@@ -462,7 +519,12 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .sacola-btn.is-pulso { animation: none; }
   .hero__ponto::before { transition: none; }
   .bola, .faisca { display: none; }
-  .wa-flutuante:hover svg, .wa-flutuante.is-premido svg { animation: none; }
+  /* botões: sem reflexo, anéis ou ícone que se mexe; o ouro enche no lugar, só esmaecendo, e o visto já vem pronto */
+  .btn--ouro::before, .btn--ouro::after, .wa-flutuante::before, .wa-flutuante::after { display: none; }
+  :root { --enche-entra: opacity .2s; --enche-sai: opacity .2s; }
+  .btn--linha::before, .peca__add::before, .chip::before, .cat__ver::before, .looks__setas .icone-btn::before { clip-path: var(--fenda-cheia); opacity: 0; }
+  .btn svg, .icone-btn svg, .qtd svg { transition: none; translate: none !important; rotate: none !important; }
+  .peca__add.is-ok svg { animation: none; }
   /* foco e botão do WhatsApp sem deslocamento: só opacidade */
   .nav a::after { transition: none; }
   .cat::after { transform: none; transition: opacity .4s; }
