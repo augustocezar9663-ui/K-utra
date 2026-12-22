@@ -1,0 +1,605 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T03:35:16Z",
+  "title": "Design System: Viviane Vicente – Nail Designer",
+  "extensions": {
+    "colorMeta": {
+      "pearl": {
+        "role": "neutral",
+        "displayName": "Pearl",
+        "canonical": "#ece6e8",
+        "tonalRamp": [
+          "#0e0a0b",
+          "#292527",
+          "#484345",
+          "#6a6466",
+          "#8d8789",
+          "#b2acae",
+          "#d5cfd1",
+          "#f3edef"
+        ]
+      },
+      "blush": {
+        "role": "neutral",
+        "displayName": "Blush Stock",
+        "canonical": "#f5e5e1",
+        "tonalRamp": [
+          "#120806",
+          "#2f2320",
+          "#4e423f",
+          "#70635f",
+          "#948582",
+          "#b9aaa6",
+          "#ddcdc9",
+          "#fbeae6"
+        ]
+      },
+      "print-white": {
+        "role": "neutral",
+        "displayName": "Print White",
+        "canonical": "#fffcfa",
+        "tonalRamp": [
+          "#0d0b09",
+          "#282624",
+          "#474443",
+          "#686564",
+          "#8b8887",
+          "#b0adab",
+          "#d3d0ce",
+          "#f1eeec"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Wine Ink",
+        "canonical": "#3a2227",
+        "tonalRamp": [
+          "#11080a",
+          "#322124",
+          "#553e42",
+          "#7a5d63",
+          "#9e8085",
+          "#c1a6ab",
+          "#decccf",
+          "#f6ebed"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#6b4b51",
+        "tonalRamp": [
+          "#12080a",
+          "#342024",
+          "#583c41",
+          "#7d5c62",
+          "#a27e85",
+          "#c4a5aa",
+          "#e0cbce",
+          "#f7ebed"
+        ]
+      },
+      "mauve": {
+        "role": "secondary",
+        "displayName": "Logo Mauve",
+        "canonical": "#7a5056",
+        "tonalRamp": [
+          "#140709",
+          "#371e22",
+          "#5d393f",
+          "#83585e",
+          "#a87b81",
+          "#caa2a7",
+          "#e5c9cc",
+          "#faeaec"
+        ]
+      },
+      "mauve-dk": {
+        "role": "secondary",
+        "displayName": "Deep Mauve",
+        "canonical": "#5a3741",
+        "tonalRamp": [
+          "#13070a",
+          "#351f25",
+          "#5a3a43",
+          "#805a64",
+          "#a57c87",
+          "#c7a3ac",
+          "#e2cad0",
+          "#f8eaee"
+        ]
+      },
+      "rose": {
+        "role": "primary",
+        "displayName": "Rosé Gel",
+        "canonical": "#9a5866",
+        "tonalRamp": [
+          "#180408",
+          "#3f1821",
+          "#68313e",
+          "#904f5d",
+          "#b77280",
+          "#d89aa6",
+          "#eec4cb",
+          "#ffe8eb"
+        ]
+      },
+      "rose-hi": {
+        "role": "primary",
+        "displayName": "Rosé Gel, Lit",
+        "canonical": "#a05c6a",
+        "tonalRamp": [
+          "#190408",
+          "#3f1721",
+          "#69313d",
+          "#914f5d",
+          "#b8727f",
+          "#d99aa5",
+          "#efc4cb",
+          "#ffe7eb"
+        ]
+      },
+      "rose-deep": {
+        "role": "primary",
+        "displayName": "Rosé Gel, Pressed",
+        "canonical": "#7d4452",
+        "tonalRamp": [
+          "#170509",
+          "#3d1a23",
+          "#653340",
+          "#8c5260",
+          "#b37583",
+          "#d49ca8",
+          "#ecc6cd",
+          "#fee8ec"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "#fff7f4",
+        "tonalRamp": [
+          "#0f0a08",
+          "#2b2523",
+          "#4a4341",
+          "#6b6462",
+          "#8e8785",
+          "#b4aca9",
+          "#d7cfcc",
+          "#f4edea"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Dusty Line",
+        "canonical": "#9d767c",
+        "tonalRamp": [
+          "#130709",
+          "#351f23",
+          "#5a3b40",
+          "#805a60",
+          "#a57d83",
+          "#c7a3a9",
+          "#e2cacd",
+          "#f8ebec"
+        ]
+      },
+      "gold": {
+        "role": "tertiary",
+        "displayName": "Foil Gold",
+        "canonical": "#b48c57",
+        "tonalRamp": [
+          "#150800",
+          "#382100",
+          "#5d3e0a",
+          "#835e28",
+          "#a9814c",
+          "#caa77b",
+          "#e4cdb0",
+          "#f9ecdc"
+        ]
+      },
+      "gold-pale": {
+        "role": "tertiary",
+        "displayName": "Pale Foil",
+        "canonical": "#f2dfb6",
+        "tonalRamp": [
+          "#160800",
+          "#332400",
+          "#53431e",
+          "#75643f",
+          "#998761",
+          "#beac85",
+          "#e2cfa7",
+          "#ffedc3"
+        ]
+      },
+      "glitter": {
+        "role": "tertiary",
+        "displayName": "Glitter Gold",
+        "canonical": "#c8963e",
+        "tonalRamp": [
+          "#170700",
+          "#3c1f00",
+          "#633b00",
+          "#8a5b00",
+          "#b07f22",
+          "#d1a660",
+          "#e9cda1",
+          "#fcecd4"
+        ]
+      },
+      "glitter-lit": {
+        "role": "tertiary",
+        "displayName": "Glitter, Lit",
+        "canonical": "#fff3d0",
+        "tonalRamp": [
+          "#120a00",
+          "#2f2507",
+          "#4e4426",
+          "#706547",
+          "#948969",
+          "#b9ad8c",
+          "#dcd1ae",
+          "#faeecb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Her name on the invitation only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles, in capitals."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Service names."
+      },
+      "script-display": {
+        "displayName": "Script display",
+        "purpose": "The farewell title."
+      },
+      "script-companion": {
+        "displayName": "Script companion",
+        "purpose": "The second line of a section title."
+      },
+      "script-caption": {
+        "displayName": "Script caption",
+        "purpose": "Names written under prints."
+      },
+      "script-caption-large": {
+        "displayName": "Script caption, large",
+        "purpose": "The caption on the first print, on desktop."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading copy."
+      },
+      "body-small": {
+        "displayName": "Body, small",
+        "purpose": "Secondary paragraphs on card stock."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Small notes and tight chips."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Actions and text links."
+      },
+      "chip": {
+        "displayName": "Chip",
+        "purpose": "Choice labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form legends, definition terms, desktop navigation and the photo count."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px rgb(74 38 50 / .12), 0 26px 46px -22px rgb(74 38 50 / .42)",
+        "purpose": "card stock at rest."
+      },
+      {
+        "name": "print",
+        "value": "0 1px 1px rgb(60 30 40 / .16), 0 16px 26px -14px rgb(60 30 40 / .5)",
+        "purpose": "photographs at rest."
+      },
+      {
+        "name": "lifted-print",
+        "value": "0 1px 1px rgb(60 30 40 / .16), 0 28px 40px -16px rgb(60 30 40 / .55)",
+        "purpose": "an album print raised 6px under a pointer or finger."
+      },
+      {
+        "name": "air",
+        "value": "0 2px 4px rgb(60 30 40 / .1), 0 46px 58px -24px rgb(60 30 40 / .38)",
+        "purpose": "paper still falling, before it lands."
+      },
+      {
+        "name": "press",
+        "value": "0 1px 1px rgb(60 30 40 / .2), 0 10px 18px -12px rgb(60 30 40 / .5)",
+        "purpose": "the instant of contact with the cloth."
+      },
+      {
+        "name": "gel",
+        "value": "0 1px 0 rgb(255 255 255 / .22) inset, 0 -1px 0 rgb(60 20 34 / .18) inset, 0 14px 24px -14px rgb(90 34 52 / .8)",
+        "purpose": "the coat on a primary button."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Settling: hovers, arrivals, the photo flight."
+      },
+      {
+        "name": "press",
+        "value": "cubic-bezier(.3, .7, .2, 1)",
+        "purpose": "Contact: the stamp and the ring through the gel."
+      },
+      {
+        "name": "coat-on",
+        "value": ".55s cubic-bezier(.3, .1, .3, 1)",
+        "purpose": "Polish painted across a chosen chip."
+      },
+      {
+        "name": "coat-off",
+        "value": ".32s cubic-bezier(.5, 0, .75, 0)",
+        "purpose": "Polish withdrawing."
+      },
+      {
+        "name": "ink",
+        "value": ".55s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Chosen words written into the message."
+      },
+      {
+        "name": "dab",
+        "value": ".75s cubic-bezier(.3, .7, .2, 1)",
+        "purpose": "Ring through the gel from the point of contact."
+      },
+      {
+        "name": "glint",
+        "value": ".9s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Shine crossing a button once."
+      },
+      {
+        "name": "write",
+        "value": ".9s to 1.2s cubic-bezier(.3, .15, .35, 1)",
+        "purpose": "Script lines written behind a soft mask."
+      },
+      {
+        "name": "stamp",
+        "value": ".7s to .8s cubic-bezier(.3, .7, .2, 1)",
+        "purpose": "The seal pressed on; repeat stamps take .56s."
+      },
+      {
+        "name": "deal",
+        "value": ".8s, 80ms stagger capped at five",
+        "purpose": "Prints dropping onto the satin."
+      },
+      {
+        "name": "gild",
+        "value": ".75s cubic-bezier(.5, 0, .25, 1)",
+        "purpose": "The gold frame drawn around the invitation."
+      },
+      {
+        "name": "viewer-open",
+        "value": ".56s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "A print travelling from the album to the viewer."
+      },
+      {
+        "name": "viewer-close",
+        "value": ".44s cubic-bezier(.55, 0, .25, 1)",
+        "purpose": "The print returning to its place."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone-min",
+        "value": "max-width: 21.25em"
+      },
+      {
+        "name": "phone-xs",
+        "value": "max-width: 22.4em"
+      },
+      {
+        "name": "phone-sm",
+        "value": "max-width: 23.75em"
+      },
+      {
+        "name": "phone",
+        "value": "max-width: 26.1875em"
+      },
+      {
+        "name": "phone-short",
+        "value": "(max-width: 37.5em) and (max-height: 50em)"
+      },
+      {
+        "name": "phone-lg",
+        "value": "min-width: 37.5em"
+      },
+      {
+        "name": "tablet",
+        "value": "min-width: 47.5em"
+      },
+      {
+        "name": "desktop",
+        "value": "min-width: 64em"
+      },
+      {
+        "name": "desktop-short",
+        "value": "(min-width: 64em) and (max-height: 53.75em)"
+      },
+      {
+        "name": "desktop-lg",
+        "value": "min-width: 75em"
+      },
+      {
+        "name": "desktop-xl",
+        "value": "min-width: 90em"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Gel Button",
+      "kind": "button",
+      "refersTo": "button-polish",
+      "description": "The booking action: a coat of rosé gel lit from above.",
+      "html": "<button class=\"ds-btn-polish\" type=\"button\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/></svg><span>Reservar pelo WhatsApp</span><svg class=\"ds-i ds-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></g></svg></button>",
+      "css": ".ds-btn-polish { box-sizing: border-box; position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 54px; padding: 10px 28px; border: 1px solid transparent; border-radius: 999px; font: 700 .8125rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; cursor: pointer; touch-action: manipulation; transition: background-color .3s var(--ease), box-shadow .3s var(--ease), scale .3s var(--ease); } .ds-btn-polish .ds-i { width: 1.35em; height: 1.35em; flex: none; stroke-width: 1.5; transition: translate .35s var(--ease); } .ds-btn-polish:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; } .ds-btn-polish { background-color: var(--rose); background-image: radial-gradient(46% 36% at 28% 0%, rgb(255 255 255 / .42), rgb(255 255 255 / 0)), linear-gradient(rgb(255 255 255 / .1), rgb(255 255 255 / 0) 32%, rgb(60 20 34 / .14)); color: var(--cream); box-shadow: 0 1px 0 rgb(255 255 255 / .22) inset, 0 -1px 0 rgb(60 20 34 / .18) inset, 0 14px 24px -14px rgb(90 34 52 / .8); } .ds-btn-polish::after { content: \"\"; position: absolute; inset: -2px; z-index: -1; pointer-events: none; background: linear-gradient(104deg, transparent 34%, rgb(255 255 255 / .5) 47%, rgb(255 255 255 / .12) 53%, transparent 62%) -160% 0 / 60% 100% no-repeat; } .ds-btn-polish:hover { background-color: var(--rose-hi); } .ds-btn-polish:hover::after { animation: ds-glint .9s var(--ease); } .ds-btn-polish:hover .ds-arrow { translate: 4px 0; } .ds-btn-polish:active { scale: .97; background-color: var(--rose-deep); box-shadow: 0 2px 6px rgb(40 10 20 / .35) inset, 0 6px 12px -10px rgb(90 34 52 / .8); transition-duration: .12s; } @keyframes ds-glint { from { background-position: -160% 0; } to { background-position: 260% 0; } } @media (prefers-reduced-motion: reduce) { .ds-btn-polish:active { scale: none; } .ds-btn-polish:hover::after { animation: none; } .ds-btn-polish:hover .ds-arrow { translate: none; } }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "The quieter neighbour of a gel button.",
+      "html": "<button class=\"ds-btn-line\" type=\"button\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077\"/></svg><span>Ver no Instagram</span></button>",
+      "css": ".ds-btn-line { box-sizing: border-box; position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 54px; padding: 10px 28px; border: 1px solid transparent; border-radius: 999px; font: 700 .8125rem/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; cursor: pointer; touch-action: manipulation; transition: background-color .3s var(--ease), box-shadow .3s var(--ease), scale .3s var(--ease); } .ds-btn-line .ds-i { width: 1.35em; height: 1.35em; flex: none; stroke-width: 1.5; transition: translate .35s var(--ease); } .ds-btn-line:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; } .ds-btn-line { border-color: var(--mauve); color: var(--mauve); background: transparent; } .ds-btn-line:hover { background: color-mix(in srgb, var(--mauve) 8%, transparent); } .ds-btn-line:active { scale: .97; transition-duration: .12s; } @media (prefers-reduced-motion: reduce) { .ds-btn-line:active { scale: none; } }"
+    },
+    {
+      "name": "Header Button",
+      "kind": "button",
+      "refersTo": "button-bar",
+      "description": "The compact booking action in the sticky header.",
+      "html": "<button class=\"ds-btn-bar\" type=\"button\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/></svg><span>Agendar</span></button>",
+      "css": ".ds-btn-bar { box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid var(--ring); border-radius: 999px; background: color-mix(in srgb, var(--print-white) 72%, transparent); color: var(--mauve); font: 700 .75rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; transition: background-color .3s var(--ease), border-color .3s var(--ease), scale .3s var(--ease); } .ds-btn-bar .ds-i { width: 18px; height: 18px; } .ds-btn-bar:hover { background: color-mix(in srgb, var(--print-white) 92%, transparent); border-color: var(--mauve); } .ds-btn-bar:active { scale: .96; transition-duration: .12s; } .ds-btn-bar:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-btn-bar:active { scale: none; } }"
+    },
+    {
+      "name": "Polish Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "A native radio group; the chosen chip is painted, and the word steps aside for the check.",
+      "html": "<div class=\"ds-chips\" role=\"radiogroup\" aria-label=\"Escolha o serviço\"><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-servico\" checked><span class=\"ds-chip-face\">Alongamento</span><span class=\"ds-chip-paint\" aria-hidden=\"true\"><svg class=\"ds-check\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\" d=\"M20 6 9 17l-5-5\"/></svg><span class=\"ds-chip-word\">Alongamento</span></span></label><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-servico\"><span class=\"ds-chip-face\">Banho de gel</span><span class=\"ds-chip-paint\" aria-hidden=\"true\"><svg class=\"ds-check\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\" d=\"M20 6 9 17l-5-5\"/></svg><span class=\"ds-chip-word\">Banho de gel</span></span></label></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; } .ds-chip { position: relative; cursor: pointer; user-select: none; } .ds-chip input { position: absolute; top: -3px; left: 0; z-index: 2; width: 100%; height: calc(100% + 6px); margin: 0; opacity: 0; cursor: pointer; } .ds-chip-face, .ds-chip-paint { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 5px 21px; border-radius: 999px; font: 500 .9375rem/1.15 var(--sans); } .ds-chip-face { border: 1px solid var(--line); background: color-mix(in srgb, var(--print-white) 50%, transparent); color: var(--ink); transition: border-color .25s var(--ease), scale .15s var(--ease); } .ds-chip-paint { position: absolute; inset: 0; z-index: 1; border: 1px solid var(--rose); background-color: var(--rose); background-image: radial-gradient(60% 26% at 32% 0%, rgb(255 255 255 / .42), rgb(255 255 255 / 0)), linear-gradient(rgb(255 255 255 / .1), rgb(255 255 255 / 0) 22%, rgb(60 20 34 / .14)); color: var(--cream); overflow: hidden; clip-path: inset(0 100% 0 0); transition: clip-path .32s cubic-bezier(.5, 0, .75, 0), scale .15s var(--ease); } .ds-check { position: absolute; inset-block: 0; left: 12.5px; margin-block: auto; width: 11px; height: 11px; stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 1; } .ds-chip-word { transition: translate .25s var(--ease); } .ds-chip:hover .ds-chip-face { border-color: var(--rose); } .ds-chip input:active ~ span { scale: .95; } .ds-chip input:checked ~ .ds-chip-paint { clip-path: inset(0 0 0 0); transition: clip-path .55s cubic-bezier(.3, .1, .3, 1), scale .15s var(--ease); } .ds-chip input:checked ~ .ds-chip-paint .ds-check { stroke-dashoffset: 0; transition: stroke-dashoffset .3s .46s var(--ease); } .ds-chip input:checked ~ .ds-chip-paint .ds-chip-word { translate: 8.5px; transition: translate .4s .36s var(--ease); } .ds-chip input:focus-visible ~ .ds-chip-face { outline: 2px solid var(--ink); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-chip .ds-chip-paint, .ds-chip input:checked ~ .ds-chip-paint { clip-path: none; opacity: 0; transition: opacity .25s ease; } .ds-chip input:checked ~ .ds-chip-paint { opacity: 1; } .ds-chip input:active ~ span { scale: none; } .ds-chip .ds-chip-word, .ds-chip .ds-check { transition: none; } }"
+    },
+    {
+      "name": "Invitation Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Blush stock with the double gold frame and a title in capitals and script.",
+      "html": "<article class=\"ds-card\"><h2 class=\"ds-title\">Cardápio <span class=\"ds-script\">de serviços</span></h2><p class=\"ds-note\">Valores sob consulta. Escolha o serviço e combine tudo com a Vivi pelo WhatsApp.</p></article>",
+      "css": ".ds-card { box-sizing: border-box; position: relative; container-type: inline-size; width: 100%; max-width: 560px; padding: 50px 40px 34px; background: var(--blush) url(\"assets/img/papel.webp\"); color: var(--ink); border-radius: 3px; box-shadow: var(--shadow-card); text-align: center; } .ds-card::before, .ds-card::after { content: \"\"; position: absolute; pointer-events: none; border-radius: 2px; } .ds-card::before { inset: 8px; border: 1px solid var(--gold); } .ds-card::after { inset: 12px; border: 1px solid color-mix(in srgb, var(--gold) 38%, transparent); } .ds-title { margin: 0; font: 400 min(clamp(1.85rem, 6.6vw, 3rem), 14.5cqi)/1 var(--serif); letter-spacing: .06em; text-transform: uppercase; } .ds-script { display: block; width: fit-content; margin: -.12em auto -.2em; padding: .12em .3em .2em; font: 400 1.32em/1 var(--script); letter-spacing: 0; text-transform: none; color: var(--mauve); } .ds-note { max-width: 40ch; margin: 16px auto 0; font: 400 1rem/1.6 var(--sans); color: var(--ink-2); }"
+    },
+    {
+      "name": "Album Print",
+      "kind": "card",
+      "refersTo": "print",
+      "description": "A photograph on print white with a script caption; opens the viewer.",
+      "html": "<button class=\"ds-print\" type=\"button\" aria-label=\"Ampliar foto\"><span class=\"ds-print-card\"><img src=\"assets/img/pessego-aneis-480.webp\" alt=\"Unhas arredondadas em tom pêssego, com anéis dourados, sobre tecido branco\"><span class=\"ds-print-cap\">Pêssego</span></span></button>",
+      "css": ".ds-print { display: block; width: 220px; padding: 0; border: 0; background: none; cursor: zoom-in; } .ds-print-card { display: block; padding: 6px 6px 0; background: var(--print-white); box-shadow: var(--shadow-print); rotate: -1.4deg; transition: rotate .5s var(--ease), translate .5s var(--ease), box-shadow .5s var(--ease); } .ds-print img { display: block; width: 100%; height: auto; } .ds-print-cap { display: block; padding: 4px 4px 6px; font: 400 1.4rem/1.15 var(--script); color: var(--mauve); text-align: center; } .ds-print:hover .ds-print-card, .ds-print:active .ds-print-card { rotate: 0deg; translate: 0 -6px; box-shadow: 0 1px 1px rgb(60 30 40 / .16), 0 28px 40px -16px rgb(60 30 40 / .55); } .ds-print:focus-visible { outline: none; } .ds-print:focus-visible .ds-print-card { outline: 2px solid var(--ink); outline-offset: 4px; } @media (prefers-reduced-motion: reduce) { .ds-print:hover .ds-print-card, .ds-print:active .ds-print-card { rotate: -1.4deg; translate: none; } }"
+    },
+    {
+      "name": "Shortcut Ring",
+      "kind": "nav",
+      "refersTo": "shortcut-ring",
+      "description": "A round shortcut that fills with polish when touched.",
+      "html": "<a class=\"ds-shortcut\" href=\"#trabalhos\"><span class=\"ds-ring\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/></g></svg></span>Trabalhos</a>",
+      "css": ".ds-shortcut { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; min-width: 70px; padding: 4px 2px; color: var(--ink); text-decoration: none; font: 600 .8125rem/1.2 var(--sans); letter-spacing: .02em; } .ds-ring { box-sizing: border-box; position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--ring); background: color-mix(in srgb, var(--blush) 70%, transparent); color: var(--mauve); transition: border-color .3s var(--ease), color .3s var(--ease), scale .3s var(--ease); } .ds-ring::before { content: \"\"; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: radial-gradient(120% 120% at 30% 10%, var(--rose-hi), var(--rose) 60%); scale: 0; transition: scale .35s var(--ease); } .ds-ring .ds-i { width: 22px; height: 22px; stroke-width: 1.4; } .ds-shortcut:hover .ds-ring { border-color: var(--mauve); } .ds-shortcut:active .ds-ring { color: var(--cream); border-color: var(--rose); scale: .94; } .ds-shortcut:active .ds-ring::before { scale: 1; } .ds-shortcut:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; } @media (prefers-reduced-motion: reduce) { .ds-shortcut:active .ds-ring { scale: none; } .ds-ring::before { transition: none; } }"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "description": "Desktop header link with a rosé line drawn on hover.",
+      "html": "<a class=\"ds-nav-link\" href=\"#servicos\">Serviços</a>",
+      "css": ".ds-nav-link { padding: 16px 0; font: 700 .75rem/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--ink); text-decoration: none; background: linear-gradient(var(--rose), var(--rose)) 0 calc(100% - 8px) / 0 1px no-repeat; transition: color .3s var(--ease), background-size .4s var(--ease); } .ds-nav-link:hover, .ds-nav-link:active { color: var(--mauve); background-size: 100% 1px; } .ds-nav-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }"
+    },
+    {
+      "name": "Wax Seal",
+      "kind": "custom",
+      "description": "The VV monogram in rosé wax; it stamps again when pressed, and when the booking button beside it is.",
+      "html": "<img class=\"ds-seal\" src=\"assets/img/selo-320.webp\" width=\"84\" height=\"84\" alt=\"\">",
+      "css": ".ds-seal { width: 84px; height: 84px; cursor: pointer; filter: drop-shadow(0 4px 5px rgb(60 20 30 / .32)); transition: scale .3s var(--press), rotate .3s var(--press); } .ds-seal:active { scale: .92; rotate: 2deg; } @media (prefers-reduced-motion: reduce) { .ds-seal:active { scale: none; rotate: none; opacity: .55; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Tocar é envernizar",
+    "overview": "The system is a printed invitation suite laid on pearl satin, the white cloth Vivi photographs her nails on. Blush card stock carries the words inside a double gold frame, photographs lie around it as white-bordered prints with handwritten captions, and a dusty rosé wax seal with her VV monogram closes the envelope. Everything is an object with a thickness and a place on the cloth; nothing is a panel floating in an interface.\n\nIts second material is nail polish. Rosé gel is the colour of action: buttons are already coated, and choices are coated when chosen. The gel has a lit upper rim, gives under a press, rings, and sheds glitter cut the way nail art cuts it: hexagon, dot and gem. The brush from her logo paints the one ornamental line under her name.\n\nMotion is the material answering a hand. The invitation is placed, written, sealed and gilded once on arrival; after that the page rests until it is scrolled or touched. The satin's folds slide with the scroll and a ring runs out from each touch, prints lean and lift, seals stamp again. Nothing loops and nothing delays a booking.",
+    "keyCharacteristics": [
+      "Pearl satin ground, live in WebGL and backed by a still image of the same cloth",
+      "Blush card stock inside a double gold hairline frame",
+      "Inscriptional capitals answered by one line of brush-pen script",
+      "Rosé gel reserved for action and for the chosen state",
+      "Real photographs only, shown as prints laid by hand at small angles",
+      "A single authored sequence, the booking ritual, with quiet answers everywhere else"
+    ],
+    "rules": [
+      {
+        "name": "The Darkest Fold Rule",
+        "body": "Text on satin is judged against the cloth's deepest shadow (about #9a939f), never against flat pearl. Wine Ink holds there (4.9:1); Deep Mauve holds only for large script (3.4:1); Logo Mauve and Soft Ink do not go on satin.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gel Means Yes Rule",
+        "body": "A solid rosé coat marks an action or a choice already made. It never decorates a surface that cannot be touched, except the wax of the seal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Foil Rule",
+        "body": "Gold is a line, a glint or a flake. It is never a fill behind content and never a text colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Capitals and Hand Rule",
+        "body": "Section titles are one Cinzel word and one line of script inside the same heading. The script completes the phrase; it is never a separate label above it.",
+        "section": "typography"
+      },
+      {
+        "name": "The Swash Room Rule",
+        "body": "Script lines carry padding for their swashes and give it back with negative margins, so the writing mask never clips a letter. Script is not set below 1.4rem.",
+        "section": "typography"
+      },
+      {
+        "name": "The Still Button Rule",
+        "body": "The booking button never moves when a choice changes the message. The message is sized to keep two lines from 360px up, and narrower phones reserve three lines from the start.",
+        "section": "layout"
+      },
+      {
+        "name": "The Card Measures Itself Rule",
+        "body": "Display type on a card takes a `cqi` cap from that card, so names and titles fit their stock at any zoom. What must also follow the reader's text size is measured in rem by its own container: on a 390px phone the header button sheds its word from 120% text, the service plates stack from 130% and the album falls to one column from 135%.",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper Has Weight Rule",
+        "body": "Whatever travels vertically swaps its shadow: Air while falling, Press at contact, its resting shadow after.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Answer Rule",
+        "body": "Every touch gets one immediate answer in the material it lands on: gel rings, paper lifts, wax stamps, satin ripples. Nothing plays on a loop or waits in front of an action.",
+        "section": "components"
+      },
+      {
+        "name": "The Same State, No Travel Rule",
+        "body": "Reduced motion keeps every state and drops the journey: coats, ink, seals and the dock fade; tilts, falls, flakes, rings and shines are absent. A forced-colours mode drops the cloth, the paper texture and the gold, and the chosen chip takes the system highlight.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do put reading copy on blush stock, or in Wine Ink (#3a2227) when it lies directly on satin.",
+      "Do switch script from Logo Mauve (#7a5056) to Deep Mauve (#5a3741) when it leaves the card.",
+      "Do keep rosé gel for actions and chosen states, with cream (#fff7f4) lettering.",
+      "Do pair one Cinzel word with one script line for section titles, inside the same heading.",
+      "Do show nails as real photographs on print white, with a 6px to 12px border and a small tilt.",
+      "Do keep touch targets at 44px or more, reaching past the visible shape where needed, as the chips do.",
+      "Do use the shared curve `cubic-bezier(.16, 1, .3, 1)` for settling and `cubic-bezier(.3, .7, .2, 1)` for presses.",
+      "Do give every new movement a reduced-motion version that ends in the same state.",
+      "Do keep all content present and photographs visible without scripts; arm only script lines and prints that start below the fold."
+    ],
+    "donts": [
+      "Don't set text in Foil Gold (#b48c57) or use gold as a filled surface.",
+      "Don't place Logo Mauve or Soft Ink text directly on satin.",
+      "Don't let a choice, a check or a longer message move the booking button or resize a chip.",
+      "Don't loop an animation, or delay a link or form to let one finish.",
+      "Don't use Ms Madi for instructions, prices, labels or anything below 1.4rem.",
+      "Don't nest a card in a card, or present the services as a row of equal boxed cards.",
+      "Don't replace the first viewport with a full-bleed photograph; the invitation is the page.",
+      "Don't give paper large corner radii or give controls square ones."
+    ]
+  }
+}

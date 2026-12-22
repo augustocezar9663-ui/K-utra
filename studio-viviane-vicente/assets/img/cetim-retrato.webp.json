@@ -1,0 +1,4 @@
+{
+  "prompt": "ORIGIN: procedural texture, no image model. Pearl satin generated in code with numpy: FFT-blurred noise into a directional height field, shaded as cloth in the pearl and mauve-grey of the client's own white-satin photos, with a soft floor on the light so no fold gets too dark for text (vv/gen/textures_vv.py satin). Portrait 1200x2000. The live version is drawn in WebGL by assets/js/cetim.js from the same recipe.\n",
+  "createdAt": "2026-12-22T02:38:03.000Z"
+}
