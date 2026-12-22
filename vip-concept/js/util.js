@@ -39,10 +39,11 @@ export function avisar(txt) {
 }
 
 /* ---------- Rolagem conduzida ----------
-   Leva a página até y em `ms`. Roda do mouse, dedo ou tecla do cliente interrompem na hora.
+   Leva a página até y em `ms`, no ritmo de `curva`. Roda do mouse, dedo ou tecla do cliente interrompem na hora.
    Devolve true se chegou e false se o cliente assumiu. */
 let emCurso = null;
-export function rolarAte(y, ms = 1100) {
+const suave = (k) => (k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2);
+export function rolarAte(y, ms = 1100, curva = suave) {
   emCurso?.(false);
   if (reduzir.matches || ms <= 0) { scrollTo({ top: y, behavior: 'instant' }); return Promise.resolve(true); }
   const de = scrollY;
@@ -60,8 +61,7 @@ export function rolarAte(y, ms = 1100) {
     const passo = (t) => {
       ini ??= t;
       const k = limitar((t - ini) / ms);
-      const e = k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2;
-      scrollTo({ top: de + (y - de) * e, behavior: 'instant' });
+      scrollTo({ top: de + (y - de) * curva(k), behavior: 'instant' });
       if (k < 1) raf = requestAnimationFrame(passo); else fim(true);
     };
     sinais.forEach((s) => addEventListener(s, parar, { passive: true }));

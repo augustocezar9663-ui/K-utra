@@ -113,12 +113,43 @@ function aplicarFiltro(id, { quieto = false } = {}) {
 /* onde a página precisa parar para a vitrine ficar logo abaixo do topo */
 const alturaVitrine = () => $('#vitrine').getBoundingClientRect().top + scrollY - $('[data-topo]').offsetHeight + 1;
 
+/* A viagem segue as fases da cena (cena.js): a câmera sobe, a parte parada passa ligeiro, o mergulho no pano
+   ganha meio segundo e a vitrine assenta. Devolve o tempo e a curva para rolarAte. */
+function viagem(ate) {
+  const [cena, palco] = [$('[data-cena]'), $('[data-palco]')];
+  const curso = cena.offsetHeight - palco.offsetHeight;
+  if (document.documentElement.classList.contains('estatico') || curso < 2) return [1120];
+  const em = (p) => cena.offsetTop - (parseFloat(getComputedStyle(palco).top) || 0) + curso * p;
+  const [de, reta] = [scrollY, (k) => k];
+  const fases = [ // de que altura até que altura, em quantos ms e em que ritmo
+    [0, em(0.5), 900, (k) => k * k * (3 - 2 * k)],
+    [em(0.5), em(0.84), 130, reta],
+    [em(0.84), em(0.985), 500, reta],
+    [em(0.985), ate, 540, (k) => 1 - (1 - k) ** 3],
+  ];
+  const etapas = [];
+  let [total, onde] = [0, de];
+  fases.forEach(([a, b, ms, curva]) => {
+    if (b <= onde) return;
+    const dura = ms * Math.min(1, (b - onde) / (b - a));
+    etapas.push({ ini: total, dura, a: onde, b, curva });
+    total += dura;
+    onde = b;
+  });
+  if (!etapas.length) return [1120];
+  return [total, (k) => {
+    const e = etapas.filter((x) => k * total >= x.ini).pop();
+    return (e.a + (e.b - e.a) * e.curva(limitar((k * total - e.ini) / e.dura)) - de) / (ate - de);
+  }];
+}
+
 /* desce até a vitrine já filtrada; as peças caem na mesa quando a página chega */
-async function descer(id, ms) {
+async function descer(id) {
   const grade = $('[data-grade]');
   aplicarFiltro(id, { quieto: true });
   grade.style.opacity = 0;
-  const chegou = await rolarAte(alturaVitrine(), ms);
+  const y = alturaVitrine();
+  const chegou = await rolarAte(y, ...viagem(y));
   grade.style.opacity = '';
   $$('.peca', grade).forEach((el) => el.classList.add('is-nova'));
   if (chegou) $('[data-vitrine-titulo]').focus({ preventScroll: true });
@@ -127,7 +158,7 @@ async function descer(id, ms) {
 
 /* o nome da categoria sai da caçapa, enche a tela e pousa no título enquanto a câmera mergulha no pano */
 export async function levarTitulo(id, de) {
-  if (reduzir.matches) { descer(id, 0); return; }
+  if (reduzir.matches) { descer(id); return; }
   aplicarFiltro(id, { quieto: true });
   const span = $('[data-vitrine-titulo] span');
   const r = span.getBoundingClientRect();
@@ -151,7 +182,7 @@ export async function levarTitulo(id, de) {
     { transform: 'none', opacity: 1 },
   ], { duration: 1640, delay: 120, fill: 'both' });
   await new Promise((ok) => { setTimeout(ok, 620); });
-  const chegou = await descer(id, 1120);
+  const chegou = await descer(id);
   if (chegou) await anima.finished.catch(() => {});
   else await voo.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }).finished.catch(() => {});
   span.style.visibility = '';
@@ -233,7 +264,7 @@ export function montarVitrine() {
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-filtro-link]');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    if (a.closest('.cena') && !document.documentElement.classList.contains('estatico')) { e.preventDefault(); descer(a.dataset.filtroLink, 1900); } else aplicarFiltro(a.dataset.filtroLink);
+    if (a.closest('.cena') && !document.documentElement.classList.contains('estatico')) { e.preventDefault(); descer(a.dataset.filtroLink); } else aplicarFiltro(a.dataset.filtroLink);
   });
   $('[data-grade]').addEventListener('click', (e) => {
     const b = e.target.closest('[data-add]');
