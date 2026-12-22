@@ -77,17 +77,17 @@ export const produtos = [
   { id: 'perfumes', nome: 'Perfumes Árabes', cat: 'acessorios', preco: 410, img: 'perfumes', tamanhos: ['Consultar fragrância'], nota: 'Várias fragrâncias' },
 ];
 
-// Looks montados na mesa de sinuca (preço sob consulta)
+// Looks montados na mesa de sinuca (preço sob consulta). As fotos são recortes sem fundo, com a largura e a altura delas em px.
 export const looks = [
-  { id: 'look-urso', nome: 'Camiseta Urso, boné vermelho e bermuda estonada', img: 'look-urso' },
-  { id: 'look-txc-vermelho', nome: 'Camiseta vermelha com boné aba bicolor', img: 'look-txc-vermelho' },
-  { id: 'look-tio-patinhas', nome: 'Camiseta off-white bordada com boné preto', img: 'look-tio-patinhas' },
-  { id: 'look-coelho-oliva', nome: 'Camiseta oliva bordada com boné oliva', img: 'look-coelho-oliva' },
-  { id: 'look-txc-azul', nome: 'Camiseta azul-céu com boné marinho', img: 'look-txc-azul' },
-  { id: 'look-txc-branco', nome: 'Camiseta branca estrelada com boné branco', img: 'look-txc-branco' },
-  { id: 'look-cargo', nome: 'Bermuda cargo areia e chinelo azul', img: 'look-cargo' },
-  { id: 'look-bermuda-xadrez', nome: 'Bermuda estonada e chinelo xadrez', img: 'look-bermuda-xadrez' },
-  { id: 'look-bermuda-monograma', nome: 'Bermuda desfiada e chinelo monograma', img: 'look-bermuda-monograma' },
+  { id: 'look-urso', nome: 'Camiseta Urso, boné vermelho e bermuda estonada', img: 'mesa-look-urso', larg: 892, alt: 1050 },
+  { id: 'look-txc-vermelho', nome: 'Camiseta vermelha com boné aba bicolor', img: 'mesa-look-txc-vermelho', larg: 901, alt: 866 },
+  { id: 'look-tio-patinhas', nome: 'Camiseta off-white bordada com boné preto', img: 'mesa-look-tio-patinhas', larg: 916, alt: 888 },
+  { id: 'look-coelho-oliva', nome: 'Camiseta oliva bordada com boné oliva', img: 'mesa-look-coelho-oliva', larg: 903, alt: 804 },
+  { id: 'look-txc-azul', nome: 'Camiseta azul-céu com boné marinho', img: 'mesa-look-txc-azul', larg: 898, alt: 843 },
+  { id: 'look-txc-branco', nome: 'Camiseta branca estrelada com boné branco', img: 'mesa-look-txc-branco', larg: 916, alt: 842 },
+  { id: 'look-cargo', nome: 'Bermuda cargo areia e chinelo azul', img: 'mesa-look-cargo', larg: 909, alt: 709 },
+  { id: 'look-bermuda-xadrez', nome: 'Bermuda estonada e chinelo xadrez', img: 'mesa-look-bermuda-xadrez', larg: 806, alt: 761 },
+  { id: 'look-bermuda-monograma', nome: 'Bermuda desfiada e chinelo monograma', img: 'mesa-look-bermuda-monograma', larg: 817, alt: 831 },
 ];
 
 export const instagram = [

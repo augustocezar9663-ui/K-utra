@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="estatico">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,22 +9,40 @@
   <meta property="og:title" content="VIP Concept | Conceito de moda masculina">
   <meta property="og:description" content="Peças selecionadas para homens que sabem o que querem. Envio para toda a região Norte.">
   <meta property="og:image" content="assets/img/country-polo-terracota.webp">
-  <link rel="icon" href="assets/img/logo-vip.png">
+  <link rel="icon" href="assets/img/icone.png">
+  <link rel="apple-touch-icon" href="assets/img/icone.png">
   <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/archivo-var-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/cena.css">
+  <link rel="stylesheet" href="css/secoes.css">
   <script>
-    /* Entrada do hero: a página nasce apagada e o primeiro raio acende tudo (main.js tira a classe).
-       Sem animação para quem pediu menos movimento ou pausou; 4 s de rede de segurança se o JS falhar. */
+    /* A página nasce no modo parado (html.estatico): mesa em imagem e links normais, que servem a qualquer aparelho.
+       Com WebGL 2, tela alta o bastante e sem pedido de menos movimento, a mesa vira cena 3D. A entrada (html.entrada) apaga o palco até
+       o primeiro raio; se o JS falhar, 4 s de rede de segurança acendem tudo e devolvem a mesa em imagem. */
     (function (h) {
       var pausa = false;
       try { pausa = localStorage.getItem('vip-pausa') === '1'; } catch (e) { /* sem armazenamento */ }
-      if (pausa || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      h.classList.add('entrada');
-      setTimeout(function () { h.classList.remove('entrada'); }, 4000);
+      if (!window.WebGL2RenderingContext || !window.matchMedia || matchMedia('(prefers-reduced-motion: reduce), (max-height: 479px)').matches) return;
+      h.classList.remove('estatico');
+      if (!pausa) h.classList.add('entrada');
+      setTimeout(function () { h.classList.remove('entrada'); if (!h.classList.contains('tem-mesa')) h.classList.add('estatico'); }, 4000);
     })(document.documentElement);
   </script>
   <script type="module" src="js/main.js"></script>
+  <link rel="modulepreload" href="js/produtos.js">
+  <link rel="modulepreload" href="js/util.js">
+  <link rel="modulepreload" href="js/raio.js">
+  <link rel="modulepreload" href="js/botoes.js">
+  <link rel="modulepreload" href="js/vitrine.js">
+  <link rel="modulepreload" href="js/sacola.js">
+  <link rel="modulepreload" href="js/abertura.js">
+  <link rel="modulepreload" href="js/jogo.js">
+  <link rel="modulepreload" href="js/cena.js">
+  <link rel="modulepreload" href="js/mesa-fisica.js">
+  <link rel="modulepreload" href="js/mesa-malha.js">
+  <link rel="modulepreload" href="js/mesa-shaders.js">
+  <link rel="modulepreload" href="js/mesa-gl.js">
 </head>
 <body>
   <svg width="0" height="0" class="sprite" aria-hidden="true">
@@ -32,10 +50,7 @@
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5Z"/><path d="M9 9.2c.3 2.6 2.2 4.6 5.6 5.6l1-1.3-1.8-1-.8.8c-1-.4-1.9-1.3-2.3-2.3l.8-.8-1-1.8Z"/></symbol>
-    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
-    <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10"/><path d="M3 10 5 4h14l2 6c0 1.4-1.1 2.5-2.5 2.5S16 11.4 16 10c0 1.4-1.1 2.5-2.5 2.5h-3C9.1 12.5 8 11.4 8 10c0 1.4-1.1 2.5-2.5 2.5S3 11.4 3 10Z"/><path d="M10 20v-4.5h4V20"/></symbol>
     <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -95,84 +110,114 @@
   </header>
 
   <main id="inicio">
-    <section class="hero" aria-roledescription="carrossel" aria-label="Destaques" data-hero>
-      <svg class="hero__marmore" aria-hidden="true" data-marmore></svg>
-      <div class="hero__texto">
-        <h1 class="hero__titulo" data-hero-titulo><span>Atitude que veste <span class="ouro">bem.</span></span></h1>
-        <p class="hero__sub" data-hero-sub>Country de verdade, camisas com mensagem de fé e oversized de rua. Tudo escolhido a dedo em Nova Mamoré.</p>
-        <div class="hero__acoes">
-          <a class="btn btn--ouro" href="#vitrine" data-hero-link data-filtro-link="country">Ver peças Country <svg><use href="#i-arrow"/></svg></a>
-          <a class="btn btn--linha" href="#" data-wa="Olá, VIP Concept! Vim pelo site e quero atendimento.">
-            <svg><use href="#i-chat"/></svg> Chamar no WhatsApp
-          </a>
+    <!-- A Mesa: parede, letras, cliente e mesa 3D presos à mesma câmera (js/cena.js) -->
+    <section class="cena" aria-label="Destaques e mesa de sinuca" data-cena>
+      <div class="cena__palco" data-palco>
+        <img class="cena__parede" src="assets/img/parede.webp" width="1600" height="1000" alt="" aria-hidden="true">
+        <div class="cena__luz" aria-hidden="true"></div>
+        <div class="cena__gente" data-gente>
+          <img class="cena__img is-ativa" data-destaque="country" src="assets/img/gente-country.webp" srcset="assets/img/gente-country-480.webp 480w, assets/img/gente-country.webp 900w" sizes="(max-width: 860px) 70vw, 460px" width="900" height="1436" alt="Cliente da VIP Concept de chapéu de palha e polo terracota, atrás da mesa de sinuca" fetchpriority="high">
         </div>
-        <div class="hero__pontos" role="group" aria-label="Escolher destaque" data-hero-pontos></div>
-      </div>
-      <div class="hero__foto" data-hero-foto>
-        <img class="hero__img is-ativa" src="assets/img/country-polo-terracota.webp" alt="Cliente de chapéu e polo terracota ao lado de cavalos no pasto" width="960" height="1706" fetchpriority="high">
-        <svg class="hero__raio" aria-hidden="true" data-raio></svg>
+        <canvas class="cena__gl" aria-hidden="true" data-gl></canvas>
+        <div class="cena__mesa-parada" aria-hidden="true"></div>
+        <svg class="cena__raio" aria-hidden="true" data-raio></svg>
+        <div class="cena__sombra" aria-hidden="true"></div>
+        <div class="abertura" aria-roledescription="carrossel" aria-label="Destaques" role="group">
+          <h1 class="abertura__titulo">
+            <span class="sr" data-hero-lido>Atitude que veste bem.</span>
+            <span class="abertura__palavra" aria-hidden="true" data-palavra="country">Atitude</span>
+            <span class="abertura__resto" aria-hidden="true" data-resto>que veste bem.</span>
+          </h1>
+          <p class="abertura__sub" data-hero-sub>Country de verdade, camisas com mensagem de fé e oversized de rua. Tudo escolhido a dedo em Nova Mamoré.</p>
+          <div class="abertura__acoes">
+            <a class="btn btn--ouro" href="#vitrine" data-hero-link data-filtro-link="country">Ver peças Country <svg><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--linha btn--feltro" href="#" data-wa="Olá, VIP Concept! Vim pelo site e quero atendimento.">
+              <svg><use href="#i-chat"/></svg> <span><span class="so-largo">Chamar no </span>WhatsApp</span>
+            </a>
+          </div>
+          <div class="abertura__trocas" role="group" aria-label="Escolher destaque" data-hero-trocas></div>
+        </div>
+
+        <section class="jogo" aria-labelledby="t-jogo" data-jogo>
+          <div class="jogo__cab">
+            <h2 class="cartaz jogo__titulo" id="t-jogo"><span style="--k: 7.592; --w: 62%">Escolha na tacada</span></h2>
+            <p class="jogo__como"><span class="so-jogo">A bola que cair abre a categoria. Se preferir, toque no nome.</span><span class="so-parado">Cada bola é uma categoria. Toque no nome para ver as peças.</span></p>
+          </div>
+          <div class="jogo__mesa">
+            <ul class="jogo__bolas">
+              <li><a href="#vitrine" data-filtro-link="oversize" data-bola="1">Oversize</a></li>
+              <li><a href="#vitrine" data-filtro-link="camisas" data-bola="2">Camisas</a></li>
+              <li><a href="#vitrine" data-filtro-link="jeans" data-bola="3">Jeans</a></li>
+              <li><a href="#vitrine" data-filtro-link="bones" data-bola="4">Bonés</a></li>
+              <li><a href="#vitrine" data-filtro-link="calcados" data-bola="5">Calçados</a></li>
+              <li><a href="#vitrine" data-filtro-link="acessorios" data-bola="6">Acessórios</a></li>
+            </ul>
+            <button class="jogo__branca" type="button" data-branca aria-describedby="jogo-teclas"><span class="sr">Bola branca</span></button>
+            <span class="sr" id="jogo-teclas">Use as setas para escolher a categoria e Enter para dar a tacada.</span>
+          </div>
+          <div class="jogo__pe">
+            <p class="jogo__dica" role="status" data-jogo-dica></p>
+            <button class="btn btn--linha jogo__arrumar" type="button" hidden data-jogo-arrumar>Arrumar a mesa</button>
+          </div>
+        </section>
       </div>
     </section>
 
-    <section class="vantagens" aria-label="Por que comprar na VIP">
+    <section class="vitrine" id="vitrine" aria-labelledby="t-vitrine">
+      <div class="vitrine__cab">
+        <h2 class="cartaz vitrine__titulo" id="t-vitrine" tabindex="-1" data-vitrine-titulo><span style="--k: 5.872; --w: 62%">Direto da mesa</span></h2>
+        <p class="vitrine__intro">A vitrine da VIP. Escolha as peças, monte a sacola e finalize no WhatsApp.</p>
+        <label class="busca">
+          <span class="sr">Buscar peça</span>
+          <svg><use href="#i-search"/></svg>
+          <input type="search" placeholder="Buscar peça" autocomplete="off" data-busca>
+        </label>
+      </div>
+      <div class="vitrine__barra">
+        <div class="chips" role="group" aria-label="Filtrar peças" data-filtros></div>
+      </div>
+      <p class="vitrine__contagem" aria-live="polite" data-contagem></p>
+      <ul class="grade" data-grade></ul>
+      <p class="vitrine__vazio" hidden data-vazio>Nenhuma peça com esse nome. <a href="#" data-wa-busca>Pergunte no WhatsApp</a>: a gente faz encomenda.</p>
+      <button class="btn btn--linha btn--feltro vitrine__mais" type="button" hidden data-mais>Ver mais peças</button>
+      <div class="bola" aria-hidden="true" data-bola-solta></div>
+    </section>
+
+    <section class="tabela" aria-label="Por que comprar na VIP">
       <ul>
-        <li><svg><use href="#i-truck"/></svg><span><strong>Envio para o Norte</strong>Toda a região Norte</span></li>
-        <li><svg><use href="#i-chat"/></svg><span><strong>Pedido no WhatsApp</strong>Atendimento direto com a loja</span></li>
-        <li><svg><use href="#i-box"/></svg><span><strong>Encomendas</strong>Não achou? A gente busca</span></li>
-        <li><svg><use href="#i-store"/></svg><span><strong>Loja física</strong>Nova Mamoré, RO</span></li>
+        <li><strong>Envio para o Norte</strong> Toda a região Norte</li>
+        <li><strong>Pedido no WhatsApp</strong> Atendimento direto com a loja</li>
+        <li><strong>Encomendas</strong> Não achou? A gente busca</li>
+        <li><strong>Loja física</strong> Nova Mamoré, RO</li>
       </ul>
     </section>
 
-    <section class="categorias" aria-labelledby="t-cat">
-      <h2 id="t-cat" class="titulo-secao">Compre por categoria</h2>
-      <div class="categorias__grade" data-categorias></div>
-    </section>
-
-    <section class="mesa" id="vitrine" aria-labelledby="t-vitrine" data-mesa>
-      <div class="mesa__borda" aria-hidden="true"></div>
-      <div class="mesa__feltro">
-        <div class="mesa__cab">
-          <h2 id="t-vitrine" class="titulo-secao">Direto da mesa</h2>
-          <p class="mesa__intro">A vitrine da VIP. Escolha as peças, monte a sacola e finalize no WhatsApp.</p>
-        </div>
-        <div class="mesa__ferramentas">
-          <div class="chips" role="group" aria-label="Filtrar peças" data-filtros></div>
-          <label class="busca">
-            <span class="sr">Buscar peça</span>
-            <svg><use href="#i-search"/></svg>
-            <input type="search" placeholder="Buscar peça" autocomplete="off" data-busca>
-          </label>
-        </div>
-        <p class="mesa__contagem" aria-live="polite" data-contagem></p>
-        <ul class="grade" data-grade></ul>
-        <p class="mesa__vazio" hidden data-vazio>Nenhuma peça com esse nome. <a href="#" data-wa-busca>Pergunte no WhatsApp</a>: a gente faz encomenda.</p>
-        <button class="btn btn--linha mesa__mais" type="button" hidden data-mais>Ver mais peças</button>
-      </div>
-      <div class="mesa__borda" aria-hidden="true"></div>
-      <div class="bola" aria-hidden="true" data-bola></div>
-    </section>
-
     <section class="mundos" id="mundos" aria-labelledby="t-mundos">
-      <h2 id="t-mundos" class="titulo-secao">Três estilos, uma loja</h2>
-      <div class="mundos__grade">
-        <a class="mundo" href="#vitrine" data-filtro-link="country">
-          <img src="assets/img/country-polo-verde.webp" srcset="assets/img/country-polo-verde-480.webp 480w, assets/img/country-polo-verde.webp 960w" sizes="(max-width: 860px) 100vw, 430px" alt="Cliente de chapéu e polo verde apoiado na cerca da fazenda" loading="lazy" width="960" height="2091">
-          <span class="mundo__txt"><strong>Country</strong><span>Jeans, polo e boné de quem vive o campo.</span><em>Ver country <svg><use href="#i-arrow"/></svg></em></span>
+      <h2 class="cartaz mundos__titulo" id="t-mundos"><span style="--k: 8.028; --w: 100%">Três estilos,</span> <span style="--k: 3.732; --w: 62%">uma loja</span></h2>
+      <div class="mundos__pilha">
+        <a class="mundo mundo--country" href="#vitrine" data-filtro-link="country">
+          <span class="mundo__foto"><img src="assets/img/mundo-country.webp" srcset="assets/img/mundo-country-640.webp 640w, assets/img/mundo-country.webp 1100w" sizes="(max-width: 860px) 100vw, 60vw" alt="Cliente de chapéu e polo verde apoiado na cerca da fazenda" loading="lazy" width="1100" height="1885"></span>
+          <strong class="mundo__nome">Country</strong>
+          <span class="mundo__foto mundo__foto--frente"><img src="assets/img/mundo-country-frente.webp" srcset="assets/img/mundo-country-frente-640.webp 640w, assets/img/mundo-country-frente.webp 1100w" sizes="(max-width: 860px) 100vw, 60vw" alt="" loading="lazy" width="1100" height="1885"></span>
+          <span class="mundo__txt"><span>Jeans, polo e boné de quem vive o campo.</span><em>Ver country <svg><use href="#i-arrow"/></svg></em></span>
         </a>
-        <a class="mundo" href="#vitrine" data-filtro-link="fe">
-          <img src="assets/img/fe-cruz.webp" srcset="assets/img/fe-cruz-480.webp 480w, assets/img/fe-cruz.webp 960w" sizes="(max-width: 860px) 100vw, 430px" alt="Cliente com camiseta oversized branca estampada com uma cruz" loading="lazy" width="960" height="1279">
-          <span class="mundo__txt"><strong>Fé</strong><span>Jesus Salva, Maranata, Procurado. Oversized com mensagem.</span><em>Ver fé <svg><use href="#i-arrow"/></svg></em></span>
+        <a class="mundo mundo--fe" href="#vitrine" data-filtro-link="fe">
+          <span class="mundo__foto"><img src="assets/img/mundo-fe.webp" srcset="assets/img/mundo-fe-640.webp 640w, assets/img/mundo-fe.webp 1100w" sizes="(max-width: 860px) 100vw, 60vw" alt="Estampa Jesus Salva em branco sobre malha laranja" loading="lazy" width="1100" height="1250"></span>
+          <strong class="mundo__nome">Fé</strong>
+          <span class="mundo__txt"><span>Jesus Salva, Maranata, Procurado. Oversized com mensagem.</span><em>Ver fé <svg><use href="#i-arrow"/></svg></em></span>
         </a>
-        <a class="mundo" href="#vitrine" data-filtro-link="street">
-          <img src="assets/img/street-flamingo.webp" srcset="assets/img/street-flamingo-480.webp 480w, assets/img/street-flamingo.webp 960w" sizes="(max-width: 860px) 100vw, 430px" alt="Cliente de costas com camiseta preta estampada com flamingo" loading="lazy" width="960" height="1279">
-          <span class="mundo__txt"><strong>Street</strong><span>Oversized estampada, tênis e óculos para o dia a dia.</span><em>Ver street <svg><use href="#i-arrow"/></svg></em></span>
+        <a class="mundo mundo--street" href="#vitrine" data-filtro-link="street">
+          <span class="mundo__foto"><img src="assets/img/mundo-street.webp" srcset="assets/img/mundo-street-640.webp 640w, assets/img/mundo-street.webp 1100w" sizes="(max-width: 860px) 100vw, 60vw" alt="Cliente de costas com camiseta preta estampada com flamingo" loading="lazy" width="1100" height="1466"></span>
+          <strong class="mundo__nome">Street</strong>
+          <span class="mundo__foto mundo__foto--frente"><img src="assets/img/mundo-street-frente.webp" srcset="assets/img/mundo-street-frente-640.webp 640w, assets/img/mundo-street-frente.webp 1100w" sizes="(max-width: 860px) 100vw, 60vw" alt="" loading="lazy" width="1100" height="1466"></span>
+          <span class="mundo__txt"><span>Oversized estampada, tênis e óculos para o dia a dia.</span><em>Ver street <svg><use href="#i-arrow"/></svg></em></span>
         </a>
       </div>
     </section>
 
     <section class="looks" id="looks" aria-labelledby="t-looks">
       <div class="looks__cab">
-        <h2 id="t-looks" class="titulo-secao">Looks montados na sinuca</h2>
+        <h2 class="cartaz looks__titulo" id="t-looks"><span style="--k: 9.077; --w: 87.5%">Looks montados</span> <span style="--k: 3.869; --w: 62%">na sinuca</span></h2>
         <p>Combinações prontas, do jeito que a gente monta na loja. Gostou? Peça o look inteiro.</p>
         <div class="looks__setas">
           <button class="icone-btn" type="button" aria-label="Looks anteriores" data-looks-ant><svg class="vira"><use href="#i-arrow"/></svg></button>
@@ -183,27 +228,29 @@
     </section>
 
     <section class="loja" id="loja" aria-labelledby="t-loja">
-      <div class="loja__foto">
-        <img src="assets/img/loja-sinuca.webp" alt="Cliente dentro da VIP Concept, com a mesa de sinuca vermelha e as araras de roupa" loading="lazy" width="960" height="1279">
-      </div>
-      <div class="loja__texto">
-        <h2 id="t-loja" class="titulo-secao">Vem pra VIP Concept</h2>
-        <p class="loja__lead">Na loja, a mesa de sinuca vira vitrine. É nela que a gente monta os looks, fotografa as novidades e recebe quem chega.</p>
-        <p>Venha conhecer de perto em Nova Mamoré. Se você mora longe, a gente envia para toda a região Norte.</p>
-        <div class="loja__acoes">
-          <a class="btn btn--ouro" href="#" data-wa="Olá, VIP Concept! Qual o endereço da loja e o horário de atendimento?">
-            <svg><use href="#i-pin"/></svg> Como chegar
-          </a>
-          <a class="btn btn--linha" href="https://www.instagram.com/vip_concept1/" target="_blank" rel="noopener">
-            <svg><use href="#i-insta"/></svg> Ver a loja no Instagram
-          </a>
+      <div class="loja__in">
+        <div class="loja__foto">
+          <img src="assets/img/loja-sinuca.webp" alt="Cliente dentro da VIP Concept, com a mesa de sinuca vermelha e as araras de roupa" loading="lazy" width="960" height="1279">
+        </div>
+        <div class="loja__texto">
+          <h2 class="cartaz loja__titulo" id="t-loja"><span style="--k: 5.992; --w: 125%">Vem pra</span> <span style="--k: 4.693; --w: 62%">VIP Concept</span></h2>
+          <p class="loja__lead">Na loja, a mesa de sinuca vira vitrine. É nela que a gente monta os looks, fotografa as novidades e recebe quem chega.</p>
+          <p>Venha conhecer de perto em Nova Mamoré. Se você mora longe, a gente envia para toda a região Norte.</p>
+          <div class="loja__acoes">
+            <a class="btn btn--tinta" href="#" data-wa="Olá, VIP Concept! Qual o endereço da loja e o horário de atendimento?">
+              <svg><use href="#i-pin"/></svg> Como chegar
+            </a>
+            <a class="btn btn--linha btn--marfim" href="https://www.instagram.com/vip_concept1/" target="_blank" rel="noopener">
+              <svg><use href="#i-insta"/></svg> Ver a loja no Instagram
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="insta" aria-labelledby="t-insta">
       <div class="insta__cab">
-        <h2 id="t-insta" class="titulo-secao">Siga @vip_<wbr>concept1</h2>
+        <h2 class="cartaz insta__titulo" id="t-insta"><span style="--k: 9.302; --w: 75%">Siga @vip_concept1</span></h2>
         <a class="btn btn--linha" href="https://www.instagram.com/vip_concept1/" target="_blank" rel="noopener"><svg><use href="#i-insta"/></svg> Seguir no Instagram</a>
       </div>
       <div class="insta__faixa" data-insta data-anima></div>
@@ -212,9 +259,12 @@
 
   <footer class="rodape" id="contato">
     <div class="rodape__in">
-      <div class="rodape__marca">
-        <img src="assets/img/logo-vip.webp" width="96" height="96" alt="VIP Concept, conceito de moda masculina" loading="lazy">
-        <p>Conceito de moda masculina. Nova Mamoré, RO.</p>
+      <div class="rodape__cta">
+        <h2>Ficou com dúvida?</h2>
+        <p>Tamanho, cor, estoque ou envio: pergunte direto para a loja.</p>
+        <a class="btn btn--ouro" href="#" data-wa="Olá, VIP Concept! Tenho uma dúvida sobre uma peça.">
+          <svg><use href="#i-chat"/></svg> Falar com a loja
+        </a>
       </div>
       <nav aria-label="Categorias">
         <h3>Loja</h3>
@@ -229,15 +279,9 @@
           <li>Encomendas sob pedido</li>
         </ul>
       </div>
-      <div class="rodape__cta">
-        <h3>Ficou com dúvida?</h3>
-        <p>Tamanho, cor, estoque ou envio: pergunte direto para a loja.</p>
-        <a class="btn btn--ouro" href="#" data-wa="Olá, VIP Concept! Tenho uma dúvida sobre uma peça.">
-          <svg><use href="#i-chat"/></svg> Falar com a loja
-        </a>
-      </div>
     </div>
-    <p class="rodape__base">© <span data-ano>2026</span> VIP Concept. Fotos da loja e dos clientes.</p>
+    <p class="cartaz rodape__marca"><span style="--k: 4.692; --w: 62%">VIP Concept</span></p>
+    <p class="rodape__base"><span>Conceito de moda masculina. Nova Mamoré, RO.</span> <span>© <span data-ano>2026</span> VIP Concept. Fotos da loja e dos clientes.</span></p>
   </footer>
 
   <a class="wa-flutuante is-escondido" href="#" aria-label="Falar no WhatsApp" data-wa="Olá, VIP Concept! Vim pelo site e quero atendimento.">

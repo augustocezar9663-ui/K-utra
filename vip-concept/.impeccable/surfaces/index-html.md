@@ -11,19 +11,34 @@ Mode: Persuade. Audience: men in Nova Mamoré and the North region arriving from
 
 ## Direction contract
 
-THESIS: The store as a stage of black marble, struck gold and red felt: the logo's lightning cracks open the page, and the pool-table felt carries the product wall. Refuses the category default of a white grid shop with grey product tiles.
+THESIS: The store's red pool table is the storefront. One continuous scene: a customer stands behind the table, the visitor walks up to it, strikes the cue ball, and the ball that drops opens its category. Refuses the category default of a slider, a row of category tiles and a grid.
 
-OWN-WORLD: Near-black marble ground (#0b0a08 warm), metallic gold ramp (#f6dc8a to #b8862b to #6b4a12) used for type, rules and veins, never as glow; billiard felt red (#b3121b to #7d0a10) as a full-bleed field owning the product section. Archivo variable: black, expanded, italic for display (echoing the slanted bevelled logo), normal width for UI. Square-cut buttons with a gold hairline; tags cut like price tickets.
+OWN-WORLD: Black marble wall with gold veins, black lacquer rail with gold diamonds, red billiard felt as the drenched field that carries everything for sale, cue-ball ivory for the one quiet section. Archivo black italic set like a rodeo poster: every headline is squeezed or stretched on the width axis to fill its measure. Pool balls (number and colour) mark the categories everywhere. Square buttons that fill with gold behind a lightning edge.
 
-STORY: The visitor sees the brand strike open, recognises the store and its three worlds (Country, Fé, Street), browses categories, adds pieces to the sacola, and sends one pre-written WhatsApp message.
+STORY: The visitor recognises the store, changes the man's outfit with a lightning strike (Country, Fé, Street), plays or taps a ball, lands on those pieces, adds to the sacola, sends one pre-written WhatsApp message.
 
-FIRST VIEWPORT: Announcement marquee; header with logo, nav, sacola. Full-bleed hero: left, "Atitude que veste bem." in expanded black italic over marble, with "Ver a vitrine" and "Chamar no WhatsApp"; right, the country portrait (orange polo, horses) revealed through gold lightning cracks; a three-slide rotation Country / Fé / Street with crack-wipe transitions.
+FIRST VIEWPORT: Gold announcement bar, black header. One word fills the wall edge to edge (ATITUDE / FÉ / ESTILO); the cut-out man stands in front of it; the 3D table fills the bottom third, hides his legs and carries numbered balls. Lower left, over the felt: "que veste bem.", one line of copy, the gold button "Ver peças Country" and "Chamar no WhatsApp", then the three outfit switches. Both buttons are readable in the first painted frame.
 
-FORM: seed: none (pinned) — "vou mandar a referência do site" + reference image (NEON homepage layout) + "Deixa o site bem animado e bem surpreendente"; world pinned by brand commitments (gold-on-black-marble logo, red felt pool table).
+SEQUENCE: scene (wall, man, table) > camera rises to the playable table > camera sinks into the felt > products on that felt > black rail carrying the four benefits > three full-screen worlds that stack > looks laid on a long table > ivory store section > Instagram strip > marble footer with the wordmark.
+
+FORM: seed: none (pinned) — "A Mesa (Recomendado)": "A mesa de sinuca vermelha da sua loja vira uma cena 3D em que o cliente joga. Cada bola é uma categoria: ele puxa a bola branca com o dedo ou o mouse, dá a tacada, e a bola encaçapada abre as peças daquela categoria."; world pinned by brand commitments (gold-on-black-marble logo, red felt pool table).
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 
 ## Motion thesis
-- Focal: gold lightning veins draw across the hero (SVG stroke), the crack splits and reveals the photo; slide changes re-strike the crack.
-- Signature interaction: adding to the sacola flies the product thumbnail into the bag icon, which rings gold; the drawer composes the WhatsApp message live.
-- Supporting: marquee bars, felt-table product grid with cue-ball cursor highlight, horizontal "três mundos" scroll-driven rail, Instagram strip drift. All with reduced-motion paths.
+- Focal: the table. Scroll moves one camera from the man, to the playable table, into the felt. The strike, slow motion at the pocket, lightning, category opens.
+- Continuity: lightning is the only state change of the brand (outfit switch, ball pocketed). Pieces arrive sliding on cloth, with friction.
+- Feedback: buttons fill with gold; adding a piece flies its photo into the bag.
+- Budget: the table renders only while something moves and never off screen; resolution drops by itself on slow phones.
+- Reduced motion, pause or no WebGL: a still table with the same six links, no camera, no game.
+
+## Raster provenance
+- `gente-*`, `mundo-*-frente*`: the store's own photos, person cut out of the background; face, body and clothes untouched.
+- `mundo-country`, `mundo-fe`, `mundo-street`: the store's own photos, reframed.
+- `mesa-look-*`: the store's own photos, garments cut out of the pool-table cloth.
+- `mesa-abertura*`, `mesa-jogo*`: frames rendered from the site's own 3D scene.
+- `parede`: black and gold marble generated by code.
+- `logo-vip`, `icone`: the store's logo, resized.
+
+## Type exception
+Wall words and section titles exceed the 6rem display ceiling on purpose: the poster scale is the pinned direction.
