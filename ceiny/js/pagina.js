@@ -155,12 +155,12 @@
     /* abertura: a gota cobre a tela com o mundo em linhas e recua, deixando a peça em cerâmica */
     let abre = calmo.matches || scrollY > innerHeight * .5 ? null : { t0: 0 };
     const io = (x, p = 4) => x < .5 ? .5 * (2 * x) ** p : 1 - .5 * (2 - 2 * x) ** p;
-    if (abre) { V.mostra = 0; V.pal[3] = 0; V.e.traz = 0; }
+    if (abre) { V.mostra = 0; V.pal[3] = 0; V.e.traz = 0; V.cobre = .01; }
     dentro = (x, y) => V.cobre > 0 && Math.hypot(x - V.gota.x, y - V.gota.y) < V.cobre * .985;
     const abertura = t => {
       if (!abre) return; if (!abre.t0) abre.t0 = t; const s = (t - abre.t0) / 1000, cheio = Math.hypot(Math.max(V.gota.x, W - V.gota.x), Math.max(V.gota.y, H - V.gota.y)) / .6, r0 = V.raio;
-      V.e.traz = .08 + .92 * io(trava((s - .15) / 1.5), 2); V.vira = -15 * Math.sin(Math.PI * io(trava(s / 3.3), 1.5)); V.mostra = V.pal[3] = s > 1.2 ? 1 : 0; // a cabeça se volta para quem chega
-      if (s < 1.05) V.cobre = r0 * io(trava(s / .35), 2) + cheio * io(trava((s - .25) / .8), 3); else if (s < 1.75) V.cobre = cheio; else V.cobre = r0 + (cheio - r0) * (1 - io(trava((s - 1.75) / 1.45), 3.2));
+      V.e.traz = .08 + .92 * io(trava((s - .15) / 1.5), 2); V.vira = -15 * Math.sin(Math.PI * io(trava(s / 3.3), 1.5)); V.pal[3] = s > 1.2 ? 1 : 0; V.mostra = io(trava((s - .95) / .6), 2); // a cabeça se volta para quem chega
+      if (s < 1.05) V.cobre = .01 + r0 * io(trava(s / .35), 2) + cheio * io(trava((s - .25) / .8), 3); else if (s < 1.75) V.cobre = cheio; else V.cobre = r0 + (cheio - r0) * (1 - io(trava((s - 1.75) / 1.45), 3.2));
       if (s > 3.3 || scrollY > innerHeight * .35) { V.cobre = V.vira = 0; V.e.traz = V.mostra = V.pal[3] = 1; V.gota.r = r0; V.gota.vr = -r0 * 2.4; abre = null; }
     };
 

@@ -94,10 +94,10 @@ CEINY.Cena = class {
     gl.disable(gl.CULL_FACE); gl.bindVertexArray(null);
   }
   desenha(e) {
-    const gl = this.gl, W = this.W, H = this.H, G = this.gotas; this.e = e; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, cheia = false;
+    const gl = this.gl, W = this.W, H = this.H, G = this.gotas; this.e = e; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, cheia = false, lente = 1;
     for (let i = 0; i < 8; i++) {
       const g = e.gotas[i], x = g[0] * this.px, y = H - g[1] * this.px, r = Math.max(g[2], 0) * this.px; G[3 * i] = x; G[3 * i + 1] = y; G[3 * i + 2] = r;
-      if (r > .5) { const k = r * 1.9 + 8; x0 = Math.min(x0, x - k); y0 = Math.min(y0, y - k); x1 = Math.max(x1, x + k); y1 = Math.max(y1, y + k); const d = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)); if (r * .62 > d) cheia = true; }
+      if (r > .5) { const k = r * 1.9 + 8; x0 = Math.min(x0, x - k); y0 = Math.min(y0, y - k); x1 = Math.max(x1, x + k); y1 = Math.max(y1, y + k); const q = r * .62 / Math.hypot(Math.max(x, W - x), Math.max(y, H - y)); if (q > 1) cheia = true; lente = Math.min(lente, 2.5 * (1 - q)); }
     }
     x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0)); x1 = Math.min(W, Math.ceil(x1)); y1 = Math.min(H, Math.ceil(y1)); const tem = x1 > x0 && y1 > y0;
     gl.viewport(0, 0, W, H);
@@ -109,7 +109,7 @@ CEINY.Cena = class {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT); this.sala(cheia ? 1 : 0);
     if (tem && !cheia) {
       const P = this.pG; gl.useProgram(P.p); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      gl.uniform4f(P.u.uCx, x0 / W * 2 - 1, y0 / H * 2 - 1, x1 / W * 2 - 1, y1 / H * 2 - 1); gl.uniform3fv(P.u.uG, G); gl.uniform1i(P.u.uCena, 3); gl.uniform2f(P.u.uRes, W, H); gl.uniform1f(P.u.uRef, .17); gl.uniform1f(P.u.uEsc, this.px);
+      gl.uniform4f(P.u.uCx, x0 / W * 2 - 1, y0 / H * 2 - 1, x1 / W * 2 - 1, y1 / H * 2 - 1); gl.uniform3fv(P.u.uG, G); gl.uniform1i(P.u.uCena, 3); gl.uniform2f(P.u.uRes, W, H); gl.uniform1f(P.u.uRef, .17 * lente * lente * (3 - 2 * lente)); /* a refração entra aos poucos quando a gota deixa de cobrir a tela */ gl.uniform1f(P.u.uEsc, this.px);
       gl.bindVertexArray(this.vazio); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.bindVertexArray(null);
     }
   }
