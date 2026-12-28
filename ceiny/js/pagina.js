@@ -82,11 +82,19 @@
   };
   const cor = n => [1, 3, 5].map(i => parseInt(hex(n).slice(i, i + 2), 16) / 255);
 
-  const oficina = () => { // malha e campos de distância fora da linha principal
-    const cod = `const forja=${CEINY.forja};const distancia=${CEINY.distancia};onmessage=e=>{const d=e.data;if(d.buf){const m=forja(d.buf);const t=[];for(const o of [m.busto,m.coque])for(const k in o)if(o[k]&&o[k].buffer&&!t.includes(o[k].buffer))t.push(o[k].buffer);postMessage({id:d.id,r:m},t)}else{const c=distancia(d.alfa,d.W,d.H,d.S);postMessage({id:d.id,r:c},[c.buffer])}}`;
-    const w = new Worker(URL.createObjectURL(new Blob([cod], { type: 'text/javascript' }))), fila = new Map(); let n = 0;
-    w.onmessage = e => { fila.get(e.data.id)(e.data.r); fila.delete(e.data.id); };
-    return (m, t) => new Promise((ok, nao) => { m.id = ++n; fila.set(m.id, ok); w.onerror = nao; w.postMessage(m, t); });
+  const oficina = () => { // malha e campos de distância fora da linha principal; onde o navegador não deixa criar um Worker, a conta é feita aqui mesmo
+    const cod = `const forja=${CEINY.forja};const distancia=${CEINY.distancia};onmessage=e=>{const d=e.data;if(d.buf){const m=forja(d.buf);const t=[];for(const o of [m.busto,m.coque])for(const k in o)if(o[k]&&o[k].buffer&&!t.includes(o[k].buffer))t.push(o[k].buffer);postMessage({id:d.id,r:m},t)}else{const c=distancia(d.alfa,d.W,d.H,d.S);postMessage({id:d.id,r:c},[c.buffer])}};postMessage({})`, fila = new Map(); let n = 0;
+    const nasce = new Promise(ok => {
+      setTimeout(ok, 5000); // calado demais: segue sem ele
+      try {
+        const w = new Worker(URL.createObjectURL(new Blob([cod], { type: 'text/javascript' }))); w.onerror = () => ok();
+        w.onmessage = e => { const { id, r } = e.data; if (!id) return ok(w); fila.get(id)(r); fila.delete(id); };
+      } catch { ok(); }
+    });
+    return async (m, t) => {
+      const w = await nasce; if (!w) return m.buf ? CEINY.forja(m.buf) : CEINY.distancia(m.alfa, m.W, m.H, m.S);
+      return new Promise((ok, nao) => { m.id = ++n; fila.set(n, ok); w.onerror = nao; w.postMessage(m, t); });
+    };
   };
 
   async function acende() {
