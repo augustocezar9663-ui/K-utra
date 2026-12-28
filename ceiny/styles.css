@@ -74,11 +74,11 @@ button,input{font:inherit;color:inherit}
 .escolher{grid-column:2;grid-row:1/3;min-height:2.875rem;padding:.4rem 1.3rem;border-radius:99px;border:1px solid currentColor;background:none;cursor:pointer;transition:background .3s var(--sai),color .3s var(--sai)}
 .escolher:hover,.escolher[aria-pressed=true]{background:var(--cacau);color:var(--po);border-color:var(--cacau)}
 .corpo{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 46rem 40rem at 76% 62%,#8c3a18 0,transparent 75%),var(--cacau);color:var(--po);padding:clamp(5rem,10vw,9rem) var(--borda);min-height:52rem;display:flex;flex-direction:column;justify-content:center;gap:3rem}
-.corpo>.titulo,.corpo>ul{width:min(100%,38rem);position:relative;z-index:2}
+.corpo>.titulo,.corpo>ul{width:min(100%,44vw,38rem);position:relative;z-index:2}
 .corpo h2{color:var(--barro-claro)}
 .corpo .lista li,.corpo .lista li:last-child{border-color:rgb(243 197 166/.32)}
 .corpo .escolher:hover,.corpo .escolher[aria-pressed=true]{background:var(--barro-claro);color:var(--cacau);border-color:var(--barro-claro)}
-.corpo .busto{height:min(94%,56rem);right:-9vw;bottom:-1rem}
+.corpo .busto{height:min(94%,56rem,58vw);right:max(-12vw,-10rem);bottom:-1rem}
 
 /* agendar */
 .agendar{background:var(--laranja);padding:clamp(5rem,10vw,9rem) var(--borda);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:3rem clamp(2rem,7vw,7rem);align-items:end}
@@ -135,7 +135,7 @@ fieldset+fieldset,.campo{margin-top:2.25rem}
   .pausa{right:1rem;bottom:1rem}
   .rosto,.agendar,.equipe{grid-template-columns:minmax(0,1fr)}.recado p{min-height:0}
   .lista li{padding:1.5rem 0;gap:.5rem 1rem}.lista p{grid-column:1/-1}.escolher{grid-row:1}
-  .corpo{min-height:0;padding-bottom:0;justify-content:flex-start}
+  .corpo{min-height:0;padding-bottom:0;justify-content:flex-start}.corpo>.titulo,.corpo>ul{width:100%}
   .corpo .busto{position:relative;right:auto;height:auto;width:min(120vw,44rem);left:50%;translate:-50% 0;flex:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important}.pausa{display:none}}
