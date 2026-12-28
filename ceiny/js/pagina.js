@@ -119,7 +119,8 @@
     const mede = () => {
       W = palco.clientWidth; H = palco.clientHeight; const vh = innerHeight, hs = paradas[0].offsetHeight, falas = paradas.map(p => [...p.querySelectorAll('.fala')]);
       const alt = falas.map(l => l.reduce((s, f, i) => s + f.offsetHeight + (i ? 12 : 0), 0)), texto = Math.round(Math.max(hs * .48, hs - Math.max(...alt.slice(1)) - 88));
-      if (pilha) { raiz.style.setProperty('--yt', texto + 'px'); falas.forEach((l, i) => { if (i && l[1]) l[1].style.top = texto + l[0].offsetHeight + 12 + 'px'; }); } else falas.flat().forEach(f => { f.style.top = ''; });
+      if (pilha) { raiz.style.setProperty('--yt', texto + 'px'); falas.forEach((l, i) => { if (!i || !l[1]) return; const a = l[1].offsetHeight; l[1].style.top = texto + l[0].offsetHeight + 12 + 'px'; l[0].style.marginBottom = a + 12 + 'px'; l[1].style.marginTop = -a + 'px'; }); } // título e parágrafo desgrudam juntos 
+      else falas.flat().forEach(f => { f.style.top = f.style.margin = ''; });
       V.layout(W, H, pilha, { texto, heroi: altura(), margem: $('.marca').getBoundingClientRect().left }); CEINY.foto(); cena.mede(W, H, dpr); ini = []; fim = [];
       paradas.forEach((p, i) => {
         const t = topoDe(p), a = p.offsetHeight;
@@ -214,7 +215,7 @@
     area.addEventListener('focusin', e => { const i = e.target.matches(':focus-visible') ? paradas.indexOf(e.target.closest('.parada')) : -1; if (i >= 0) scrollTo(0, i ? (ini[i] + fim[i]) / 2 : 0); });
 
     // primeiro quadro igual à imagem parada; só então a tela aparece por cima
-    V.p = V.pa = lugar(); V.passo(performance.now(), 16); cena.desenha(V.e); await new Promise(r => requestAnimationFrame(r)); raiz.classList.add('pronto'); window.CENA = { V, cena, mede, lugar, em: i => i ? (ini[i] + fim[i]) / 2 : 0 }; if (abre) await new Promise(r => setTimeout(r, 380)); t0 = 0; agora();
+    V.p = V.pa = lugar(); V.passo(performance.now(), 16); cena.desenha(V.e); await new Promise(r => requestAnimationFrame(r)); raiz.classList.add('pronto'); mede(); window.CENA = { V, cena, mede, lugar, em: i => i ? (ini[i] + fim[i]) / 2 : 0 }; if (abre) await new Promise(r => setTimeout(r, 380)); t0 = 0; agora();
   }
 
   addEventListener('scroll', () => { if (!visita) cabecalho(); }, { passive: true });
