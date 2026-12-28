@@ -22,6 +22,8 @@
   const fimDoPalco = () => curso.offsetTop + curso.offsetHeight - raiz.offsetHeight;
   const altura = alvo => alvo === procedimentos && vivo() ? fimDoPalco() : alvo === curso ? 0 : Math.max(0, alvo.getBoundingClientRect().top + scrollY - topo.offsetHeight - 12);
   const rola = (y, ja) => lenis ? lenis.scrollTo(y, { immediate: ja, duration: 1.4, force: true }) : scrollTo({ top: y, behavior: ja || !vivo() ? "instant" : "smooth" });
+  // dentro de quadros isolados o navegador recusa mudar o endereço; a página anda do mesmo jeito
+  const anota = h => { try { history.pushState(null, "", h); } catch {} };
   const leva = (alvo, ja) => {
     rola(altura(alvo), ja);
     const t = $("[tabindex='-1']", alvo); if (t) t.focus({ preventScroll: true });
@@ -31,7 +33,7 @@
     const alvo = document.getElementById(a.hash.slice(1)); if (!alvo) return;
     e.preventDefault();
     if (a.dataset.proc) escolhe(a.dataset.proc);
-    history.pushState(null, "", a.hash);
+    anota(a.hash);
     leva(alvo);
   });
 
@@ -72,7 +74,7 @@
   menu.addEventListener("click", e => {
     if (e.target.closest(".fecha")) return fecha();
     const a = e.target.closest("a"); if (!a) return;
-    if (a.hash && a.getAttribute("href")[0] === "#") { e.preventDefault(); e.stopPropagation(); const alvo = document.getElementById(a.hash.slice(1)); fecha(() => { history.pushState(null, "", a.hash); leva(alvo); }); } else fecha();
+    if (a.hash && a.getAttribute("href")[0] === "#") { e.preventDefault(); e.stopPropagation(); const alvo = document.getElementById(a.hash.slice(1)); fecha(() => { anota(a.hash); leva(alvo); }); } else fecha();
   });
 
   /* ---------- cabeçalho */
