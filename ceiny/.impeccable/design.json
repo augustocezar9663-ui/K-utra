@@ -1,0 +1,622 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T17:13:50Z",
+  "title": "Design System: CEINY Estética",
+  "extensions": {
+    "colorMeta": {
+      "moldura": {
+        "role": "neutral",
+        "displayName": "Moldura cacau",
+        "canonical": "#45251a",
+        "tonalRamp": [
+          "#1c0d08",
+          "#40261e",
+          "#664337",
+          "#8a6558",
+          "#af887a",
+          "#d0afa4",
+          "#e8d2cb",
+          "#f8ebe7"
+        ]
+      },
+      "folha": {
+        "role": "neutral",
+        "displayName": "Folha",
+        "canonical": "#fefdfc",
+        "tonalRamp": [
+          "#121111",
+          "#2e2e2d",
+          "#4e4d4c",
+          "#6f6e6e",
+          "#939291",
+          "#b8b7b6",
+          "#d8d7d7",
+          "#efeeee"
+        ]
+      },
+      "parede": {
+        "role": "neutral",
+        "displayName": "Parede greige",
+        "canonical": "#e4dbd1",
+        "tonalRamp": [
+          "#14110d",
+          "#322d27",
+          "#534c43",
+          "#756d64",
+          "#999187",
+          "#bdb6ae",
+          "#dbd7d2",
+          "#f0eeeb"
+        ]
+      },
+      "cartao": {
+        "role": "neutral",
+        "displayName": "Cartão",
+        "canonical": "#f6f4f2",
+        "tonalRamp": [
+          "#121111",
+          "#2f2e2c",
+          "#4e4d4b",
+          "#706e6c",
+          "#949290",
+          "#b8b7b5",
+          "#d8d7d6",
+          "#efeeee"
+        ]
+      },
+      "linha": {
+        "role": "neutral",
+        "displayName": "Linha",
+        "canonical": "#e9e2db",
+        "tonalRamp": [
+          "#14110e",
+          "#312d29",
+          "#524c46",
+          "#746d67",
+          "#97918a",
+          "#bcb6b1",
+          "#dad7d3",
+          "#f0eeec"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#1c110c",
+        "tonalRamp": [
+          "#16100d",
+          "#352b27",
+          "#574a44",
+          "#7a6b65",
+          "#9e8f88",
+          "#c1b4af",
+          "#ded5d2",
+          "#f2edeb"
+        ]
+      },
+      "texto": {
+        "role": "neutral",
+        "displayName": "Texto",
+        "canonical": "#5a4c43",
+        "tonalRamp": [
+          "#16100c",
+          "#362b25",
+          "#584a41",
+          "#7a6b62",
+          "#9e8f85",
+          "#c2b4ac",
+          "#ded6d0",
+          "#f2edea"
+        ]
+      },
+      "texto-cena": {
+        "role": "neutral",
+        "displayName": "Texto de cena",
+        "canonical": "#33241c",
+        "tonalRamp": [
+          "#17100c",
+          "#372b24",
+          "#5a4940",
+          "#7c6a61",
+          "#a18e84",
+          "#c4b4ab",
+          "#dfd5d0",
+          "#f3edea"
+        ]
+      },
+      "ouro": {
+        "role": "primary",
+        "displayName": "Ouro",
+        "canonical": "#b28c5d",
+        "tonalRamp": [
+          "#1d0e00",
+          "#412802",
+          "#674514",
+          "#8b6738",
+          "#b08a5b",
+          "#d1b18c",
+          "#e8d4bc",
+          "#f8ecdf"
+        ]
+      },
+      "bronze": {
+        "role": "primary",
+        "displayName": "Bronze",
+        "canonical": "#9a6433",
+        "tonalRamp": [
+          "#210a00",
+          "#482300",
+          "#713f04",
+          "#96612f",
+          "#bd8453",
+          "#dcad86",
+          "#f0d1b8",
+          "#fcebdd"
+        ]
+      },
+      "bronze-2": {
+        "role": "primary",
+        "displayName": "Bronze fundo",
+        "canonical": "#875630",
+        "tonalRamp": [
+          "#200b00",
+          "#462405",
+          "#6f4019",
+          "#94623c",
+          "#ba855e",
+          "#d9ad8e",
+          "#eed1bd",
+          "#fbebe0"
+        ]
+      },
+      "terra": {
+        "role": "secondary",
+        "displayName": "Terra da marca",
+        "canonical": "#c8652f",
+        "tonalRamp": [
+          "#2a0100",
+          "#581000",
+          "#872900",
+          "#af4e11",
+          "#d7733e",
+          "#f4a077",
+          "#ffcab0",
+          "#ffe7d8"
+        ]
+      },
+      "areia": {
+        "role": "neutral",
+        "displayName": "Areia",
+        "canonical": "#f1dcc3",
+        "tonalRamp": [
+          "#181007",
+          "#382b1b",
+          "#5b4a34",
+          "#7e6b55",
+          "#a28f77",
+          "#c5b5a1",
+          "#e0d6c9",
+          "#f3ede6"
+        ]
+      },
+      "branco": {
+        "role": "neutral",
+        "displayName": "Branco",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#121212",
+          "#2e2e2e",
+          "#4d4d4d",
+          "#6f6f6f",
+          "#929292",
+          "#b7b7b7",
+          "#d7d7d7",
+          "#eeeeee"
+        ]
+      },
+      "bronze-aceso": {
+        "role": "primary",
+        "displayName": "Bronze aceso",
+        "canonical": "#a06838",
+        "tonalRamp": [
+          "#220a00",
+          "#492200",
+          "#723e05",
+          "#976030",
+          "#be8454",
+          "#ddac86",
+          "#f0d1b9",
+          "#fdebdd"
+        ]
+      },
+      "ouro-aceso": {
+        "role": "primary",
+        "displayName": "Ouro aceso",
+        "canonical": "#c7a075",
+        "tonalRamp": [
+          "#1d0e00",
+          "#412806",
+          "#67451a",
+          "#8b673d",
+          "#b08a60",
+          "#d1b18f",
+          "#e8d4be",
+          "#f8ece0"
+        ]
+      },
+      "ouro-fundo": {
+        "role": "primary",
+        "displayName": "Ouro fundo",
+        "canonical": "#a37a4b",
+        "tonalRamp": [
+          "#1e0d00",
+          "#422700",
+          "#694412",
+          "#8d6637",
+          "#b3895a",
+          "#d3b08a",
+          "#ead3bb",
+          "#f9ecdf"
+        ]
+      },
+      "moldura-funda": {
+        "role": "neutral",
+        "displayName": "Moldura funda",
+        "canonical": "#3d2015",
+        "tonalRamp": [
+          "#1c0d08",
+          "#3f271e",
+          "#644438",
+          "#886559",
+          "#ad897b",
+          "#ceb0a4",
+          "#e7d3cb",
+          "#f7ece7"
+        ]
+      },
+      "bolha": {
+        "role": "neutral",
+        "displayName": "Bolha",
+        "canonical": "#f7f1ea",
+        "tonalRamp": [
+          "#13110f",
+          "#312d29",
+          "#514c46",
+          "#736e68",
+          "#97918b",
+          "#bbb6b1",
+          "#dad7d3",
+          "#f0eeec"
+        ]
+      },
+      "recado": {
+        "role": "neutral",
+        "displayName": "Recado",
+        "canonical": "#f5ebdf",
+        "tonalRamp": [
+          "#15110c",
+          "#332d25",
+          "#544c42",
+          "#766d63",
+          "#9a9186",
+          "#beb6ad",
+          "#dbd7d1",
+          "#f1eeeb"
+        ]
+      },
+      "letra-na-sombra": {
+        "role": "neutral",
+        "displayName": "Letra na sombra",
+        "canonical": "#8f6046",
+        "tonalRamp": [
+          "#1f0b02",
+          "#452411",
+          "#6d4027",
+          "#916248",
+          "#b7856a",
+          "#d7ad97",
+          "#ecd1c3",
+          "#fbebe3"
+        ]
+      },
+      "fio-da-abertura": {
+        "role": "primary",
+        "displayName": "Fio da abertura",
+        "canonical": "#d9ae7c",
+        "tonalRamp": [
+          "#1e0d00",
+          "#422700",
+          "#69440f",
+          "#8d6635",
+          "#b38958",
+          "#d3b189",
+          "#ead3bb",
+          "#f9ecde"
+        ]
+      },
+      "luz": {
+        "role": "neutral",
+        "displayName": "Luz da janela",
+        "canonical": "rgba(255,236,208,.34)",
+        "tonalRamp": [
+          "#171006",
+          "#372c1a",
+          "#5a4a33",
+          "#7d6c53",
+          "#a18f76",
+          "#c4b5a0",
+          "#dfd6c8",
+          "#f3eee6"
+        ]
+      },
+      "luz-sobre-claro": {
+        "role": "neutral",
+        "displayName": "Luz sobre claro",
+        "canonical": "rgba(214,170,116,.34)",
+        "tonalRamp": [
+          "#1e0d00",
+          "#432700",
+          "#6a4405",
+          "#8e6630",
+          "#b48954",
+          "#d4b186",
+          "#ead3b9",
+          "#f9ecdd"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título da primeira tela, em caixa alta."
+      },
+      "headline": {
+        "displayName": "Título de seção",
+        "purpose": "Seções, destaques e endereço."
+      },
+      "headline-painel": {
+        "displayName": "Título de painel",
+        "purpose": "Destaques e endereço."
+      },
+      "numero": {
+        "displayName": "Número",
+        "purpose": "Nota, avaliações e seguidores."
+      },
+      "lead": {
+        "displayName": "Apoio",
+        "purpose": "Texto de apoio da primeira tela."
+      },
+      "title": {
+        "displayName": "Nome",
+        "purpose": "Procedimento e passo."
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Apoio e parágrafos."
+      },
+      "control": {
+        "displayName": "Controle",
+        "purpose": "Botões, fichas e navegação."
+      },
+      "label": {
+        "displayName": "Legenda",
+        "purpose": "Descrições curtas."
+      },
+      "nota": {
+        "displayName": "Nota",
+        "purpose": "Crédito do mapa e avisos."
+      }
+    },
+    "shadows": [
+      {
+        "name": "botao",
+        "value": "0 10px 24px -14px rgba(90,48,20,.7)",
+        "purpose": "Botão bronze."
+      },
+      {
+        "name": "sobre-foto",
+        "value": "0 12px 30px -18px rgba(60,30,14,.6)",
+        "purpose": "Botão claro em cima de foto."
+      },
+      {
+        "name": "disco",
+        "value": "0 10px 26px -16px rgba(60,30,14,.8)",
+        "purpose": "Disco sobre a cena."
+      },
+      {
+        "name": "pino",
+        "value": "0 14px 30px -12px rgba(69,37,26,.55)",
+        "purpose": "Pino do mapa."
+      },
+      {
+        "name": "painel-solto",
+        "value": "0 30px 60px -34px rgba(69,37,26,.42)",
+        "purpose": "Cartão do endereço sobre o mapa."
+      },
+      {
+        "name": "contorno",
+        "value": "inset 0 0 0 1px #e9e2db",
+        "purpose": "Fichas e campo em repouso."
+      }
+    ],
+    "motion": [
+      {
+        "name": "sai",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Resposta a toque, entrada de texto e luz."
+      },
+      {
+        "name": "vai",
+        "value": "cubic-bezier(.65,0,.2,1)",
+        "purpose": "Texto que se abre em lâminas."
+      },
+      {
+        "name": "lamina-destaque",
+        "value": "1.65s sine.inOut, 9 lâminas",
+        "purpose": "Troca de destaque; o texto entra depois que as lâminas assentam."
+      },
+      {
+        "name": "lamina-menu",
+        "value": ".75s, 55ms entre lâminas; saída .36s",
+        "purpose": "Menu do celular."
+      },
+      {
+        "name": "rolagem",
+        "value": "125svh presos",
+        "purpose": "Retrato vira os seis procedimentos conforme a rolagem."
+      },
+      {
+        "name": "movimento-reduzido",
+        "value": "página completa e parada",
+        "purpose": "Sem cena, sem giro e sem rolagem suave."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "estreito",
+        "value": "360px"
+      },
+      {
+        "name": "pequeno",
+        "value": "400px"
+      },
+      {
+        "name": "largo",
+        "value": "700px"
+      },
+      {
+        "name": "duas-colunas",
+        "value": "860px"
+      },
+      {
+        "name": "seis-cartoes",
+        "value": "960px"
+      },
+      {
+        "name": "moldura",
+        "value": "1024px"
+      },
+      {
+        "name": "telefone-no-topo",
+        "value": "1180px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão",
+      "kind": "button",
+      "refersTo": "botao",
+      "description": "Ação principal: agendar, enviar, abrir rota.",
+      "html": "<a class=\"ds-botao\" href=\"#\">Agendar pelo WhatsApp <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h16M14 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-botao{font-family:Onest,system-ui,sans-serif;position:relative;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;border-radius:99px;color:#fff;font-weight:500;text-decoration:none;white-space:nowrap;overflow:hidden;isolation:isolate;background:linear-gradient(100deg,#875630,#9a6433 60%,#a06838);box-shadow:0 10px 24px -14px rgba(90,48,20,.7);transition:transform .5s cubic-bezier(.16,1,.3,1)}.ds-botao::before{content:\"\";position:absolute;inset:-20% 0;z-index:-1;background:linear-gradient(112deg,transparent 34%,rgba(255,236,208,.34) 36% 46%,transparent 48% 52%,rgba(255,236,208,.34) 54% 60%,transparent 62%);transform:translateX(-130%);transition:transform .9s cubic-bezier(.16,1,.3,1)}.ds-botao svg{transition:transform .5s cubic-bezier(.16,1,.3,1)}.ds-botao:hover::before{transform:translateX(130%)}.ds-botao:hover svg{transform:translateX(4px)}.ds-botao:active{transform:scale(.975)}.ds-botao:focus-visible{outline:2px solid #9a6433;outline-offset:3px;box-shadow:0 0 0 3px #fff}"
+    },
+    {
+      "name": "Botão claro",
+      "kind": "button",
+      "refersTo": "botao-claro",
+      "description": "Ação em cima de foto.",
+      "html": "<a class=\"ds-claro\" href=\"#\">Cuidar do rosto <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h16M14 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-claro{font-family:Onest,system-ui,sans-serif;position:relative;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;border-radius:99px;background:#fff;color:#1c110c;font-weight:500;text-decoration:none;white-space:nowrap;overflow:hidden;isolation:isolate;box-shadow:0 12px 30px -18px rgba(60,30,14,.6);transition:transform .5s cubic-bezier(.16,1,.3,1)}.ds-claro::before{content:\"\";position:absolute;inset:-20% 0;z-index:-1;background:linear-gradient(112deg,transparent 34%,rgba(214,170,116,.34) 36% 46%,transparent 48% 52%,rgba(214,170,116,.34) 54% 60%,transparent 62%);transform:translateX(-130%);transition:transform .9s cubic-bezier(.16,1,.3,1)}.ds-claro:hover::before{transform:translateX(130%)}.ds-claro:active{transform:scale(.975)}.ds-claro:focus-visible{outline:2px solid #9a6433;outline-offset:3px;box-shadow:0 0 0 3px #fff}"
+    },
+    {
+      "name": "Disco",
+      "kind": "button",
+      "refersTo": "disco",
+      "description": "Tocar, passar destaque, abrir e fechar o menu.",
+      "html": "<button class=\"ds-disco\" type=\"button\" aria-label=\"Ver o dia passar\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 5.6v12.8a.8.8 0 0 0 1.2.7l10-6.4a.8.8 0 0 0 0-1.4l-10-6.4a.8.8 0 0 0-1.2.7z\"/></svg></button>",
+      "css": ".ds-disco{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:#1c110c;cursor:pointer;box-shadow:0 10px 26px -16px rgba(60,30,14,.8);transition:background-color .3s,transform .5s cubic-bezier(.16,1,.3,1)}.ds-disco:hover{background:#f1dcc3}.ds-disco:active{transform:scale(.94)}.ds-disco:focus-visible{outline:2px solid #9a6433;outline-offset:3px}"
+    },
+    {
+      "name": "Ficha",
+      "kind": "chip",
+      "refersTo": "ficha",
+      "description": "Escolha de procedimento e de horário; aceita várias.",
+      "html": "<div class=\"ds-fichas\"><label class=\"ds-ficha\"><input type=\"checkbox\" checked><span>Limpeza de pele</span></label><label class=\"ds-ficha\"><input type=\"checkbox\"><span>Peeling</span></label></div>",
+      "css": ".ds-fichas{display:flex;gap:8px;flex-wrap:wrap}.ds-ficha{position:relative;cursor:pointer}.ds-ficha input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.ds-ficha span{font-family:Onest,system-ui,sans-serif;display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:#f6f4f2;color:#1c110c;box-shadow:inset 0 0 0 1px #e9e2db;font-size:.9375rem;font-weight:500;transition:background-color .3s,color .3s,box-shadow .3s,transform .4s cubic-bezier(.16,1,.3,1)}.ds-ficha:hover input:not(:checked)+span{background:#fff;box-shadow:inset 0 0 0 1px #b28c5d}.ds-ficha input:checked+span{background:#9a6433;color:#fff;box-shadow:inset 0 0 0 1px #9a6433}.ds-ficha input:focus-visible+span{outline:2px solid #9a6433;outline-offset:3px}.ds-ficha:active span{transform:scale(.96)}"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "refersTo": "campo",
+      "description": "Nome no agendamento.",
+      "html": "<input class=\"ds-campo\" type=\"text\" placeholder=\"Nome\" aria-label=\"Nome\">",
+      "css": ".ds-campo{font-family:Onest,system-ui,sans-serif;width:100%;max-width:22rem;min-height:52px;border:0;border-radius:99px;padding:0 22px;background:#f6f4f2;color:#1c110c;font-size:1rem;caret-color:#9a6433;box-shadow:inset 0 0 0 1px #e9e2db;transition:box-shadow .3s,background-color .3s}.ds-campo::placeholder{color:#5a4c43;opacity:1}.ds-campo:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 2px #9a6433}"
+    },
+    {
+      "name": "Navegação",
+      "kind": "nav",
+      "description": "Link do cabeçalho: um fio cresce embaixo do item atual.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"true\">Procedimentos</a><a href=\"#\">A clínica</a><a href=\"#\">Como agendar</a></nav>",
+      "css": ".ds-nav{font-family:Onest,system-ui,sans-serif;display:flex;gap:32px;font-size:.9375rem}.ds-nav a{display:flex;align-items:center;min-height:44px;color:#1c110c;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 72%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.16,1,.3,1)}.ds-nav a:hover,.ds-nav a[aria-current]{background-size:100% 1px}.ds-nav a:focus-visible{outline:2px solid #9a6433;outline-offset:3px;border-radius:6px}"
+    },
+    {
+      "name": "Cartão de procedimento",
+      "kind": "card",
+      "refersTo": "cartao",
+      "description": "Foto, nome, uma linha e agendar; o cartão todo é o link.",
+      "html": "<a class=\"ds-cartao\" href=\"#\"><span class=\"ds-cartao-foto\"></span><span class=\"ds-cartao-corpo\"><b>Limpeza de pele</b><small>Remove cravos e impurezas acumuladas nos poros.</small><span class=\"ds-cartao-ir\">Agendar <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h16M14 6l6 6-6 6\"/></svg></span></span></a>",
+      "css": ".ds-cartao{font-family:Onest,system-ui,sans-serif;display:block;width:210px;border-radius:26px;background:#f6f4f2;color:#1c110c;text-decoration:none;overflow:hidden}.ds-cartao-foto{display:block;height:200px;border-radius:20px;background:linear-gradient(112deg,#e4dbd1 30%,#fefdfc 32% 44%,#e4dbd1 46% 50%,#fefdfc 52% 58%,#e4dbd1 60%)}.ds-cartao-corpo{display:block;padding:18px 18px 16px}.ds-cartao b{display:block;font-size:1.0625rem;font-weight:600;line-height:1.2}.ds-cartao small{display:block;margin-top:6px;font-size:.8125rem;line-height:1.36;color:#5a4c43}.ds-cartao-ir{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:.9375rem;font-weight:500}.ds-cartao svg{transition:transform .5s cubic-bezier(.16,1,.3,1)}.ds-cartao:hover svg{transform:translateX(4px)}.ds-cartao:active{transform:scale(.99)}.ds-cartao:focus-visible{outline:2px solid #9a6433;outline-offset:2px}"
+    },
+    {
+      "name": "Passo",
+      "kind": "custom",
+      "refersTo": "marco",
+      "description": "Disco do agendamento: vira visto quando o passo está completo.",
+      "html": "<div class=\"ds-passo\"><span class=\"ds-marco\"><svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6.5L9.5 17 4 11.5\"/></svg></span><span class=\"ds-fio\"></span></div>",
+      "css": ".ds-passo{display:flex;align-items:center;gap:14px}.ds-marco{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#9a6433,#875630)}.ds-fio{width:120px;height:3px;border-radius:3px;background:#9a6433}"
+    },
+    {
+      "name": "Lâminas",
+      "kind": "custom",
+      "description": "Transição da casa: lâminas de duas faces trocam uma imagem pela outra.",
+      "html": "<div class=\"ds-laminas\" tabindex=\"0\" aria-label=\"Passe o ponteiro para girar as lâminas\"><i></i><i></i><i></i><i></i><i></i><i></i></div>",
+      "css": ".ds-laminas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:300px;height:150px;border-radius:26px;overflow:hidden;background:#45251a;perspective:1100px}.ds-laminas i{background:linear-gradient(#e4dbd1,#f1dcc3);transition:transform .9s cubic-bezier(.65,0,.2,1);backface-visibility:visible}.ds-laminas i:nth-child(2){transition-delay:55ms}.ds-laminas i:nth-child(3){transition-delay:110ms}.ds-laminas i:nth-child(4){transition-delay:165ms}.ds-laminas i:nth-child(5){transition-delay:220ms}.ds-laminas i:nth-child(6){transition-delay:275ms}.ds-laminas:hover i,.ds-laminas:focus-visible i{transform:rotateY(180deg)}.ds-laminas:active{opacity:.94}.ds-laminas:focus-visible{outline:2px solid #9a6433;outline-offset:3px}@media (prefers-reduced-motion:reduce){.ds-laminas i{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A janela acesa",
+    "overview": "A página é uma parede clara com sol entrando pela persiana. A luz é quem apresenta: acende o rosto na primeira tela, atravessa os botões e os cartões tocados, varre os painéis enquanto se rola e termina acendendo o nome no rodapé. Em volta de tudo há uma moldura cacau, como a esquadria.\n\nO resto é quieto de propósito: papel quase branco, cartões claros de canto redondo, uma serifa alta e fina, bronze só no que se toca. A cor forte vem das fotos.\n\nA persiana é também o mecanismo. As mesmas lâminas de duas faces abrem a página, giram do retrato para os seis procedimentos, trocam os destaques e formam o menu do celular. O sol segue a posição real em Boa Vista na hora da visita.",
+    "keyCharacteristics": [
+      "Parede greige com luz de janela e sombra de folha de buriti.",
+      "Moldura cacau em volta da página branca.",
+      "Serifa de muito contraste em caixa alta no título, caixa normal nos demais.",
+      "Bronze reservado para ação e escolha.",
+      "Um só gesto de movimento, a lâmina que gira."
+    ],
+    "rules": [
+      {
+        "name": "Regra do bronze",
+        "body": "Bronze cheio quer dizer \"toque aqui\" ou \"escolhido\". Nada decorativo usa bronze cheio.",
+        "section": "colors"
+      },
+      {
+        "name": "Regra da foto",
+        "body": "Cor saturada entra por foto, não por fundo.",
+        "section": "colors"
+      },
+      {
+        "name": "Regra do título só",
+        "body": "Título não leva rótulo em cima, número de seção nem linha de apoio obrigatória.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do usar as lâminas para trocar imagem e a faixa de luz para responder a um toque.",
+      "Do manter 44px de alvo e contraste de 4,5:1, inclusive sobre a foto e em qualquer hora do sol.",
+      "Do oferecer a mesma página, completa e parada, para quem pede menos movimento ou não tem WebGL2.",
+      "Do escrever frases curtas e só o que a clínica confirma."
+    ],
+    "donts": [
+      "Don't usar rótulo pequeno acima de título, número de seção ou selo de promoção.",
+      "Don't colocar preço, desconto, depoimento ou promessa de resultado sem a clínica fornecer.",
+      "Don't usar ouro (#b28c5d) em texto: não tem contraste sobre a folha.",
+      "Don't criar outro tipo de transição entre seções; o gesto é a lâmina."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "583f8e969cd93b30de2f8facc89dadac8a119e806efa378033f77a9d29269077"
+  }
+}

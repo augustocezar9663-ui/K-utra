@@ -1,227 +1,326 @@
-/* pagina.js: agendamento, cabeçalho e a ponte entre a rolagem e a escultura.
-   Sem JavaScript ou sem WebGL2 a página continua inteira, com imagens paradas. */
+// Roteiro da página: abertura, rolagem, dia que passa, agendamento. Sem "vivo" a página fica parada e completa.
 (() => {
-  const raiz = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), aoLado = matchMedia('(min-width:640px) and (min-aspect-ratio:11/10)');
-  const WHATS = '5595991640498';
-  let visita = null, acorda = () => {};
+  "use strict";
+  const R = document.documentElement, $ = (s, o = document) => o.querySelector(s), $$ = (s, o = document) => [...o.querySelectorAll(s)];
+  const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), trecho = (a, b, x) => b > a ? lim((x - a) / (b - a)) : +(x >= b), segue = (de, para, vel, dt) => de + (para - de) * (1 - Math.exp(-vel * dt));
+  const FONE = "5595991640498", vivo = () => R.classList.contains("vivo"), nasce = performance.now();
+  const topo = $(".topo"), curso = $(".curso"), raiz = $(".palco"), inicio = $(".inicio"), procedimentos = $("#procedimentos"), folha = $(".folha");
+  let lenis = null, palco = null;
 
-  /* ---------- agendamento: a frase é a própria mensagem */
-  const form = $('#form-agendar'), caixas = [...form.elements.proc], turnos = [...form.elements.turno], saida = $('#mensagem'), enviar = $('#enviar'), aviso = $('#aviso'), botoes = $$('.escolher'), segue = $('.segue');
-  const marcados = l => l.filter(c => c.checked).map(c => c.value), junta = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1];
-  let noForm = false, fala = 0;
-  const texto = () => {
-    const nome = form.elements.nome.value.trim(), procs = marcados(caixas), turno = marcados(turnos).join(' ou ');
-    return `Oi, CEINY!${nome ? ` Aqui é ${nome}.` : ''} ` + (procs.length ? `Quero marcar ${junta(procs)}` : 'Quero marcar um horário') + (turno ? `, de preferência ${turno}.` : '.');
-  };
-  const barra = () => {
-    const n = marcados(caixas).length;
-    if (n) segue.textContent = `Agendar ${n} ${n > 1 ? 'procedimentos' : 'procedimento'}`;
-    segue.classList.toggle('fora', !n || noForm);
-  };
-  const atualiza = e => {
-    const t = texto(); saida.textContent = t; enviar.href = `https://wa.me/${WHATS}?text=${encodeURIComponent(t)}`; $$('.copia').forEach(c => c.remove());
-    if (e) { clearTimeout(fala); fala = setTimeout(() => { aviso.textContent = saida.textContent; }, 900); } // o leitor de tela ouve a frase pronta, não cada letra
-    for (const b of botoes) {
-      const on = caixas.find(c => c.value === b.dataset.proc).checked;
-      b.setAttribute('aria-pressed', on); b.querySelector('b').textContent = on ? 'Escolhido' : 'Escolher';
-      visita?.escolhe(b.dataset.proc, on);
+  if (vivo() && !(window.gsap && window.ScrollTrigger)) R.className = "js parado";
+  if (vivo()) {
+    gsap.registerPlugin(ScrollTrigger);
+    if (window.Lenis && matchMedia("(hover:hover) and (pointer:fine)").matches) {
+      lenis = new Lenis({ lerp: .12 });
+      lenis.on("scroll", ScrollTrigger.update);
+      gsap.ticker.add(t => lenis?.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
     }
-    barra(); acorda();
-  };
-  form.addEventListener('input', atualiza);
-  form.addEventListener('submit', e => { e.preventDefault(); enviar.click(); }); // Enter no nome
-  for (const b of botoes) b.addEventListener('click', () => { const c = caixas.find(c => c.value === b.dataset.proc); c.checked = !c.checked; atualiza(true); });
-
-  // as linhas da gravura nascem onde o cursor ou o dedo tocou
-  const toque = e => { const b = e.target.closest?.('.botao,.ficha'); if (!b) return; const s = b.matches('.ficha') ? b.lastElementChild : b, r = s.getBoundingClientRect(); s.style.setProperty('--mx', e.clientX - r.left + 'px'); s.style.setProperty('--my', e.clientY - r.top + 'px'); };
-  addEventListener('pointerover', toque, { passive: true }); addEventListener('pointerdown', toque, { passive: true });
-
-  /* ---------- menu do celular */
-  const menu = $('#menu'), abreMenu = $('.abre-menu');
-  abreMenu.addEventListener('click', () => { const r = abreMenu.getBoundingClientRect(); menu.style.setProperty('--x', r.left + r.width / 2 + 'px'); menu.style.setProperty('--y', r.top + r.height / 2 + 'px'); menu.showModal(); });
-  menu.addEventListener('click', e => { if (e.target.closest('a,.fecha')) menu.close(); });
-
-  /* ---------- mapa: as ruas nascem a partir da clínica */
-  const mapa = $('.mapa');
-  if (!calmo.matches) { mapa.classList.add('espera'); new IntersectionObserver(([e], o) => { if (e.isIntersecting) { mapa.classList.remove('espera'); o.disconnect(); } }, { rootMargin: '0px 0px -28%' }).observe(mapa); }
-
-  /* ---------- cabeçalho: cada item troca de cor conforme o que passa atrás dele */
-  const palco = $('.palco'), topo = $('.topo'), itens = [$('.marca'), ...$$('.topo nav a'), abreMenu, $('.topo .botao')], secoes = [['#cuidar', 0, 'barro'], ['#relaxar', 1, 'cacau-2'], ['#encantar', 0, 'laranja'], ['#agendar', 0, 'laranja'], ['#equipe', 0, 'po'], ['#chegar', 1, 'terra'], ['.rodape', 1, 'cacau']].map(([s, c, cor]) => [$(s), c, cor]);
-  const links = $$('.topo nav a'), alvos = links.map(a => $(a.hash)), controles = $('.controles');
-  const folha = getComputedStyle(raiz), hex = n => folha.getPropertyValue('--' + n).trim(), tom = n => n ? `var(--${n})` : 'transparent', tema = $('meta[name=theme-color]');
-  let centros = [], altoTopo = 80, dentro = () => false, temaAtual = 'barro';
-  const cabecalho = () => {
-    const h = innerHeight, altos = secoes.map(s => s[0].getBoundingClientRect().top), cx = alvos.map(a => a.getBoundingClientRect()), pula = visita ? aoLado.matches ? 4 : 3 : 0; // primeiro lê, depois escreve
-    let fora = -1, va = '', vb = '', corte = 0; // o véu tem a cor da seção que passa atrás, com o corte exato entre duas
-    secoes.forEach(([, c, cor], i) => { const t = altos[i]; if (i < pula) return; if (t < 36) fora = c; if (t <= 0) va = cor; else if (t < 140 && !vb) { vb = cor; corte = t; } });
-    for (const [k, v] of [['--va', tom(va)], ['--vb', tom(vb || va)], ['--corte', corte + 'px']]) topo.style.setProperty(k, v);
-    const cor = va || (fora >= 0 ? vb : visita ? ['barro', 'cacau-2', 'laranja'][visita.tinta(innerWidth / 2)] : 'barro');
-    if (cor !== temaAtual) { temaAtual = cor; tema.content = hex(cor); } // a barra do navegador acompanha a parede
-    if (visita) palco.style.backgroundColor = tom(['barro', 'cacau-2', 'laranja'][visita.tinta(innerWidth / 2)]); // e o fundo atrás da cena também
-    raiz.style.backgroundColor = altos[6] < h ? 'var(--cacau)' : '';
-    const atual = cx.reduce((a, r, i) => r.top < h * .5 ? i : a, -1), fim = atual >= 0 && cx[atual].bottom < h * .3;
-    links.forEach((a, i) => i === atual && !fim ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
-    itens.forEach((el, i) => el.classList.toggle('claro', fora >= 0 ? !!fora : !!visita && (dentro(centros[i], 36) || visita.tinta(centros[i]) === 1)));
-    const nf = altos[3] < h * .92; if (nf !== noForm) { noForm = nf; barra(); } // no formulário e depois dele a barra flutuante sai
-    topo.classList.toggle('no-inicio', scrollY < h * .5 && fora < 0); topo.classList.toggle('na-visita', fora < 0);
-    if (visita) { const L = innerWidth, a = Math.max(-56, visita.emenda(0)), b = Math.min(L + 56, visita.emenda(1)), n = fora < 0 && b > 0 && a < L; topo.style.setProperty('--noite', +n); if (n) { topo.style.setProperty('--na', a + 'px'); topo.style.setProperty('--nb', b + 'px'); } } // sobre a parede cacau, um véu garante a leitura do menu em cima do cabelo
-    else topo.style.setProperty('--noite', 0);
-    if (visita) controles.classList.toggle('fora', visita.p > 9.4);
-    if (visita) controles.classList.toggle('claro', dentro(innerWidth - 60, h - 50) || visita.tinta(innerWidth - (aoLado.matches ? 110 : 40)) === 1);
-  };
-  const medeTopo = () => { altoTopo = topo.offsetHeight; centros = itens.map(el => { const r = el.getBoundingClientRect(); return (r.left + r.right) / 2; }); };
-
-  /* ---------- a escultura */
-  const tela = $('.palco canvas'), paradas = $$('.parada'), secForm = $('#agendar'), pedido = $('.pedido');
-  const altura = () => paradas[0].querySelector('.fala').getBoundingClientRect().top - paradas[0].getBoundingClientRect().top; // onde o título começa
-  const ajusta = () => { CEINY.foto(); medeTopo(); cabecalho(); }; // a imagem parada cai exatamente onde a cena vai aparecer
-  const apaga = () => { // sem cena: volta para as imagens paradas, com todo o texto à vista
-    raiz.classList.remove('vivo', 'pronto'); visita = null; $$('.copia').forEach(c => c.remove()); $$('.fala,.txt,.pedido').forEach(e => e.removeAttribute('style'));
-    raiz.style.removeProperty('--yt'); palco.style.backgroundColor = ''; ajusta();
-  };
-  const cor = n => [1, 3, 5].map(i => parseInt(hex(n).slice(i, i + 2), 16) / 255);
-
-  const oficina = () => { // malha e campos de distância fora da linha principal; onde o navegador não deixa criar um Worker, a conta é feita aqui mesmo
-    const cod = `const forja=${CEINY.forja};const distancia=${CEINY.distancia};onmessage=e=>{const d=e.data;if(d.buf){const m=forja(d.buf);const t=[];for(const o of [m.busto,m.coque])for(const k in o)if(o[k]&&o[k].buffer&&!t.includes(o[k].buffer))t.push(o[k].buffer);postMessage({id:d.id,r:m},t)}else{const c=distancia(d.alfa,d.W,d.H,d.S);postMessage({id:d.id,r:c},[c.buffer])}};postMessage({})`, fila = new Map(); let n = 0;
-    const nasce = new Promise(ok => {
-      setTimeout(ok, 5000); // calado demais: segue sem ele
-      try {
-        const w = new Worker(URL.createObjectURL(new Blob([cod], { type: 'text/javascript' }))); w.onerror = () => ok();
-        w.onmessage = e => { const { id, r } = e.data; if (!id) return ok(w); fila.get(id)(r); fila.delete(id); };
-      } catch { ok(); }
-    });
-    return async (m, t) => {
-      const w = await nasce; if (!w) return m.buf ? CEINY.forja(m.buf) : CEINY.distancia(m.alfa, m.W, m.H, m.S);
-      return new Promise((ok, nao) => { m.id = ++n; fila.set(n, ok); w.onerror = nao; w.postMessage(m, t); });
-    };
-  };
-
-  async function acende() {
-    if (!raiz.classList.contains('vivo')) return;
-    const baixa = () => !aoLado.matches && palco.clientHeight < 290 && document.activeElement !== form.elements.nome; if (baixa()) throw new Error('tela baixa demais'); // zoom de 400%
-    const cena = new CEINY.Cena(tela, { cores: { uCorA: cor('barro'), uCorB: cor('cacau-2'), uCorC: cor('laranja'), uTraco: cor('terra'), uFundo: [1, .941, .886] }, captura: !!window.CAPTURA }), pede = oficina();
-    const arquivo = async () => { const b = CEINY.dados ? CEINY.dados() : await (await fetch('assets/busto.bin')).arrayBuffer(); return new Response(new Response(b).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); };
-    const letras = async pilha => {
-      await document.fonts.load('400 100px Bellefair', 'CUIDARELXNT');
-      const p = CEINY.raster([CEINY.marca.palavra(pilha ? .02 : .12), { txt: 'CUIDAR', fonte: 'Bellefair' }, { txt: 'RELAXAR', fonte: 'Bellefair' }, { txt: 'ENCANTAR', fonte: 'Bellefair' }], pilha ? 1536 : 3072);
-      p.campo = await pede({ alfa: p.alfa, W: p.cw, H: p.linha, S: p.S }, [p.alfa.buffer]); return p;
-    };
-    let pilha = !aoLado.matches;
-    const [malha, pal] = await Promise.all([arquivo().then(buf => pede({ buf }, [buf])), letras(pilha), cena.compila()]);
-    cena.recebe(malha); cena.palavras(pal);
-    const V = new CEINY.Visita(cena, { calmo: calmo.matches }); V.monta(pal.medida);
-
-    const trava = x => Math.max(0, Math.min(1, x));
-    /* medidas: em que rolagem cada parada começa e termina */
-    let ini = [], fim = [], blocos = [], dpr = Math.min(window.CAPTURA?.dpr || devicePixelRatio || 1, window.CAPTURA ? 4 : 2), W = 0, H = 0, sujo = true;
-    const topoDe = el => el.getBoundingClientRect().top + scrollY;
-    const mede = () => {
-      W = palco.clientWidth; H = palco.clientHeight; const vh = innerHeight, hs = paradas[0].offsetHeight, falas = paradas.map(p => [...p.querySelectorAll('.fala')]);
-      const alt = falas.map(l => l.reduce((s, f, i) => s + f.offsetHeight + (i ? 12 : 0), 0)), texto = Math.round(Math.max(hs * .48, hs - Math.max(...alt.slice(1)) - 88));
-      if (pilha) { raiz.style.setProperty('--yt', texto + 'px'); falas.forEach((l, i) => { if (!i || !l[1]) return; const a = l[1].offsetHeight; l[1].style.top = texto + l[0].offsetHeight + 12 + 'px'; l[0].style.marginBottom = a + 12 + 'px'; l[1].style.marginTop = -a + 'px'; }); } // título e parágrafo desgrudam juntos 
-      else falas.flat().forEach(f => { f.style.top = f.style.margin = ''; });
-      V.layout(W, H, pilha, { texto, heroi: altura(), margem: $('.marca').getBoundingClientRect().left }); CEINY.foto(); cena.mede(W, H, dpr); ini = []; fim = [];
-      paradas.forEach((p, i) => {
-        const t = topoDe(p), a = p.offsetHeight;
-        if (!i) { ini.push(-1); fim.push(vh * .10); }
-        else if (pilha) { ini.push(t - texto + vh * .02); fim.push(Math.max(t - texto + vh * .06, t + parseFloat(getComputedStyle(p).height) - parseFloat(getComputedStyle(p).paddingBottom) - texto - alt[i] - vh * .02)); }
-        else { const c = t + a / 2 - vh / 2; ini.push(c - vh * .16); fim.push(c + vh * .16); }
-      });
-      if (!pilha) { const t = topoDe(secForm), a = secForm.offsetHeight; ini.push(t - vh * .12); fim.push(Math.max(t, t + a - vh)); } // o agendamento também é uma parada
-      blocos = falas.flat().map(el => ({ el, txt: el.firstElementChild, i: paradas.indexOf(el.parentElement), y: parseFloat(getComputedStyle(el).top) || 0 })); medeTopo(); sujo = true;
-    };
-    const lugar = () => {
-      const y = scrollY; let i = 0; while (i < ini.length - 1 && y > fim[i]) { if (y < ini[i + 1]) return i + (y - fim[i]) / (ini[i + 1] - fim[i]); i++; }
-      return i;
-    };
-
-    const some = (el, r) => { const c = altoTopo - 16 - r.top; el.style.maskImage = c > -28 ? `linear-gradient(transparent ${c}px,#000 ${c + 28}px)` : ''; }; // some sob o cabeçalho
-    /* texto partido: quando a emenda das paredes cruza um bloco, cada lado ganha sua cor */
-    const parte = (b, r, e0, e1) => {
-      if (r.bottom < -50 || r.top > innerHeight + 50) return b.txt.classList.remove('claro');
-      const x = e0 > r.left && e0 < r.right ? e0 : e1 > r.left && e1 < r.right ? e1 : null, cx = (r.left + r.right) / 2;
-      const meio = V.tinta(cx) === 1 || dentro(cx, (r.top + r.bottom) / 2); b.txt.classList.toggle('claro', meio);
-      if (x === null) { b.copia?.remove(); b.copia = null; b.txt.style.clipPath = ''; }
-      else {
-        if (!b.copia?.isConnected) { const k = b.copia = b.txt.cloneNode(true); k.classList.add('copia'); k.setAttribute('aria-hidden', 'true'); k.inert = true; k.querySelectorAll('[id]').forEach(n => n.removeAttribute('id')); b.el.append(k); }
-        b.copia.classList.toggle('claro', !meio); const d = x - r.left, esq = `inset(-20% calc(100% - ${d}px) -20% -20%)`, dir = `inset(-20% -20% -20% ${d}px)`, elEsq = (V.tinta(r.left + 1) === 1) === meio;
-        b.txt.style.clipPath = elEsq ? esq : dir; b.copia.style.clipPath = elEsq ? dir : esq;
-      }
-      if (!pilha) some(b.el, r);
-      else { const o = trava(b.i ? 1 - (b.y - r.top - 10) / 80 : 1 - (scrollY - 20) / (innerHeight * .16)); b.el.style.opacity = o; b.el.classList.toggle('sumido', !o); }
-    };
-
-    /* abertura: a gota cobre a tela com o mundo em linhas e recua, deixando a peça em cerâmica */
-    let abre = calmo.matches || scrollY > innerHeight * .5 ? null : { t0: 0 };
-    const io = (x, p = 4) => x < .5 ? .5 * (2 * x) ** p : 1 - .5 * (2 - 2 * x) ** p;
-    if (abre) { V.mostra = 0; V.pal[3] = 0; V.e.traz = 0; V.cobre = .01; }
-    dentro = (x, y) => V.cobre > 0 && Math.hypot(x - V.gota.x, y - V.gota.y) < V.cobre * .985;
-    const abertura = t => {
-      if (!abre) return; if (!abre.t0) abre.t0 = t; const s = (t - abre.t0) / 1000, cheio = Math.hypot(Math.max(V.gota.x, W - V.gota.x), Math.max(V.gota.y, H - V.gota.y)) / .6, r0 = V.raio;
-      V.e.traz = .08 + .92 * io(trava((s - .15) / 1.5), 2); V.vira = -15 * Math.sin(Math.PI * io(trava(s / 3.3), 1.5)); V.pal[3] = s > 1.2 ? 1 : 0; V.mostra = io(trava((s - .95) / .6), 2); // a cabeça se volta para quem chega
-      if (s < 1.05) V.cobre = .01 + r0 * io(trava(s / .35), 2) + cheio * io(trava((s - .25) / .8), 3); else if (s < 1.75) V.cobre = cheio; else V.cobre = r0 + (cheio - r0) * (1 - io(trava((s - 1.75) / 1.45), 3.2));
-      if (s > 3.3 || scrollY > innerHeight * .35) { V.cobre = V.vira = 0; V.e.traz = V.mostra = V.pal[3] = 1; V.gota.r = r0; V.gota.vr = -r0 * 2.4; abre = null; }
-    };
-
-    let raf = 0, t0 = 0, media = 16, conta = 0, visivel = true, timer = 0, morta = false; const agora = () => { if (!raf && visivel && !morta && !document.hidden) raf = requestAnimationFrame(quadro); };
-    const desliga = () => { morta = true; cancelAnimationFrame(raf); clearTimeout(timer); apaga(); };
-    const cheio = dpr; let calmaP = -1, quedas = 0, antes = 0;
-    function quadro(t) {
-      raf = 0; const dt = Math.min(60, t - (t0 || t - 16)); const seguidos = t - t0 < 100; t0 = t;
-      let p = lugar(); if (V.op.calmo) { p = Math.round(p); if (p !== calmaP) { const troca = () => { calmaP = p; V.p = V.pa = p; sujo = true; tela.style.opacity = ''; agora(); }; if (calmaP < 0) troca(); else if (tela.style.opacity !== '0') { tela.style.opacity = 0; setTimeout(() => { p = Math.round(lugar()); troca(); }, 200); } } } else V.p = p;
-      abertura(t); const vivo = V.passo(t, dt) || !!abre;
-      if (vivo || sujo) { cena.desenha(V.e); const r = blocos.map(b => b.el.getBoundingClientRect()), rp = pedido.getBoundingClientRect(), e0 = V.emenda(0), e1 = V.emenda(1); cabecalho(); blocos.forEach((b, i) => parte(b, r[i], e0, e1)); if (!pilha) some(pedido, rp); }
-      sujo = false; clearTimeout(timer);
-      if (vivo) agora(); else if (!V.parada && !V.op.calmo) timer = setTimeout(agora, Math.max(30, Math.min(V.troca, 1e9) - t + 20));
-      // mede o ritmo e baixa a resolução se o aparelho não acompanhar; se duas quedas não mudam nada,
-      // é o modo de economia do celular segurando os quadros, e a nitidez volta
-      if (seguidos && vivo && !abre && !window.CAPTURA) {
-        media += (dt - media) * .06;
-        if (++conta > 50 && media > 25 && quedas < 6 && dpr > .8) { if (quedas === 2 && media > antes * .85) { dpr = cheio; quedas = 6; } else { if (!quedas) antes = media; quedas++; dpr = Math.max(.8, dpr * .8); } conta = 0; cena.mede(W, H, dpr); sujo = true; agora(); }
-      }
-    }
-    acorda = () => { sujo = true; agora(); }; visita = V; mede();
-    caixas.forEach(c => V.escolhe(c.value, c.checked));
-
-    let naTela = true; const ve = () => { visivel = naTela && !(pilha && secForm.getBoundingClientRect().top < 0); }; // no celular o agendamento cobre a peça
-    addEventListener('scroll', () => { sujo = true; ve(); if (visivel) agora(); else cabecalho(); }, { passive: true });
-    new IntersectionObserver(([e]) => { naTela = e.isIntersecting; ve(); cabecalho(); agora(); }).observe(palco);
-    document.addEventListener('visibilitychange', () => { t0 = 0; agora(); }); addEventListener('pageshow', () => { sujo = true; agora(); });
-    new ResizeObserver(async () => {
-      if (morta) return; if (baixa()) return desliga();
-      const nova = !aoLado.matches; if (nova !== pilha) { pilha = nova; const p = await letras(pilha); cena.palavras(p); V.monta(p.medida); }
-      blocos.forEach(b => { b.copia?.remove(); b.el.style.cssText = b.txt.style.cssText = ''; }); pedido.style.cssText = ''; mede(); ve(); agora();
-    }).observe(palco);
-    document.fonts.ready.then(() => { mede(); agora(); });
-    calmo.addEventListener('change', () => { V.op.calmo = calmo.matches; calmaP = -1; sujo = true; agora(); });
-
-    /* cursor e dedo: a gota segue; arrastar de lado gira a peça */
-    const area = $('.visita'); let seg = null;
-    const solto = e => !e.target.closest('a,button,h1,h2,h3,p,.agendar');
-    area.addEventListener('pointermove', e => {
-      if (e.pointerType === 'mouse' && !abre) { if (V.p > 9.4 && !seg && e.target.closest('.agendar')) V.livre = 0; else V.aponta(e.clientX, e.clientY); V.par = [e.clientX / W * 2 - 1, e.clientY / H * 2 - 1]; }
-      if (seg) { const d = e.clientX - seg.x; if (!seg.vale && Math.abs(d) > 6) { seg.vale = true; area.classList.add('girando'); if (e.pointerType === 'mouse') area.setPointerCapture(e.pointerId); } if (seg.vale) { V.segura = true; const v = Math.max(-62, Math.min(62, seg.r + d * (pilha ? .32 : .16))); V.vr = (v - V.roda) * 8; V.roda = v; V.aponta(e.clientX, e.clientY, 900); } }
-      agora();
-    }, { passive: true });
-    area.addEventListener('pointerdown', e => { if (e.button || !solto(e) || V.op.calmo) return; seg = { x: e.clientX, r: V.roda }; if (e.pointerType !== 'mouse') V.aponta(e.clientX, e.clientY, 1600); agora(); });
-    const larga = () => { if (!seg) return; seg = null; V.segura = false; area.classList.remove('girando'); agora(); };
-    area.addEventListener('pointerup', larga); area.addEventListener('pointercancel', larga); document.addEventListener('pointerleave', () => { V.par = [0, 0]; V.livre = 0; agora(); });
-    for (const b of botoes) b.addEventListener('click', () => { if (b.getAttribute('aria-pressed') === 'true') { V.i++; V.troca = V.t + 3400; V.livre = 0; agora(); } });
-    form.addEventListener('change', () => { V.livre = 0; });
-    const pausa = $('.pausa'); pausa.addEventListener('click', () => { V.parada = pausa.getAttribute('aria-pressed') !== 'true'; pausa.setAttribute('aria-pressed', V.parada); agora(); });
-    tela.addEventListener('webglcontextlost', e => { e.preventDefault(); desliga(); });
-    // teclado: ao focar algo da visita, a peça vai para a parada daquele texto
-    area.addEventListener('focusin', e => { const i = e.target.matches(':focus-visible') ? paradas.indexOf(e.target.closest('.parada')) : -1; if (i >= 0) scrollTo(0, i ? (ini[i] + fim[i]) / 2 : 0); });
-
-    // primeiro quadro igual à imagem parada; só então a tela aparece por cima
-    V.p = V.pa = lugar(); V.passo(performance.now(), 16); cena.desenha(V.e); await new Promise(r => requestAnimationFrame(r)); raiz.classList.add('pronto'); mede(); window.CENA = { V, cena, mede, lugar, em: i => i ? (ini[i] + fim[i]) / 2 : 0 }; if (abre) await new Promise(r => setTimeout(r, 380)); t0 = 0; agora();
   }
 
-  addEventListener('scroll', () => { if (!visita) cabecalho(); }, { passive: true });
-  addEventListener('resize', () => { if (!visita) ajusta(); }, { passive: true });
-  if (!window.CEINY?.Visita) raiz.classList.remove('vivo');
-  ajusta(); atualiza(); document.fonts.ready.then(() => { if (!visita) ajusta(); });
-  const liga = () => acende().catch(e => { apaga(); console.info('CEINY sem 3D:', e.message); });
-  if (document.readyState === 'complete') liga(); else addEventListener('load', liga);
+  /* ---------- ir até uma seção */
+  const fimDoPalco = () => curso.offsetTop + curso.offsetHeight - raiz.offsetHeight;
+  const altura = alvo => alvo === procedimentos && vivo() ? fimDoPalco() : alvo === curso ? 0 : Math.max(0, alvo.getBoundingClientRect().top + scrollY - topo.offsetHeight - 12);
+  const rola = (y, ja) => lenis ? lenis.scrollTo(y, { immediate: ja, duration: 1.4, force: true }) : scrollTo({ top: y, behavior: ja || !vivo() ? "instant" : "smooth" });
+  const leva = (alvo, ja) => {
+    rola(altura(alvo), ja);
+    const t = $("[tabindex='-1']", alvo); if (t) t.focus({ preventScroll: true });
+  };
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[href^='#']"); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    const alvo = document.getElementById(a.hash.slice(1)); if (!alvo) return;
+    e.preventDefault();
+    if (a.dataset.proc) escolhe(a.dataset.proc);
+    history.pushState(null, "", a.hash);
+    leva(alvo);
+  });
+
+  /* ---------- agendamento: os quatro passos montam a mensagem */
+  const form = $("#form-agendar"), procs = [...form.elements.proc], turnos = [...form.elements.turno], nome = form.elements.nome, saida = $("#mensagem"), enviar = $("#enviar"), aviso = $("#aviso"), passos = $$(".passo");
+  const marcados = l => l.filter(c => c.checked).map(c => c.value), junta = l => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " e " + l[l.length - 1];
+  let fala = 0, partes = [];
+  const monta = () => {
+    const n = nome.value.trim().replace(/\s+/g, " "), p = marcados(procs), t = marcados(turnos).join(" ou ");
+    return ["Oi, CEINY!", n && ` Aqui é ${n}.`, p.length ? ` Quero marcar ${junta(p)}` : " Quero marcar um horário", (t ? `, de preferência ${t}` : "") + "."].filter(Boolean);
+  };
+  const atualiza = e => {
+    const novas = monta(), texto = novas.join("");
+    // só o trecho que mudou entra de novo na mensagem
+    saida.replaceChildren(...novas.map(x => { const s = document.createElement("span"); s.textContent = x; if (e && !partes.includes(x)) s.className = "novo"; return s; }));
+    partes = novas;
+    enviar.href = `https://wa.me/${FONE}?text=${encodeURIComponent(texto)}`;
+    [marcados(procs).length, nome.value.trim(), marcados(turnos).length].forEach((ok, i) => passos[i].classList.toggle("feito", !!ok));
+    if (e) { clearTimeout(fala); fala = setTimeout(() => { aviso.textContent = texto; }, 900); } // o leitor de tela ouve a frase pronta
+  };
+  const escolhe = p => { const c = procs.find(c => c.value === p); if (c && !c.checked) { c.checked = true; atualiza(true); } };
+  form.addEventListener("input", atualiza);
+  form.addEventListener("submit", e => { e.preventDefault(); enviar.click(); }); // Enter no nome
+  atualiza();
+
+  /* ---------- menu do celular */
+  const menu = $("#menu"), abreMenu = $(".abre-menu");
+  const fecha = depois => {
+    if (!menu.open || menu.classList.contains("fechando")) return;
+    const fim = () => { menu.classList.remove("fechando"); menu.close(); R.style.overflow = ""; lenis?.start(); depois?.(); };
+    if (!vivo()) return fim();
+    menu.classList.add("fechando");
+    const laminas = $$("nav a", menu); laminas.forEach(a => { a.style.animation = "none"; a.offsetWidth; a.style.animation = ""; });
+    Promise.allSettled(laminas.flatMap(a => a.getAnimations().map(g => g.finished))).then(fim);
+  };
+  abreMenu.addEventListener("click", () => { menu.showModal(); R.style.overflow = "hidden"; lenis?.stop(); });
+  menu.addEventListener("cancel", e => { e.preventDefault(); fecha(); });
+  menu.addEventListener("click", e => {
+    if (e.target.closest(".fecha")) return fecha();
+    const a = e.target.closest("a"); if (!a) return;
+    if (a.hash && a.getAttribute("href")[0] === "#") { e.preventDefault(); e.stopPropagation(); const alvo = document.getElementById(a.hash.slice(1)); fecha(() => { history.pushState(null, "", a.hash); leva(alvo); }); } else fecha();
+  });
+
+  /* ---------- cabeçalho */
+  const links = $$(".topo nav a"), secoes = links.map(a => document.getElementById(a.hash.slice(1)));
+  let ultimo = scrollY, subindo = 0;
+  const cabecalho = () => {
+    const y = scrollY, h = innerHeight, fora = vivo() ? y > fimDoPalco() + 4 : y > 8;
+    subindo = y < ultimo ? subindo + ultimo - y : 0;
+    topo.classList.toggle("preso", fora);
+    if (!fora || subindo > 40) topo.classList.remove("some"); else if (y > ultimo + 2 && !topo.contains(document.activeElement)) topo.classList.add("some");
+    ultimo = y;
+    const topos = secoes.map(s => s === procedimentos && vivo() ? fimDoPalco() - y - 1 : s.getBoundingClientRect().top), atual = topos.reduce((a, t, i) => t < h * .45 ? i : a, -1);
+    links.forEach((a, i) => i === atual ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  };
+  addEventListener("scroll", cabecalho, { passive: true });
+  topo.addEventListener("focusin", () => topo.classList.remove("some"));
+
+  /* ---------- hora de Boa Vista */
+  const hora = $(".hora"), relogio = h => { hora.textContent = `Boa Vista agora, ${Sol.texto(h ?? Sol.agora())}`; };
+  if (window.Sol) { relogio(); setInterval(() => dia?.isActive() || relogio(), 15000); }
+  let dia = null;
+
+  /* ---------- primeira tela */
+  const N = 6, INI = .06, PASSO = .115, LARG = .30, titulo = $("h1"), apoio = $(".apoio"), confianca = $(".confianca"), somem = [apoio, $(".principal"), $(".dia"), confianca], cartoes = $$(".cartao");
+  const flor = $(".selo-abre path").getAttribute("d");
+  const op = {
+    cor: innerWidth < 760 ? "assets/img/retrato-m.webp" : "assets/img/retrato.webp", relevo: "assets/img/relevo.webp", folha: "assets/img/folha.webp",
+    cartoes: cartoes.map(c => { const im = $("img", c), [fx, fy] = im.dataset.foco.split(" ").map(Number); return { el: $("a", c), caixa: $(".foto", c), foto: im.getAttribute("src"), fx, fy }; }),
+    letras: $$("h1 span"), vertical: () => matchMedia("(min-width:43.75em) and (min-aspect-ratio:1/1)").matches,
+    base: o => confianca.offsetHeight ? confianca.getBoundingClientRect().top - o.top : inicio.offsetHeight,
+    // lugar da pessoa na parede: à direita na tela larga, embaixo no celular
+    pessoa: (W, base, vert, prop) => {
+      // no celular a cabeça começa logo abaixo do título, nunca em cima dele
+      const livre = base - (titulo.getBoundingClientRect().bottom - raiz.getBoundingClientRect().top), h = vert ? Math.min((base - 84) / .91, W * .49 / prop) : Math.min(base * .74, (livre + 6) / .89, W * 1.28), w = h * prop;
+      return [vert ? W - w + 2 : Math.max(W * .60 - w / 2, W - w + 2), base - h * .97, w, h];
+    },
+    // no celular a parede sobe como névoa por trás do texto de apoio
+    veu: (base, vert) => { if (vert) return [0, 1, 0]; const y = apoio.getBoundingClientRect().top - raiz.getBoundingClientRect().top; return [y - 40, y + 26, .84]; },
+    pagina: [.9961, .9922, .9882], metal: [.78, .58, .36], painel: [.9647, .9569, .9490], raio: 26, raioFoto: 20,
+    ...(window.CENA || {}),
+    capa: (x, W, H) => {
+      const l = Math.min(W, H) < 500 ? 118 : 132, k = l / 1259, caminho = new Path2D(flor);
+      x.save(); x.translate(W / 2 - l / 2, innerHeight / 2 - 1225 * k / 2); x.scale(k, k); x.translate(-63, -58); x.strokeStyle = "#d9ae7c"; x.lineWidth = 13; x.lineJoin = "round"; x.stroke(caminho); x.restore();
+    }
+  };
+  const alvo = { mx: 0, my: 0, jan: .8, toque: 0 }, giro = { v: new Array(N).fill(0) };
+  let abrindo = null, visivel = true, mexeu = 0, antes = 0, parouEm = 0, yAntes = -1, pronto = false, impar = false;
+
+  const progresso = () => lim((scrollY - curso.offsetTop) / Math.max(1, curso.offsetHeight - raiz.offsetHeight));
+  // onde a rolagem parou por último e de que lado as lâminas ficaram: dali em diante o giro recomeça sem saltar
+  const ancora = { p: 0, lado: 0 }, curva = p => p >= ancora.p ? ancora.lado + (1 - ancora.lado) * trecho(ancora.p, 1, p) : ancora.lado * trecho(0, ancora.p, p);
+  const estado = (nome, on) => { if (raiz.classList.contains(nome) !== on) raiz.classList.toggle(nome, on); };
+  const acorda = () => { mexeu = performance.now(); };
+
+  // aparelho lento: baixa a resolução da cena, nunca a do texto; se nem assim ela anda, a página segue parada
+  const ritmo = { n: 0, soma: 0, q: 0, m: 0, preso: false, lentos: 0 };
+  const avalia = ms => {
+    ritmo.soma += Math.min(ms, 250); if (++ritmo.n < 36 && (ritmo.n < 6 || ritmo.soma < 1500)) return;
+    const m = ritmo.soma / ritmo.n, q = palco.q; ritmo.n = ritmo.soma = 0;
+    if (m > 80 && q <= .5) { if (++ritmo.lentos > 1) desiste("aparelho lento"); return; }
+    ritmo.lentos = 0;
+    // economia de energia limita a 30 quadros: menos resolução não ajuda, então ela volta
+    if (ritmo.q && m > ritmo.m * .92 && m < 40) { palco.qualidade(ritmo.q); ritmo.q = 0; ritmo.preso = true; return; }
+    if (m > (ritmo.preso ? 45 : 25) && q > .5) { ritmo.q ||= q; ritmo.m = m; palco.qualidade(Math.max(.5, q * (m > 45 ? .66 : .82))); }
+  };
+
+  const quadro = (t, dtMs) => {
+    if (!palco || !visivel || document.hidden) { antes = 0; return; }
+    const agora = performance.now(), dt = Math.min(.05, dtMs / 1000), est = palco.est, real = progresso(), y = scrollY; let p = curva(real);
+    if (y !== yAntes) { parouEm = agora; yAntes = y; acorda(); }
+    // rolando, cada lâmina acompanha o dedo; parou, todas terminam o giro para o mesmo lado
+    if (agora - parouEm > 150 && p > 0 && p < 1) { ancora.lado = p > .34 ? 1 : 0; ancora.p = real; p = ancora.lado; }
+    for (let i = 0; i < N; i++) {
+      const a = trecho(INI + i * PASSO, INI + i * PASSO + LARG, p);
+      let v = segue(est.vira[i], a, 7.5 - i * .35, dt); if (Math.abs(a - v) < .0015) v = a;
+      if (v !== est.vira[i]) acorda(); est.vira[i] = v;
+      cartoes[i].classList.toggle("posto", v > .93);
+    }
+    const fim = est.vira.every(v => v === 1), virando = est.vira.some(v => v > 0);
+    estado("virando", virando); estado("chega", p > .52); estado("saiu", p > .10);
+    if (fim !== pronto && palco.chegou) { pronto = fim; estado("pronto", fim); }
+    const s = trecho(0, .085, p); if (s !== quadro.s) { quadro.s = s; for (const e of somem) { e.style.opacity = s ? 1 - s : ""; e.style.transform = s ? `translateY(${-22 * s}px)` : ""; e.style.visibility = s < 1 ? "" : "hidden"; } }
+    if (pronto) return;
+    // luz: o cursor ou o dedo inclinam a janela; sozinha, ela respira
+    const vai = agora - alvo.toque < 2600 ? alvo.mx : alvo.mx * .55 + Math.sin(t * .22) * .16;
+    est.mx = segue(est.mx, vai, 2.8, dt); est.my = segue(est.my, alvo.my, 2.8, dt); est.janela = segue(est.janela, alvo.jan, 2.4, dt); est.t = t;
+    if (!dia?.isActive() && !abrindo?.isActive() && agora - (quadro.sol || 0) > 20000) { quadro.sol = agora; est.sol = Sol.em(Sol.agora()); }
+    // em repouso basta metade dos quadros
+    const ativo = agora - mexeu < 900 || abrindo?.isActive() || dia?.isActive(); impar = !ativo && !impar; if (impar) return;
+    palco.desenha();
+    if (ativo && antes && !window.QUALIDADE) { avalia(agora - antes); if (!palco) return; }
+    antes = ativo ? agora : 0;
+  };
+
+  // letra ampliada no aparelho: sem espaço para a descrição, ela sai; sem espaço nem para o nome, a página fica parada
+  const cabe = () => {
+    const passa = () => cartoes.some(c => { const a = $("a", c), t = $(".corpo", c); return t.offsetTop + t.offsetHeight > a.clientHeight + 1 || t.scrollWidth > t.clientWidth + 1; }), l = $(".dia .rotulo"), letra = document.createRange();
+    procedimentos.classList.remove("curto"); procedimentos.classList.toggle("curto", passa());
+    l.classList.remove("oculto"); letra.selectNodeContents(l); l.classList.toggle("oculto", letra.getBoundingClientRect().left < $("h1 span").getBoundingClientRect().right + 6);
+    return !passa();
+  };
+  const mostra = () => { R.classList.remove("espera"); $(".selo-abre")?.remove(); };
+  const desiste = motivo => { // sem a cena, a página volta a ser parada, com tudo à vista
+    if (motivo) console.info("CEINY: página sem a cena de luz.", motivo);
+    const p = progresso(), fundo = procedimentos.getBoundingClientRect().bottom;
+    palco = null; pronto = false; mostra(); R.classList.remove("vivo"); R.classList.add("parado");
+    raiz.classList.remove("virando", "pronto", "chega", "cena", "saiu"); somem.forEach(e => e.removeAttribute("style"));
+    lenis?.destroy(); lenis = null; ScrollTrigger.getAll().forEach(s => s.kill());
+    $$("[data-abre],.passo,.mapa,.acesa").forEach(e => e.removeAttribute("style")); $$(".fatias").forEach(f => f.remove()); $$(".janela img").forEach(i => i.removeAttribute("style"));
+    // quem estava lendo continua no mesmo lugar
+    if (p >= 1 && fundo < innerHeight * .6) scrollBy({ top: procedimentos.getBoundingClientRect().bottom - fundo, behavior: "instant" }); else if (p > 0) (p > .34 ? procedimentos : raiz).scrollIntoView({ behavior: "instant" });
+  };
+
+  const comeca = async () => {
+    const pulo = scrollY > innerHeight * .25 || location.hash.length > 1;
+    const letras = Promise.all([document.fonts.load("60px 'Noto Serif Display'", "CUIDAR"), document.fonts.load("16px Onest", "a")]).catch(() => {});
+    let vencido = false;
+    const cena = (async () => { const [P] = await Promise.all([Palco(raiz, op), letras]); if (vencido) throw new Error("tarde demais"); return P; })();
+    const P = await Promise.race([cena, new Promise((_, nao) => setTimeout(() => { vencido = true; nao(new Error("demorou")); }, 5200))]);
+    P.chegam.then(() => { P.chegou = true; acorda(); });
+    P.tela.addEventListener("webglcontextlost", e => { e.preventDefault(); desiste("contexto perdido"); }, { once: true });
+    if (window.QUALIDADE) P.qualidade(window.QUALIDADE);
+    P.est.sol = Sol.em(Sol.agora());
+    if (!cabe()) throw new Error("letra muito ampliada");
+    if (pulo) {
+      const secao = document.getElementById(location.hash.slice(1));
+      P.est.abre = 1; mostra(); P.mede(); palco = P; estado("cena", true); if (secao) leva(secao, true);
+      ancora.p = progresso(); ancora.lado = ancora.p > .34 ? 1 : 0; P.est.vira.fill(ancora.lado);
+      return P.desenha();
+    }
+    await new Promise(ok => setTimeout(ok, Math.max(0, 1300 - (performance.now() - nasce))));
+    P.mede(); P.est.abre = 0; P.est.mx = -.95; P.desenha(); palco = P; estado("cena", true);
+    $(".selo-abre")?.remove();
+    abrindo = gsap.timeline({ onComplete: acorda })
+      .to(P.est, { abre: 1, duration: 1.9, ease: "sine.inOut" })
+      .add(mostra, 1.15)
+      .add(() => R.classList.add("chegando"), 1.15).add(() => R.classList.remove("chegando"), 3.2);
+  };
+
+  /* ---------- 24 horas de luz em dez segundos */
+  const botaoDia = $(".dia"), rotulo = $(".dia .rotulo");
+  const encerra = () => { dia?.kill(); dia = null; botaoDia.setAttribute("aria-pressed", "false"); rotulo.textContent = "Ver o dia passar"; botaoDia.style.setProperty("--volta", 1); relogio(); if (palco) { palco.est.sol = Sol.em(Sol.agora()); acorda(); } };
+  botaoDia.addEventListener("click", () => {
+    if (dia) return encerra();
+    if (!palco) return;
+    const o = { h: Sol.agora(), n: 0 }, ini = o.h; botaoDia.setAttribute("aria-pressed", "true");
+    dia = gsap.timeline({ onComplete: encerra, onUpdate: () => { const h = o.h % 24; palco.est.sol = Sol.em(h, o.n); const x = Sol.texto(h); rotulo.textContent = x; relogio(h); botaoDia.style.setProperty("--volta", 1 - dia.progress()); acorda(); } })
+      .to(o, { h: ini + 24, duration: 10, ease: "sine.inOut" }, 0).to(o, { n: 1, duration: 1.2 }, 0).to(o, { n: 0, duration: 1.2 }, 8.8);
+  });
+
+  /* ---------- só com a cena */
+  const vida = () => {
+    if (!vivo()) return;
+    gsap.ticker.add(quadro);
+    comeca().catch(desiste);
+    new IntersectionObserver(([e]) => { visivel = e.isIntersecting; }, { rootMargin: "80px" }).observe(raiz);
+
+    raiz.addEventListener("pointermove", e => {
+      const x = e.clientX / innerWidth * 2 - 1, y = e.clientY / innerHeight * 2 - 1; alvo.mx = x; alvo.my = e.pointerType === "mouse" ? y : 0; alvo.jan = e.pointerType === "mouse" ? lim(.80 - y * .16, .58, .96) : .8; alvo.toque = performance.now(); acorda();
+    }, { passive: true });
+    raiz.addEventListener("pointerleave", () => { alvo.my = 0; alvo.jan = .8; });
+    // no celular que permite, inclinar o aparelho move a luz
+    if (matchMedia("(pointer:coarse)").matches && window.DeviceOrientationEvent && !DeviceOrientationEvent.requestPermission) addEventListener("deviceorientation", e => { if (e.gamma != null && performance.now() - alvo.toque > 1500) { const g = lim(e.gamma / 32, -1, 1); if (Math.abs(g - alvo.mx) > .02) { alvo.mx = g; acorda(); } } }, { passive: true });
+
+    let larg = innerWidth, alt = raiz.offsetHeight, espera = 0;
+    new ResizeObserver(() => { clearTimeout(espera); espera = setTimeout(() => { if (!palco || (innerWidth === larg && raiz.offsetHeight === alt)) return; larg = innerWidth; alt = raiz.offsetHeight; if (!cabe()) return desiste("letra muito ampliada"); palco.mede(); palco.desenha(); acorda(); ScrollTrigger.refresh(); }, 120); }).observe(raiz);
+
+    // o teclado nunca foca algo que a cena ainda não mostrou
+    procedimentos.addEventListener("focusin", e => { if (!pronto && e.target.closest("a")) { rola(fimDoPalco(), true); ancora.p = 1; ancora.lado = 1; palco?.est.vira.fill(1); } });
+    inicio.addEventListener("focusin", () => { if (progresso() > .06) { rola(0, true); ancora.p = ancora.lado = 0; } });
+
+    /* títulos: a persiana abre sobre o texto */
+    const ve = new IntersectionObserver(l => l.forEach(({ isIntersecting: v, target: e }) => { if (!v) return; ve.unobserve(e); e.classList.add("aberto"); setTimeout(() => e.classList.add("solto"), 1500); }), { rootMargin: "0px 0px -14%" });
+    $$("[data-abre]").forEach(e => ve.observe(e));
+
+    /* foto da equipe em lâminas */
+    $$(".janela[data-fatias]").forEach(j => {
+      const n = +j.dataset.fatias, im = $("img", j), f = document.createElement("div"); f.className = "fatias"; f.setAttribute("aria-hidden", "true");
+      f.innerHTML = Array.from({ length: n }, (_, k) => `<i style="--n:${n};--k:${k};background-image:url(${im.getAttribute("src")})"></i>`).join("");
+      j.append(f); im.style.opacity = 0;
+      gsap.timeline({ scrollTrigger: { trigger: j, start: "top 72%", once: true }, onComplete() { im.style.opacity = ""; f.remove(); } })
+        .fromTo(f, { autoAlpha: 0 }, { autoAlpha: 1, duration: .01 })
+        .fromTo(f.children, { rotateY: -96, filter: "brightness(.45) sepia(.3)" }, { rotateY: 0, filter: "brightness(1) sepia(0)", duration: 1.25, ease: "power3.inOut", stagger: .11 }, 0);
+    });
+
+    /* a luz atravessa as superfícies conforme a página anda */
+    $$("[data-luz]").forEach(e => gsap.fromTo(e, { "--lz": 0 }, { "--lz": 1, ease: "none", scrollTrigger: { trigger: e, start: "top bottom", end: "bottom top", scrub: .6 } }));
+
+    /* o fio dourado liga os quatro passos */
+    const emFila = !matchMedia("(min-width:64em)").matches;
+    passos.slice(0, 3).forEach((p, i) => gsap.fromTo(p, { "--fio": 0 }, { "--fio": 1, ease: "none", scrollTrigger: { trigger: emFila ? p : ".passos", start: emFila ? "top 72%" : `top ${78 - i * 11}%`, end: emFila ? "bottom 62%" : `top ${62 - i * 11}%`, scrub: .5 } }));
+    gsap.fromTo(".marco", { scale: .4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .8, ease: "expo.out", stagger: .12, clearProps: "all", scrollTrigger: { trigger: ".passos", start: "top 80%", once: true } });
+
+    /* a avenida se desenha até a clínica */
+    gsap.timeline({ scrollTrigger: { trigger: ".mapa", start: "top 78%", end: "top 12%", scrub: .7 } }).fromTo(".avenida", { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: "none", duration: 1 }).fromTo(".chao", { scale: 1.12 }, { scale: 1, ease: "none", duration: 1 }, 0);
+    gsap.fromTo(".pino", { y: -90, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .9, ease: "bounce.out", scrollTrigger: { trigger: ".mapa", start: "top 45%", toggleActions: "play none none reverse" } });
+
+    /* nome no rodapé: a luz passa por cima */
+    const acesa = $(".acesa");
+    gsap.fromTo(acesa, { "--lz": 0 }, { "--lz": 1, ease: "none", scrollTrigger: { trigger: ".fecho", start: "top 92%", end: "bottom bottom", scrub: .6 } });
+  };
+
+  /* ---------- faixa de destaques */
+  const faixa = $(".faixa .moldura"), slides = $$(".slide", faixa), anuncio = $("#aviso");
+  let atual = 0, F = null, gira = null, visF = false;
+  const poe = n => { atual = n; slides.forEach((s, i) => { s.classList.toggle("ativo", i === n); s.inert = i !== n; }); };
+  const passa = (passo, de = 0) => {
+    const n = (atual + passo + slides.length) % slides.length;
+    if (!F?.pronta) return poe(n);
+    gira?.progress(1); Object.assign(F.est, { de: atual, para: n, sentido: passo, v: de });
+    slides[atual].classList.remove("ativo"); slides.forEach((s, i) => { s.inert = i !== n; });
+    // o texto só entra quando as lâminas atrás dele já assentaram
+    const marco = passo > 0 === F.vertical ? .62 : .88, texto = () => { if (F.est.v >= marco && atual === n) slides[n].classList.add("ativo"); };
+    atual = n;
+    gira = gsap.to(F.est, { v: 1, duration: 1.5 * (1 - de) + .15, ease: de ? "power2.out" : "sine.inOut", onUpdate: texto, onComplete: () => { texto(); F.est.de = n; F.est.v = 0; gira = null; } });
+  };
+  $$(".setas button").forEach(b => b.addEventListener("click", () => { passa(+b.dataset.passo); anuncio.textContent = $("h2", slides[atual]).textContent; }));
+  poe(0);
+  const ligaFaixa = async () => {
+    if (F || !vivo() || !window.Faixa) return;
+    F = Faixa(faixa); if (!F) return;
+    try { await F.carrega(); } catch { F = null; return; }
+    F.mede(); F.pronta = true; F.desenha(); faixa.classList.add("temcena");
+    F.tela.addEventListener("webglcontextlost", () => { faixa.classList.remove("temcena"); F = null; }, { once: true });
+    new ResizeObserver(() => { F?.mede(); F?.desenha(); }).observe(faixa);
+    new IntersectionObserver(([e]) => { visF = e.isIntersecting; }).observe(faixa);
+    let par = false, px = 0;
+    gsap.ticker.add((t, dt) => {
+      if (!F || !visF || document.hidden) return;
+      const r = faixa.getBoundingClientRect(), rol = lim((innerHeight - r.top) / (innerHeight + r.height)) * 2 - 1;
+      F.est.luz = segue(F.est.luz, rol * 1.1 + px * .7, 3, dt / 1000); F.est.t = t; par = !par; if (F.est.v || par) F.desenha();
+    });
+    // arrastar gira as lâminas; soltar completa ou desfaz
+    let x0 = null, dx = 0;
+    faixa.addEventListener("pointerdown", e => { if (e.target.closest("a,button") || gira || e.button) return; x0 = e.clientX; dx = 0; });
+    faixa.addEventListener("pointermove", e => {
+      if (e.pointerType === "mouse") px = (e.clientX / innerWidth - .5) * 2;
+      if (x0 === null) return; dx = e.clientX - x0; if (Math.abs(dx) < 8) return;
+      if (!faixa.hasPointerCapture(e.pointerId)) faixa.setPointerCapture(e.pointerId);
+      const s = dx < 0 ? 1 : -1; Object.assign(F.est, { de: atual, para: (atual + s + slides.length) % slides.length, sentido: s, v: lim(Math.abs(dx) / (faixa.clientWidth * .9), 0, .98) }); slides[atual].classList.remove("ativo");
+    });
+    const solta = () => { if (x0 === null) return; x0 = null; if (Math.abs(dx) < 8) return; const v = F.est.v; if (v > .16) passa(dx < 0 ? 1 : -1, v); else gsap.to(F.est, { v: 0, duration: .4, ease: "power2.out", onComplete: () => slides[atual].classList.add("ativo") }); };
+    faixa.addEventListener("pointerup", solta); faixa.addEventListener("pointercancel", solta);
+  };
+  new IntersectionObserver((l, o) => { if (l[0].isIntersecting) { o.disconnect(); ligaFaixa(); } }, { rootMargin: "700px" }).observe(faixa);
+
+  cabecalho();
+  vida();
+  if (!vivo() && location.hash.length > 1) { const s = document.getElementById(location.hash.slice(1)); if (s) scrollTo(0, altura(s)); }
+  window.CEINY = { get palco() { return palco; }, get faixa() { return F; }, get pronto() { return pronto; }, dia: () => dia, abrindo: () => abrindo };
 })();
