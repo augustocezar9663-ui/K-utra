@@ -257,7 +257,7 @@ section[id],.curso{scroll-margin-top:calc(var(--topo) + 12px)}
 .convite{padding:26px 24px;border-radius:var(--r);background:var(--cartao)}
 .convite h3{font-size:1.0625rem;margin-bottom:6px}
 .convite p{color:var(--texto);margin-bottom:18px;max-width:34ch}
-.convite .botao{padding-inline:18px;gap:10px}
+.convite .botao,.destino .botao{padding-inline:18px;gap:10px}
 @media (hover:hover){.colunas li a:hover{color:var(--bronze)}}
 .fecho{position:relative;background:var(--moldura);color:var(--areia);padding:56px var(--m) calc(28px + env(safe-area-inset-bottom));overflow:hidden}
 .letreiro{display:grid}
@@ -395,8 +395,12 @@ section[id],.curso{scroll-margin-top:calc(var(--topo) + 12px)}
   .mapa{height:clamp(27rem,36vw,36rem)}
   .chao{width:max(1900px,132vw);transform:translate(-44%,-35.7%)}
   .destino{position:absolute;left:clamp(20px,3vw,48px);top:50%;translate:0 calc(-50% - 14px);margin:0;width:min(27rem,40%);padding:36px 36px 32px}
-  .colunas{grid-template-columns:1.25fr 1.1fr .8fr 1.1fr minmax(250px,1.3fr);gap:32px;padding-bottom:88px}
-  .assina,.convite,.colunas>div:nth-of-type(2),.colunas nav:first-of-type{grid-column:auto;grid-row:auto}
+  /* o convite só divide a fileira com as colunas quando tudo cabe em uma linha; senão desce e vira faixa */
+  .colunas{display:flex;flex-wrap:wrap;gap:44px 28px;padding-bottom:88px;overflow-wrap:break-word}
+  .colunas>*{flex:1 1 auto}
+  .assina{flex:1.4 1 9.5rem}
+  .convite{flex:1 1 max(16.5rem,(61rem - 100%)*999);display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;justify-content:space-between;gap:18px 28px}
+  .convite p{max-width:none;margin:0}
   .fecho{padding-top:84px}
 }
 @media (min-width:64em){
@@ -423,7 +427,8 @@ section[id],.curso{scroll-margin-top:calc(var(--topo) + 12px)}
   .topo:not(.preso) .mini{display:inline-flex}
   .abre-menu{display:none}
 }
-@media (min-width:64em) and (max-width:73.6875em){#enviar{padding:0 14px;gap:8px;font-size:.9375rem}}
+@media (min-width:64em) and (max-width:77em){#enviar{padding:0 14px;gap:8px;font-size:.9375rem}}
+@media (min-width:64em) and (max-width:66em){#enviar{padding:0 9px;gap:7px}}
 @media (min-width:73.75em){.fone{display:block}}
 @media (min-width:112.5em) and (min-height:56.25em){html{font-size:112.5%}}
 @media (min-width:143.75em) and (min-height:68.75em){html{font-size:125%}}
