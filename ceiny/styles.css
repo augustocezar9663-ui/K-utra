@@ -3,7 +3,7 @@
 @property --abre{syntax:"<percentage>";inherits:true;initial-value:100%}
 
 :root{
-  --moldura:#45251a;--folha:#fefdfc;--parede:#e4dbd1;--cartao:#f6f4f2;--linha:#e9e2db;
+  --moldura:#45251a;--folha:#fefdfc;--folha-cena:rgb(254 253 252/.996);--parede:#e4dbd1;--cartao:#f6f4f2;--linha:#e9e2db;
   --tinta:#1c110c;--texto:#5a4c43;--texto-cena:#33241c;--ouro:#b28c5d;--bronze:#9a6433;--bronze-2:#875630;--terra:#c8652f;--areia:#f1dcc3;
   --vh:1vh;--b:0px;--topo:60px;--m:clamp(18px,5.8vw,104px);--r:26px;--rf:20px;
   --serifa:"Noto Serif Display","Didot","Bodoni 72",serif;
@@ -61,7 +61,7 @@ button{background:none;border:0;padding:0;cursor:pointer}
 
 /* cabeçalho */
 .topo{position:fixed;z-index:40;inset:var(--b) var(--b) auto;height:var(--topo);padding-inline:var(--m);display:flex;align-items:center;gap:clamp(16px,2.6vw,40px);transition:transform .6s var(--sai),opacity .4s,background-color .4s,box-shadow .4s}
-.topo.preso{background:var(--folha);box-shadow:0 1px 0 var(--linha)}
+.topo.preso{background:var(--folha-cena);box-shadow:0 1px 0 var(--linha)}
 .topo.some{transform:translateY(-115%)}
 .marca{display:flex;align-items:center;gap:10px;min-height:44px;margin-right:auto}
 .marca .flor{width:32px;height:31px;color:var(--terra)}
@@ -117,7 +117,8 @@ h1 span{display:block;white-space:nowrap;width:max-content}
 .dia[aria-pressed=true] .volta{opacity:1}
 @media (hover:hover){.dia:hover .disco{background:var(--areia)}}
 :root:not(.vivo) .dia{display:none}
-.confianca{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:14px calc(var(--m) - 6px) 14px;background:var(--folha)}
+/* --folha-cena é quase opaca de propósito: sob uma camada opaca o Chrome recorta a cena do lado errado e deixa uma faixa preta atrás do menu */
+.confianca{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:14px calc(var(--m) - 6px) 14px;background:var(--folha-cena)}
 .confianca li{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
 .bolha{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#f7f1ea;color:var(--bronze);flex:none}
 .bolha .ic{width:22px;height:22px}
@@ -306,7 +307,7 @@ section[id],.curso{scroll-margin-top:calc(var(--topo) + 12px)}
 .chegando .confianca li:nth-child(2){animation-delay:.08s}.chegando .confianca li:nth-child(3){animation-delay:.16s}.chegando .confianca li:nth-child(4){animation-delay:.24s}
 @keyframes sobe{from{opacity:0;transform:translateY(16px)}}
 .espera .palco{background:var(--moldura)}
-.selo-abre{position:absolute;z-index:5;left:50%;top:50%;width:var(--selo,132px);aspect-ratio:1259/1225;transform:translate(-50%,-50%);overflow:visible;fill:none;stroke:#d9ae7c;stroke-width:13;stroke-linejoin:round}
+.selo-abre{position:absolute;z-index:5;left:50%;top:calc(50*var(--vh));width:132px;aspect-ratio:1259/1225;transform:translate(-50%,-50%);overflow:visible;fill:none;stroke:#d9ae7c;stroke-width:13;stroke-linejoin:round}
 .selo-abre path{stroke-dasharray:1;stroke-dashoffset:1;animation:risca 1.5s .1s cubic-bezier(.5,0,.2,1) forwards}
 @keyframes risca{to{stroke-dashoffset:0}}
 

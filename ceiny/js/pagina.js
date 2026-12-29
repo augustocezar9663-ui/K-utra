@@ -99,7 +99,7 @@
 
   /* ---------- primeira tela */
   const N = 6, INI = .06, PASSO = .115, LARG = .30, titulo = $("h1"), apoio = $(".apoio"), confianca = $(".confianca"), somem = [apoio, $(".principal"), $(".dia"), confianca], cartoes = $$(".cartao");
-  const flor = $(".selo-abre path").getAttribute("d");
+  const selo = $(".selo-abre"), flor = $("path", selo).getAttribute("d"); let lugarFlor = null;
   const op = {
     cor: innerWidth < 760 ? "assets/img/retrato-m.webp" : "assets/img/retrato.webp", relevo: "assets/img/relevo.webp", folha: "assets/img/folha.webp",
     cartoes: cartoes.map(c => { const im = $("img", c), [fx, fy] = im.dataset.foco.split(" ").map(Number); return { el: $("a", c), caixa: $(".foto", c), foto: im.getAttribute("src"), fx, fy }; }),
@@ -115,9 +115,11 @@
     veu: (base, vert) => { if (vert) return [0, 1, 0]; const y = apoio.getBoundingClientRect().top - raiz.getBoundingClientRect().top; return [y - 40, y + 26, .84]; },
     pagina: [.9961, .9922, .9882], metal: [.78, .58, .36], painel: [.9647, .9569, .9490], raio: 26, raioFoto: 20,
     ...(window.CENA || {}),
-    capa: (x, W, H) => {
-      const l = Math.min(W, H) < 500 ? 118 : 132, k = l / 1259, caminho = new Path2D(flor);
-      x.save(); x.translate(W / 2 - l / 2, innerHeight / 2 - 1225 * k / 2); x.scale(k, k); x.translate(-63, -58); x.strokeStyle = "#d9ae7c"; x.lineWidth = 13; x.lineJoin = "round"; x.stroke(caminho); x.restore();
+    // a flor pintada na madeira fica no lugar e no tamanho exatos da flor que a página desenhou
+    capa: (x, W) => {
+      if (selo.isConnected) { const q = selo.getBoundingClientRect(), r = raiz.getBoundingClientRect(); if (q.width) lugarFlor = [q.left - r.left, q.top - r.top, q.width]; }
+      const [a, b, l] = lugarFlor || [W / 2 - 66, innerHeight / 2 - 64, 132], k = l / 1259, caminho = new Path2D(flor);
+      x.save(); x.translate(a, b); x.scale(k, k); x.translate(-63, -58); x.strokeStyle = "#d9ae7c"; x.lineWidth = 13; x.lineJoin = "round"; x.stroke(caminho); x.restore();
     }
   };
   const alvo = { mx: 0, my: 0, jan: .8, toque: 0 }, giro = { v: new Array(N).fill(0) };
