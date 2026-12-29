@@ -255,9 +255,11 @@
     /* foto da equipe em lâminas */
     $$(".janela[data-fatias]").forEach(j => {
       const n = +j.dataset.fatias, im = $("img", j), f = document.createElement("div"); f.className = "fatias"; f.setAttribute("aria-hidden", "true");
-      f.innerHTML = Array.from({ length: n }, (_, k) => `<i style="--n:${n};--k:${k};background-image:url(${im.getAttribute("src")})"></i>`).join("");
+      f.innerHTML = `<i style="background-image:url(${im.getAttribute("src")})"></i>`.repeat(n);
       j.append(f); im.style.opacity = 0;
-      gsap.timeline({ scrollTrigger: { trigger: j, start: "top 72%", once: true }, onComplete() { im.style.opacity = ""; f.remove(); } })
+      // cada lâmina mostra o mesmo recorte da foto parada (object-fit: cover); sem isso a foto muda de proporção e salta no fim
+      const encaixa = () => { const { width: W, height: H } = j.getBoundingClientRect(), w = +im.getAttribute("width"), h = +im.getAttribute("height"), e = Math.max(W / w, H / h); [...f.children].forEach((i, c) => Object.assign(i.style, { backgroundSize: `${w * e}px ${h * e}px`, backgroundPosition: `${(W - w * e) / 2 - c * W / n + .4}px ${(H - h * e) / 2}px` })); };
+      gsap.timeline({ scrollTrigger: { trigger: j, start: "top 72%", once: true }, onStart: encaixa, onComplete() { im.style.opacity = ""; f.remove(); } })
         .fromTo(f, { autoAlpha: 0 }, { autoAlpha: 1, duration: .01 })
         .fromTo(f.children, { rotateY: -96, filter: "brightness(.45) sepia(.3)" }, { rotateY: 0, filter: "brightness(1) sepia(0)", duration: 1.25, ease: "power3.inOut", stagger: .11 }, 0);
     });

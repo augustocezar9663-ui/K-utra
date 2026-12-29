@@ -297,7 +297,7 @@ section[id],.curso{scroll-margin-top:calc(var(--topo) + 12px)}
 .vivo [data-abre].aberto{--abre:100%}
 .vivo [data-abre].solto{-webkit-mask:none;mask:none}
 .fatias{position:absolute;inset:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;perspective:1100px}
-.fatias i{background-size:calc(var(--n)*100%) 100%;background-position:calc(var(--k)/(var(--n) - 1)*100%) 50%;margin-inline:-.4px;backface-visibility:hidden}
+.fatias i{margin-inline:-.4px;backface-visibility:hidden}
 
 /* abertura: a página começa com a persiana fechada */
 .espera body{background:var(--moldura)}
