@@ -303,8 +303,10 @@ section[id],.curso{scroll-margin-top:calc(var(--topo) + 12px)}
 .espera body{background:var(--moldura)}
 .espera .topo,.espera .fala>*,.espera .confianca,.espera .procedimentos{opacity:0}
 .chegando .topo,.chegando .apoio,.chegando .principal,.chegando .dia,.chegando .confianca li{animation:sobe 1s var(--sai) both}
-.chegando .principal{animation-delay:.12s}.chegando .dia{animation-delay:.2s}
-.chegando .confianca li:nth-child(2){animation-delay:.08s}.chegando .confianca li:nth-child(3){animation-delay:.16s}.chegando .confianca li:nth-child(4){animation-delay:.24s}
+.chegando .apoio{animation-delay:.1s}.chegando .principal{animation-delay:.2s}.chegando .dia{animation-delay:.2s}
+/* a cena já pinta de branco o lugar desta barra: com fundo próprio, ela cobria a última lâmina no meio do giro */
+.chegando .confianca{background:none}
+.chegando .confianca li{animation-delay:.3s}.chegando .confianca li:nth-child(2){animation-delay:.38s}.chegando .confianca li:nth-child(3){animation-delay:.46s}.chegando .confianca li:nth-child(4){animation-delay:.54s}
 @keyframes sobe{from{opacity:0;transform:translateY(16px)}}
 .espera .palco{background:var(--moldura)}
 .selo-abre{position:absolute;z-index:5;left:50%;top:calc(50*var(--vh));width:132px;aspect-ratio:1259/1225;transform:translate(-50%,-50%);overflow:visible;fill:none;stroke:#d9ae7c;stroke-width:13;stroke-linejoin:round}
