@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T17:09:42Z",
+  "title": "Design System: Dra. Ana Claudia, Harmonização Facial",
+  "extensions": {
+    "colorMeta": {
+      "azul": {
+        "role": "primary",
+        "displayName": "Azul da Fachada",
+        "canonical": "#0e3f8c",
+        "tonalRamp": [
+          "oklch(15% 0.062 260)",
+          "oklch(27% 0.104 260)",
+          "oklch(39% 0.138 260)",
+          "oklch(50% 0.138 260)",
+          "oklch(62% 0.124 260)",
+          "oklch(74% 0.090 260)",
+          "oklch(85% 0.055 260)",
+          "oklch(95% 0.028 260)"
+        ]
+      },
+      "azul-fundo": {
+        "role": "primary-hover",
+        "displayName": "Azul de Fundo",
+        "canonical": "#0a2f6b",
+        "tonalRamp": [
+          "oklch(15% 0.051 260)",
+          "oklch(27% 0.085 260)",
+          "oklch(39% 0.113 260)",
+          "oklch(50% 0.113 260)",
+          "oklch(62% 0.101 260)",
+          "oklch(74% 0.073 260)",
+          "oklch(85% 0.045 260)",
+          "oklch(95% 0.023 260)"
+        ]
+      },
+      "azul-toque": {
+        "role": "primary-active",
+        "displayName": "Azul de Toque",
+        "canonical": "#08265a",
+        "tonalRamp": [
+          "oklch(15% 0.045 261)",
+          "oklch(27% 0.075 261)",
+          "oklch(39% 0.100 261)",
+          "oklch(50% 0.100 261)",
+          "oklch(62% 0.090 261)",
+          "oklch(74% 0.065 261)",
+          "oklch(85% 0.040 261)",
+          "oklch(95% 0.020 261)"
+        ]
+      },
+      "azul-claro": {
+        "role": "on-primary-soft",
+        "displayName": "Azul Claro",
+        "canonical": "#d5e0f2",
+        "tonalRamp": [
+          "oklch(15% 0.012 260)",
+          "oklch(27% 0.021 260)",
+          "oklch(39% 0.027 260)",
+          "oklch(50% 0.027 260)",
+          "oklch(62% 0.025 260)",
+          "oklch(74% 0.018 260)",
+          "oklch(85% 0.011 260)",
+          "oklch(95% 0.005 260)"
+        ]
+      },
+      "azul-claro-toque": {
+        "role": "on-primary-active",
+        "displayName": "Azul Claro de Toque",
+        "canonical": "#bccdea",
+        "tonalRamp": [
+          "oklch(15% 0.020 261)",
+          "oklch(27% 0.033 261)",
+          "oklch(39% 0.045 261)",
+          "oklch(50% 0.045 261)",
+          "oklch(62% 0.040 261)",
+          "oklch(74% 0.029 261)",
+          "oklch(85% 0.018 261)",
+          "oklch(95% 0.009 261)"
+        ]
+      },
+      "creme": {
+        "role": "neutral",
+        "displayName": "Creme",
+        "canonical": "#f8f3ef",
+        "tonalRamp": [
+          "oklch(15% 0.003 61)",
+          "oklch(27% 0.006 61)",
+          "oklch(39% 0.008 61)",
+          "oklch(50% 0.008 61)",
+          "oklch(62% 0.007 61)",
+          "oklch(74% 0.005 61)",
+          "oklch(85% 0.003 61)",
+          "oklch(95% 0.002 61)"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#fdfaf8",
+        "tonalRamp": [
+          "oklch(15% 0.002 56)",
+          "oklch(27% 0.003 56)",
+          "oklch(39% 0.004 56)",
+          "oklch(50% 0.004 56)",
+          "oklch(62% 0.004 56)",
+          "oklch(74% 0.003 56)",
+          "oklch(85% 0.002 56)",
+          "oklch(95% 0.001 56)"
+        ]
+      },
+      "nude": {
+        "role": "neutral",
+        "displayName": "Nude da Parede",
+        "canonical": "#e9ddd6",
+        "tonalRamp": [
+          "oklch(15% 0.007 53)",
+          "oklch(27% 0.012 53)",
+          "oklch(39% 0.016 53)",
+          "oklch(50% 0.016 53)",
+          "oklch(62% 0.015 53)",
+          "oklch(74% 0.011 53)",
+          "oklch(85% 0.007 53)",
+          "oklch(95% 0.003 53)"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#3a2a20",
+        "tonalRamp": [
+          "oklch(15% 0.013 53)",
+          "oklch(27% 0.022 53)",
+          "oklch(39% 0.030 53)",
+          "oklch(50% 0.030 53)",
+          "oklch(62% 0.027 53)",
+          "oklch(74% 0.019 53)",
+          "oklch(85% 0.012 53)",
+          "oklch(95% 0.006 53)"
+        ]
+      },
+      "tinta-2": {
+        "role": "neutral",
+        "displayName": "Tinta Leve",
+        "canonical": "#6b5446",
+        "tonalRamp": [
+          "oklch(15% 0.017 53)",
+          "oklch(27% 0.028 53)",
+          "oklch(39% 0.038 53)",
+          "oklch(50% 0.038 53)",
+          "oklch(62% 0.034 53)",
+          "oklch(74% 0.025 53)",
+          "oklch(85% 0.015 53)",
+          "oklch(95% 0.008 53)"
+        ]
+      },
+      "gravura": {
+        "role": "neutral",
+        "displayName": "Marrom da Gravura",
+        "canonical": "#8a6f5c",
+        "tonalRamp": [
+          "oklch(15% 0.020 57)",
+          "oklch(27% 0.033 57)",
+          "oklch(39% 0.044 57)",
+          "oklch(50% 0.044 57)",
+          "oklch(62% 0.040 57)",
+          "oklch(74% 0.029 57)",
+          "oklch(85% 0.018 57)",
+          "oklch(95% 0.009 57)"
+        ]
+      },
+      "filete": {
+        "role": "neutral",
+        "displayName": "Filete",
+        "canonical": "#cfbfb4",
+        "tonalRamp": [
+          "oklch(15% 0.011 57)",
+          "oklch(27% 0.018 57)",
+          "oklch(39% 0.024 57)",
+          "oklch(50% 0.024 57)",
+          "oklch(62% 0.021 57)",
+          "oklch(74% 0.015 57)",
+          "oklch(85% 0.009 57)",
+          "oklch(95% 0.005 57)"
+        ]
+      },
+      "filete-nude": {
+        "role": "neutral",
+        "displayName": "Filete no Nude",
+        "canonical": "#c4b1a5",
+        "tonalRamp": [
+          "oklch(15% 0.012 54)",
+          "oklch(27% 0.021 54)",
+          "oklch(39% 0.028 54)",
+          "oklch(50% 0.028 54)",
+          "oklch(62% 0.025 54)",
+          "oklch(74% 0.018 54)",
+          "oklch(85% 0.011 54)",
+          "oklch(95% 0.006 54)"
+        ]
+      },
+      "branco": {
+        "role": "neutral",
+        "displayName": "Branco",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(27% 0.000 0)",
+          "oklch(39% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(62% 0.000 0)",
+          "oklch(74% 0.000 0)",
+          "oklch(85% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Só o h1."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de seção."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nome de cada tratamento."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Abertura da avaliação e endereço."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Rótulos, fichas, fatos e rodapé."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Botões, links de ação e menu."
+      }
+    },
+    "shadows": [
+      {
+        "name": "menu-aberto",
+        "value": "0 1.5rem 2rem -1.25rem rgb(58 42 32 / .4)",
+        "purpose": "Solta o menu do celular da foto atrás dele. Única sombra do sistema."
+      }
+    ],
+    "motion": [
+      {
+        "name": "saida",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Curva de botões, setas, títulos, sinais e barra fixa."
+      },
+      {
+        "name": "brisa",
+        "value": "4.8s .3s ease-in-out both; 4.6s .55s ease-in-out both reverse",
+        "purpose": "Folhas de buriti, uma vez só; desligada com menos movimento."
+      },
+      {
+        "name": "fusao-do-rosto",
+        "value": "170ms; 380ms na entrada",
+        "purpose": "Constante de tempo da fusão exponencial entre áreas no canvas."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "estreito",
+        "value": "(min-width: 20em) and (max-width: 389px)"
+      },
+      {
+        "name": "medio",
+        "value": "40em"
+      },
+      {
+        "name": "tablet",
+        "value": "(min-width: 48em) and (max-width: 73.74em)"
+      },
+      {
+        "name": "tablet-titulos",
+        "value": "(min-width: 40em) and (max-width: 61.99em)"
+      },
+      {
+        "name": "largo",
+        "value": "62em"
+      },
+      {
+        "name": "lado-a-lado",
+        "value": "73.75em"
+      },
+      {
+        "name": "deitado",
+        "value": "(max-height: 30em) and (max-width: 61.99em)"
+      },
+      {
+        "name": "notebook-baixo",
+        "value": "(min-width: 73.75em) and (max-height: 43em)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão azul",
+      "kind": "button",
+      "refersTo": "botao",
+      "description": "Ação principal: agendar pelo WhatsApp.",
+      "html": "<button class=\"ds-botao\">Agendar pelo WhatsApp <svg class=\"ds-seta\" viewBox=\"0 0 24 12\" aria-hidden=\"true\"><path d=\"M0 6h22M17 1l5 5-5 5\"/></svg></button>",
+      "css": ".ds-botao{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.875rem;min-height:3.5rem;padding:.5rem clamp(1rem,5vw,1.75rem);border:0;border-radius:0;background:var(--azul);color:#fff;font:600 .8125rem/1.3 var(--texto);font-variation-settings:\"FLAR\" 100;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color .25s var(--saida)}.ds-botao:hover{background:var(--azul-fundo)}.ds-botao:active{background:var(--azul-toque)}.ds-botao:hover .ds-seta{transform:translateX(.375rem)}.ds-botao:focus-visible{outline:2px solid var(--azul);outline-offset:4px}.ds-seta{width:1.5rem;height:.75rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.25;transition:transform .35s var(--saida)}@media (prefers-reduced-motion:reduce){.ds-seta{transition:none}}"
+    },
+    {
+      "name": "Botão claro",
+      "kind": "button",
+      "refersTo": "botao-claro",
+      "description": "Ação principal sobre a faixa azul.",
+      "html": "<div class=\"ds-fundo\"><button class=\"ds-botao-claro\">Agendar pelo WhatsApp <svg class=\"ds-seta\" viewBox=\"0 0 24 12\" aria-hidden=\"true\"><path d=\"M0 6h22M17 1l5 5-5 5\"/></svg></button></div>",
+      "css": ".ds-fundo{background:var(--azul);padding:1.5rem}.ds-botao-claro{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.875rem;min-height:3.5rem;padding:.5rem clamp(1rem,5vw,1.75rem);border:0;border-radius:0;background:#fff;color:var(--azul);font:600 .8125rem/1.3 var(--texto);font-variation-settings:\"FLAR\" 100;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color .25s var(--saida)}.ds-botao-claro:hover{background:var(--azul-claro)}.ds-botao-claro:active{background:var(--azul-claro-toque)}.ds-botao-claro:hover .ds-seta{transform:translateX(.375rem)}.ds-botao-claro:focus-visible{outline:2px solid #fff;outline-offset:4px}.ds-seta{width:1.5rem;height:.75rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.25;transition:transform .35s var(--saida)}@media (prefers-reduced-motion:reduce){.ds-seta{transition:none}}"
+    },
+    {
+      "name": "Link de ação",
+      "kind": "button",
+      "refersTo": "ligacao",
+      "description": "Ação secundária, com seta.",
+      "html": "<a class=\"ds-ligacao\" href=\"#\">Perguntar sobre toxina <svg class=\"ds-seta\" viewBox=\"0 0 24 12\" aria-hidden=\"true\"><path d=\"M0 6h22M17 1l5 5-5 5\"/></svg></a>",
+      "css": ".ds-ligacao{display:inline-flex;align-items:center;gap:.75rem;min-height:2.75rem;color:var(--azul);font:600 .8125rem/1.3 var(--texto);font-variation-settings:\"FLAR\" 100;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.4em}.ds-ligacao:hover,.ds-ligacao:active{text-decoration-thickness:2px}.ds-ligacao:hover .ds-seta{transform:translateX(.375rem)}.ds-ligacao:focus-visible{outline:2px solid var(--azul);outline-offset:4px}.ds-seta{width:1.5rem;height:.75rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.25;transition:transform .35s var(--saida)}@media (prefers-reduced-motion:reduce){.ds-seta{transition:none}}"
+    },
+    {
+      "name": "Escolha do assunto",
+      "kind": "input",
+      "refersTo": "campo-select",
+      "description": "Campo único do pedido; o valor vira a mensagem do WhatsApp.",
+      "html": "<label class=\"ds-rotulo\">Sobre o que você quer conversar?<select class=\"ds-campo\"><option>Não sei, quero uma avaliação</option><option>Toxina botulínica</option></select></label>",
+      "css": ".ds-rotulo{display:grid;gap:.625rem;max-width:24rem;color:var(--tinta);font:600 .9375rem/1.6 var(--texto);font-variation-settings:\"FLAR\" 100;}.ds-campo{box-sizing:border-box;width:100%;min-height:3.25rem;padding:.5rem 2.25rem .5rem .875rem;border:1px solid var(--gravura);border-radius:0;background:var(--papel) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8' fill='none' stroke='%230e3f8c' stroke-width='1.5'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E\") no-repeat right .875rem center / .875rem;color:var(--tinta);font:400 1.0625rem/1.3 var(--texto);font-variation-settings:\"FLAR\" 100;-webkit-appearance:none;appearance:none;cursor:pointer}.ds-campo:hover,.ds-campo:active{border-color:var(--azul)}.ds-campo:focus-visible{outline:2px solid var(--azul);outline-offset:4px}"
+    },
+    {
+      "name": "Menu largo",
+      "kind": "nav",
+      "description": "Links do cabeçalho a partir de 62em.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Tratamentos</a><a href=\"#\">Avaliação</a><a href=\"#\">Dúvidas</a><a href=\"#\">Onde fica</a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:0 clamp(1.5rem,3vw,2.75rem)}.ds-nav a{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--tinta);font:500 .8125rem/1.6 var(--texto);font-variation-settings:\"FLAR\" 100;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline transparent;text-underline-offset:.5em;transition:text-decoration-color .25s}.ds-nav a:hover,.ds-nav a:active{text-decoration-color:var(--azul)}.ds-nav a:focus-visible{outline:2px solid var(--azul);outline-offset:4px}"
+    },
+    {
+      "name": "Pergunta",
+      "kind": "custom",
+      "description": "Dúvida em details nativo; o sinal gira 45 graus ao abrir.",
+      "html": "<details class=\"ds-pergunta\" open><summary>Dói?</summary><p>Depende da área e da pessoa. Costuma ser um incômodo rápido, e existe anestésico para o local.</p></details>",
+      "css": ".ds-pergunta{border-block:1px solid var(--filete);color:var(--tinta);font:400 1.0625rem/1.6 var(--texto);font-variation-settings:\"FLAR\" 100;}.ds-pergunta summary{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:4rem;padding:1rem 0;font-weight:600;font-size:1.125rem;line-height:1.35;cursor:pointer;list-style:none}.ds-pergunta summary::-webkit-details-marker{display:none}.ds-pergunta summary::after{content:\"\";flex:none;width:.875rem;height:.875rem;background:linear-gradient(var(--azul),var(--azul)) center/100% 1.5px no-repeat,linear-gradient(var(--azul),var(--azul)) center/1.5px 100% no-repeat;transition:transform .4s var(--saida)}.ds-pergunta[open] summary::after{transform:rotate(45deg)}.ds-pergunta summary:hover,.ds-pergunta summary:active{color:var(--azul)}.ds-pergunta summary:focus-visible{outline:2px solid var(--azul);outline-offset:4px}.ds-pergunta p{margin:0;padding:0 2.5rem 1.5rem 0;max-width:38em}@media (prefers-reduced-motion:reduce){.ds-pergunta summary::after{transition:none}}"
+    },
+    {
+      "name": "Ficha do tratamento",
+      "kind": "custom",
+      "description": "Tratamento ativo: título azul e dados entre filetes.",
+      "html": "<article class=\"ds-trat\"><h3>Toxina botulínica</h3><dl><div><dt>Onde age</dt><dd>Testa, entre as sobrancelhas e canto dos olhos</dd></div><div><dt>Quanto dura</dt><dd>Em geral, de três a quatro meses</dd></div></dl></article>",
+      "css": ".ds-trat{color:var(--tinta);font:400 1.0625rem/1.6 var(--texto);font-variation-settings:\"FLAR\" 100;max-width:34em}.ds-trat h3{margin:0;color:var(--azul);font:400 min(clamp(1.75rem,2.9vw,2.5rem),9.2vw)/1.08 var(--titulo);text-transform:uppercase}.ds-trat dl{margin:1.25rem 0 0;border-top:1px solid var(--filete)}.ds-trat dl div{display:flex;flex-wrap:wrap;gap:0 1rem;padding:.625rem 0;border-bottom:1px solid var(--filete)}.ds-trat dt{flex:0 0 7.5rem;font-weight:600;font-size:.9375rem;line-height:1.7}.ds-trat dd{margin:0;flex:1 1 8.5rem}"
+    },
+    {
+      "name": "Selo",
+      "kind": "custom",
+      "description": "Profissão e CRO em dois arcos com as letras em pé; branco sobre o blazer.",
+      "html": "<div class=\"ds-blazer\"><svg class=\"ds-selo\" viewBox=\"0 0 200 200\" role=\"img\" aria-label=\"Cirurgiã-dentista, CRO-RR 1371\"><defs><path id=\"ds-arco-cima\" d=\"M26.700 126.700A78 78 0 1 1 173.300 126.700\"/><path id=\"ds-arco-baixo\" d=\"M9 100A91 91 0 0 0 191 100\"/></defs><text><textPath href=\"#ds-arco-cima\" startOffset=\"50%\">CIRURGIÃ-DENTISTA</textPath></text><text class=\"ds-selo-cro\"><textPath href=\"#ds-arco-baixo\" startOffset=\"50%\">CRO-RR 1371</textPath></text><circle cx=\"20.350\" cy=\"128.200\" r=\"2.300\"/><circle cx=\"179.650\" cy=\"128.200\" r=\"2.300\"/><path d=\"M68.200 121.500H67.500L86 78.100L86.700 77.800L102.300 121.500H97L92.200 107.900H74.100ZM84.100 84.800 74.300 107.200H92Z M124.900 121.700Q113.300 121.700 107.700 115.200Q105.700 112.800 104.500 108.900Q103.300 105 103.300 99.400Q103.300 93.800 105.100 89.400Q106.900 85 110.100 82.600Q116.200 78 124.900 78Q127.400 78 129.700 78.400Q132.100 78.800 133.300 79.300L134.400 79.700L134.200 80.300Q130 78.700 124.900 78.700Q118.300 78.700 113.900 82.900Q110.600 86.100 109.200 92.200Q108.400 95.700 108.400 100.700Q108.400 105.800 109.800 110Q111.300 114.200 113.100 116.300Q114.900 118.300 117.500 119.500Q120.100 120.800 121.700 120.900Q123.200 121.100 125.400 121.100Q127.600 121.100 130.400 120.700Q133.200 120.300 134.600 119.900L136.100 119.500L136.200 120.100Q131.500 121.700 124.900 121.700Z\"/></svg></div>",
+      "css": ".ds-blazer{display:inline-block;padding:1.5rem;background:var(--azul)}.ds-selo{display:block;width:8rem;fill:#fff}.ds-selo text{font:600 22px var(--texto);font-variation-settings:\"FLAR\" 100;letter-spacing:2px;text-anchor:middle}.ds-selo .ds-selo-cro{letter-spacing:3.6px}.ds-selo defs path{fill:none}"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Rosto Gravado",
+    "overview": "O rosto é a página. Uma gravura em linhas, como a de uma cédula, mostra onde cada tratamento age, e só a área em questão acende no azul da clínica. Tudo em volta fica quieto: parede nude com luz de janela e sombra de folha de buriti, título fino em caixa alta marrom, texto claro e filetes de 1px.\n\nO azul royal vem do lugar real, da fachada e do blazer da Dra. Por isso ele aparece pouco no começo e toma a tela inteira só na seção do endereço, onde ajuda a pessoa a reconhecer o prédio. As superfícies são planas e os cantos são retos. O que separa uma coisa da outra é espaço, troca de fundo e linha fina.\n\nO sistema recusa o padrão da categoria: cartões iguais com ícone de lótus, modelo de banco de imagem e adjetivo de promessa.",
+    "keyCharacteristics": [
+      "Gravura em linhas marrons, com uma única área azul por vez.",
+      "Italiana em caixa alta nos títulos, Commissioner com terminais alargados no texto.",
+      "Fundos lisos em creme e nude, e uma faixa azul de borda a borda no endereço.",
+      "Cantos retos, filetes de 1px, sem cartões.",
+      "Nome, profissão e CRO sempre legíveis."
+    ],
+    "rules": [
+      {
+        "name": "The Azul que Age Rule",
+        "body": "Azul royal só em ação, na área ativa e na seção do endereço. Se uma peça azul não faz nada, não mostra onde o tratamento age e não ajuda a achar o prédio, ela volta para o marrom.",
+        "section": "colors"
+      },
+      {
+        "name": "The Gravura Não É Texto Rule",
+        "body": "O marrom da gravura desenha linha, ícone e borda, nunca texto: sobre o creme o contraste é de 4,23:1, abaixo dos 4,5:1 pedidos para letra pequena. Texto secundário usa a tinta leve (6,39:1 sobre creme).",
+        "section": "colors"
+      },
+      {
+        "name": "The Mesma Cor em Dois Lugares Rule",
+        "body": "O canvas lê `--gravura` e `--azul` do `:root`, mas `img/rosto.svg`, `img/espelho.svg`, a seta do campo, o degradê do mapa, a sombra do menu, o `theme-color`, `favicon.svg` e `icone-180.png` têm a cor escrita à mão. Quem muda um token muda também a cópia.",
+        "section": "colors"
+      },
+      {
+        "name": "The Alargado Rule",
+        "body": "O atalho `font:` zera o eixo variável. Todo seletor de texto que usa `font:` com a Commissioner precisa repetir `font-variation-settings: inherit`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Título Sem Etiqueta Rule",
+        "body": "O título da seção abre a seção. Nenhuma palavrinha em caixa alta, número ou selo vai acima dele.",
+        "section": "typography"
+      },
+      {
+        "name": "The CRO à Vista Rule",
+        "body": "\"Cirurgiã-dentista, CRO-RR 1371\" aparece como texto corrido no parágrafo da abertura, em qualquer tela. O selo repete a informação e pode sumir; o parágrafo não.",
+        "section": "layout"
+      },
+      {
+        "name": "The Papel Plano Rule",
+        "body": "Botão, campo, lista e seção não levam sombra. Só o que abre por cima da página pode ter uma.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Dois Arcos em Pé Rule",
+        "body": "No selo, \"CIRURGIÃ-DENTISTA\" faz a curva por cima e \"CRO-RR 1371\" por baixo, as duas com as letras em pé. O arco de baixo é um traçado próprio, percorrido da esquerda para a direita; juntar tudo num círculo só vira o CRO de cabeça para baixo.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Linha que Não Encosta Rule",
+        "body": "Cada ponto guarda uma largura normal e uma largura acesa, e a acesa é limitada pelo espaço até a linha vizinha. Engrossar tudo por igual fecha lábios e canto dos olhos em mancha azul. Quem refizer o desenho precisa manter papel visível entre as linhas.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** guardar o azul (#0e3f8c) para ação, área ativa e seção do endereço.",
+      "**Do** manter \"cirurgiã-dentista, CRO-RR 1371\" como texto legível na abertura, mesmo quando o selo não aparece.",
+      "**Do** conferir a gravura em celular e computador depois de mexer nas larguras: tem que sobrar papel entre as linhas azuis.",
+      "**Do** usar caixa alta em Italiana nos títulos e \"FLAR\" 100 em todo texto em Commissioner.",
+      "**Do** separar itens com filete de 1px: #cfbfb4 sobre creme, #c4b1a5 sobre nude.",
+      "**Do** manter área de toque de pelo menos 2.75rem em links e botões.",
+      "**Do** escrever quebras novas em `em`."
+    ],
+    "donts": [
+      "**Don't** pôr etiqueta em caixa alta, número ou selo acima dos títulos de seção.",
+      "**Don't** arredondar cantos nem criar cartões com sombra.",
+      "**Don't** acender mais de um tratamento ao mesmo tempo.",
+      "**Don't** escrever o selo num círculo único de texto.",
+      "**Don't** usar o marrom da gravura (#8a6f5c) em texto.",
+      "**Don't** prometer resultado, anunciar preço ou usar a palavra \"especialista\" no texto do site.",
+      "**Don't** trocar o retrato da Dra. por modelo de banco de imagem."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "68c2e5c497e3b5bb7d8a22190b5708f3794696852dbe68ca791943f7d5f0838c"
+  }
+}
