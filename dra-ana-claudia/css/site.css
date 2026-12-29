@@ -543,7 +543,7 @@ h1::after {
   .pedido { width: 24rem; margin-top: 1.5rem; }
   .nota { margin-top: .5rem; }
 
-  .notas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+  .notas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } /* o mouse atravessa os nomes e chega ao rosto */
   .notas g { opacity: 0; transition: opacity .3s; }
   .notas g.ativo { opacity: 1; transition: opacity .5s .25s; }
   .notas path { fill: none; stroke: var(--azul); stroke-width: 1.2; }
