@@ -1,0 +1,641 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-30T16:11:26Z",
+ "title": "Design System: La Derme",
+ "extensions": {
+  "colorMeta": {
+   "moldura": {
+    "role": "neutral",
+    "displayName": "Moldura grafite",
+    "canonical": "#2b2927",
+    "tonalRamp": [
+     "#121110",
+     "#2f2d2c",
+     "#4f4d4a",
+     "#706e6c",
+     "#94928f",
+     "#b9b7b5",
+     "#d8d7d6",
+     "#efeeed"
+    ]
+   },
+   "folha": {
+    "role": "neutral",
+    "displayName": "Folha",
+    "canonical": "#fffefd",
+    "tonalRamp": [
+     "#121111",
+     "#2e2e2d",
+     "#4e4d4c",
+     "#6f6e6e",
+     "#939291",
+     "#b8b7b6",
+     "#d8d7d7",
+     "#efeeee"
+    ]
+   },
+   "parede": {
+    "role": "neutral",
+    "displayName": "Parede rosé",
+    "canonical": "#e6d4cd",
+    "tonalRamp": [
+     "#16100d",
+     "#362b27",
+     "#584944",
+     "#7b6b65",
+     "#9f8e88",
+     "#c2b4af",
+     "#ded5d2",
+     "#f2edeb"
+    ]
+   },
+   "cartao": {
+    "role": "neutral",
+    "displayName": "Cartão",
+    "canonical": "#f7f2f0",
+    "tonalRamp": [
+     "#131110",
+     "#302d2c",
+     "#504c4a",
+     "#726e6c",
+     "#96918f",
+     "#bab6b5",
+     "#d9d7d6",
+     "#efeeed"
+    ]
+   },
+   "linha": {
+    "role": "neutral",
+    "displayName": "Linha",
+    "canonical": "#ebe1dd",
+    "tonalRamp": [
+     "#14110f",
+     "#322c2a",
+     "#534b48",
+     "#756d69",
+     "#99908c",
+     "#bdb5b2",
+     "#dbd6d4",
+     "#f1eeed"
+    ]
+   },
+   "tinta": {
+    "role": "neutral",
+    "displayName": "Tinta",
+    "canonical": "#232120",
+    "tonalRamp": [
+     "#121111",
+     "#2f2d2d",
+     "#4f4c4b",
+     "#706e6d",
+     "#949190",
+     "#b9b7b6",
+     "#d8d7d6",
+     "#efeeee"
+    ]
+   },
+   "texto": {
+    "role": "neutral",
+    "displayName": "Texto",
+    "canonical": "#5d5350",
+    "tonalRamp": [
+     "#15100f",
+     "#332c2a",
+     "#544b48",
+     "#766c69",
+     "#9a8f8c",
+     "#beb5b2",
+     "#dcd6d4",
+     "#f1eeec"
+    ]
+   },
+   "texto-cena": {
+    "role": "neutral",
+    "displayName": "Texto de cena",
+    "canonical": "#3b3331",
+    "tonalRamp": [
+     "#141110",
+     "#322c2b",
+     "#534b49",
+     "#756c6a",
+     "#99908d",
+     "#bdb5b3",
+     "#dbd6d5",
+     "#f1eeed"
+    ]
+   },
+   "rosa": {
+    "role": "secondary",
+    "displayName": "Rosa",
+    "canonical": "#c08c7a",
+    "tonalRamp": [
+     "#1f0b05",
+     "#452318",
+     "#6d3f2f",
+     "#926150",
+     "#b88472",
+     "#d7ac9d",
+     "#edd0c7",
+     "#fbebe5"
+    ]
+   },
+   "cobre": {
+    "role": "primary",
+    "displayName": "Cobre",
+    "canonical": "#96594a",
+    "tonalRamp": [
+     "#220804",
+     "#4a1f15",
+     "#743a2c",
+     "#995c4d",
+     "#c07f6f",
+     "#dfa89b",
+     "#f2cec5",
+     "#fee9e4"
+    ]
+   },
+   "seda": {
+    "role": "neutral",
+    "displayName": "Seda",
+    "canonical": "#f0d8cd",
+    "tonalRamp": [
+     "#180f0b",
+     "#382a23",
+     "#5c483f",
+     "#7e6a60",
+     "#a38d83",
+     "#c6b3aa",
+     "#e1d5cf",
+     "#f4edea"
+    ]
+   },
+   "branco": {
+    "role": "neutral",
+    "displayName": "Branco",
+    "canonical": "#ffffff",
+    "tonalRamp": [
+     "#121212",
+     "#2e2e2e",
+     "#4d4d4d",
+     "#6f6f6f",
+     "#929292",
+     "#b7b7b7",
+     "#d7d7d7",
+     "#eeeeee"
+    ]
+   },
+   "grafite-fundo": {
+    "role": "primary",
+    "displayName": "Grafite fundo",
+    "canonical": "#201e1d",
+    "tonalRamp": [
+     "#121111",
+     "#2f2d2c",
+     "#4f4c4b",
+     "#706e6d",
+     "#949190",
+     "#b9b7b6",
+     "#d8d7d6",
+     "#efeeee"
+    ]
+   },
+   "grafite": {
+    "role": "primary",
+    "displayName": "Grafite",
+    "canonical": "#35312f",
+    "tonalRamp": [
+     "#131110",
+     "#302d2b",
+     "#504c4a",
+     "#726e6b",
+     "#96918f",
+     "#bab6b4",
+     "#d9d7d5",
+     "#efeeed"
+    ]
+   },
+   "grafite-aceso": {
+    "role": "primary",
+    "displayName": "Grafite aceso",
+    "canonical": "#443d3a",
+    "tonalRamp": [
+     "#14110f",
+     "#322c2a",
+     "#534b48",
+     "#756d69",
+     "#98908d",
+     "#bdb6b3",
+     "#dbd6d4",
+     "#f0eeed"
+    ]
+   },
+   "metal-claro": {
+    "role": "secondary",
+    "displayName": "Metal claro",
+    "canonical": "#c59380",
+    "tonalRamp": [
+     "#1f0b05",
+     "#442418",
+     "#6c402f",
+     "#906250",
+     "#b68572",
+     "#d6ad9d",
+     "#ecd1c7",
+     "#faebe5"
+    ]
+   },
+   "metal": {
+    "role": "secondary",
+    "displayName": "Metal ouro rosé",
+    "canonical": "#b27c6a",
+    "tonalRamp": [
+     "#200a04",
+     "#462317",
+     "#6f3e2e",
+     "#93604f",
+     "#ba8371",
+     "#d9ab9c",
+     "#eed0c6",
+     "#fceae5"
+    ]
+   },
+   "bolha": {
+    "role": "neutral",
+    "displayName": "Bolha",
+    "canonical": "#f6ebe6",
+    "tonalRamp": [
+     "#15110f",
+     "#332c29",
+     "#544b47",
+     "#766c68",
+     "#9a908b",
+     "#beb5b2",
+     "#dcd6d4",
+     "#f1eeec"
+    ]
+   },
+   "recado": {
+    "role": "neutral",
+    "displayName": "Recado",
+    "canonical": "#f6e7e0",
+    "tonalRamp": [
+     "#16100e",
+     "#352c27",
+     "#564a44",
+     "#796c65",
+     "#9d8f89",
+     "#c0b5af",
+     "#ddd6d2",
+     "#f2edeb"
+    ]
+   },
+   "letra-na-sombra": {
+    "role": "neutral",
+    "displayName": "Letra na sombra",
+    "canonical": "#6a605b",
+    "tonalRamp": [
+     "#15110e",
+     "#332c29",
+     "#544b46",
+     "#766c67",
+     "#9a908a",
+     "#beb5b1",
+     "#dcd6d3",
+     "#f1eeec"
+    ]
+   },
+   "fio-da-abertura": {
+    "role": "secondary",
+    "displayName": "Fio da abertura",
+    "canonical": "#dcae9d",
+    "tonalRamp": [
+     "#1e0c06",
+     "#42251b",
+     "#694233",
+     "#8d6354",
+     "#b28776",
+     "#d3aea0",
+     "#ead2c9",
+     "#f9ebe6"
+    ]
+   },
+   "menu-claro": {
+    "role": "neutral",
+    "displayName": "Lâmina do menu, em cima",
+    "canonical": "#322f2d",
+    "tonalRamp": [
+     "#131110",
+     "#302d2c",
+     "#504c4a",
+     "#716e6c",
+     "#95918f",
+     "#bab7b5",
+     "#d9d7d6",
+     "#efeeed"
+    ]
+   },
+   "menu-fundo": {
+    "role": "neutral",
+    "displayName": "Lâmina do menu, embaixo",
+    "canonical": "#262422",
+    "tonalRamp": [
+     "#121110",
+     "#2f2d2c",
+     "#4f4d4a",
+     "#716e6c",
+     "#94928f",
+     "#b9b7b5",
+     "#d8d7d6",
+     "#efeeed"
+    ]
+   },
+   "luz": {
+    "role": "neutral",
+    "displayName": "Luz da janela",
+    "canonical": "rgba(240,205,190,.40)",
+    "tonalRamp": [
+     "#1b0e08",
+     "#3d281f",
+     "#624539",
+     "#856759",
+     "#aa8a7c",
+     "#ccb1a5",
+     "#e5d3cc",
+     "#f6ece8"
+    ]
+   },
+   "luz-sobre-claro": {
+    "role": "neutral",
+    "displayName": "Luz sobre claro",
+    "canonical": "rgba(214,160,140,.30)",
+    "tonalRamp": [
+     "#200b04",
+     "#452316",
+     "#6d3f2e",
+     "#92614e",
+     "#b88471",
+     "#d8ac9c",
+     "#edd0c6",
+     "#fbeae4"
+    ]
+   }
+  },
+  "typographyMeta": {
+   "display": {
+    "displayName": "Display",
+    "purpose": "Título da primeira tela, em caixa baixa."
+   },
+   "headline": {
+    "displayName": "Título de seção",
+    "purpose": "Seções, destaques e endereço."
+   },
+   "headline-painel": {
+    "displayName": "Título de painel",
+    "purpose": "Destaques e endereço."
+   },
+   "headline-estreito": {
+    "displayName": "Título em tela estreita",
+    "purpose": "Tratamentos e endereço até 360px."
+   },
+   "numero": {
+    "displayName": "Número",
+    "purpose": "Nota, avaliações e seguidores."
+   },
+   "citacao": {
+    "displayName": "Citação",
+    "purpose": "Avaliação de cliente."
+   },
+   "lead": {
+    "displayName": "Apoio",
+    "purpose": "Texto de apoio da primeira tela."
+   },
+   "title": {
+    "displayName": "Nome",
+    "purpose": "Tratamento e passo."
+   },
+   "body": {
+    "displayName": "Texto",
+    "purpose": "Apoio e parágrafos."
+   },
+   "control": {
+    "displayName": "Controle",
+    "purpose": "Botões, fichas e navegação."
+   },
+   "label": {
+    "displayName": "Legenda",
+    "purpose": "Descrições curtas."
+   },
+   "nota": {
+    "displayName": "Nota",
+    "purpose": "Crédito do mapa e avisos."
+   }
+  },
+  "shadows": [
+   {
+    "name": "botao",
+    "value": "0 12px 26px -16px rgba(35,30,28,.75)",
+    "purpose": "Botão grafite."
+   },
+   {
+    "name": "sobre-foto",
+    "value": "0 12px 30px -18px rgba(45,32,28,.5)",
+    "purpose": "Botão claro em cima de foto."
+   },
+   {
+    "name": "disco",
+    "value": "0 10px 26px -16px rgba(45,32,28,.7)",
+    "purpose": "Disco sobre a cena."
+   },
+   {
+    "name": "pino",
+    "value": "0 14px 30px -12px rgba(43,34,31,.5)",
+    "purpose": "Pino do mapa."
+   },
+   {
+    "name": "painel-solto",
+    "value": "0 30px 60px -34px rgba(43,34,31,.4)",
+    "purpose": "Cartão do endereço sobre o mapa."
+   },
+   {
+    "name": "contorno",
+    "value": "inset 0 0 0 1px #ebe1dd",
+    "purpose": "Fichas e campo em repouso."
+   }
+  ],
+  "motion": [
+   {
+    "name": "sai",
+    "value": "cubic-bezier(.16,1,.3,1)",
+    "purpose": "Resposta a toque, entrada de texto e luz."
+   },
+   {
+    "name": "vai",
+    "value": "cubic-bezier(.65,0,.2,1)",
+    "purpose": "Texto que se abre em lâminas."
+   },
+   {
+    "name": "lamina-destaque",
+    "value": "1.65s sine.inOut, 9 lâminas",
+    "purpose": "Troca de destaque; o texto entra depois que as lâminas assentam."
+   },
+   {
+    "name": "lamina-menu",
+    "value": ".75s, 55ms entre lâminas; saída .36s",
+    "purpose": "Menu do celular."
+   },
+   {
+    "name": "rolagem",
+    "value": "125svh presos",
+    "purpose": "Retrato vira os seis tratamentos conforme a rolagem."
+   },
+   {
+    "name": "movimento-reduzido",
+    "value": "página completa e parada",
+    "purpose": "Sem cena, sem giro e sem rolagem suave."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "estreito",
+    "value": "360px"
+   },
+   {
+    "name": "pequeno",
+    "value": "400px"
+   },
+   {
+    "name": "largo",
+    "value": "700px"
+   },
+   {
+    "name": "duas-colunas",
+    "value": "860px"
+   },
+   {
+    "name": "seis-cartoes",
+    "value": "960px"
+   },
+   {
+    "name": "moldura",
+    "value": "1024px"
+   },
+   {
+    "name": "telefone-no-topo",
+    "value": "1180px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Botão",
+   "kind": "button",
+   "refersTo": "botao",
+   "description": "Ação principal: agendar, enviar, abrir rota.",
+   "html": "<a class=\"ds-botao\" href=\"#\">Agendar pelo WhatsApp <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h16M14 6l6 6-6 6\"/></svg></a>",
+   "css": ".ds-botao{font-family:Commissioner,system-ui,sans-serif;position:relative;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;border-radius:99px;color:#fff;font-weight:500;text-decoration:none;white-space:nowrap;overflow:hidden;isolation:isolate;background:linear-gradient(100deg,#201e1d,#35312f 60%,#443d3a);box-shadow:0 12px 26px -16px rgba(35,30,28,.75);transition:transform .5s cubic-bezier(.16,1,.3,1)}.ds-botao::before{content:\"\";position:absolute;inset:-20% 0;z-index:-1;background:linear-gradient(112deg,transparent 34%,rgba(240,205,190,.40) 36% 46%,transparent 48% 52%,rgba(240,205,190,.40) 54% 60%,transparent 62%);transform:translateX(-130%);transition:transform .9s cubic-bezier(.16,1,.3,1)}.ds-botao svg{transition:transform .5s cubic-bezier(.16,1,.3,1)}.ds-botao:hover::before{transform:translateX(130%)}.ds-botao:hover svg{transform:translateX(4px)}.ds-botao:active{transform:scale(.975)}.ds-botao:focus-visible{outline:2px solid #96594a;outline-offset:3px;box-shadow:0 0 0 3px #fff}"
+  },
+  {
+   "name": "Botão claro",
+   "kind": "button",
+   "refersTo": "botao-claro",
+   "description": "Ação em cima de foto.",
+   "html": "<a class=\"ds-claro\" href=\"#\">Quero um vale <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h16M14 6l6 6-6 6\"/></svg></a>",
+   "css": ".ds-claro{font-family:Commissioner,system-ui,sans-serif;position:relative;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;border-radius:99px;background:#fff;color:#232120;font-weight:500;text-decoration:none;white-space:nowrap;overflow:hidden;isolation:isolate;box-shadow:0 12px 30px -18px rgba(45,32,28,.5);transition:transform .5s cubic-bezier(.16,1,.3,1)}.ds-claro::before{content:\"\";position:absolute;inset:-20% 0;z-index:-1;background:linear-gradient(112deg,transparent 34%,rgba(214,160,140,.30) 36% 46%,transparent 48% 52%,rgba(214,160,140,.30) 54% 60%,transparent 62%);transform:translateX(-130%);transition:transform .9s cubic-bezier(.16,1,.3,1)}.ds-claro:hover::before{transform:translateX(130%)}.ds-claro:active{transform:scale(.975)}.ds-claro:focus-visible{outline:2px solid #96594a;outline-offset:3px;box-shadow:0 0 0 3px #fff}"
+  },
+  {
+   "name": "Disco",
+   "kind": "button",
+   "refersTo": "disco",
+   "description": "Tocar, passar destaque, abrir e fechar o menu.",
+   "html": "<button class=\"ds-disco\" type=\"button\" aria-label=\"Ver o dia passar\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 5.6v12.8a.8.8 0 0 0 1.2.7l10-6.4a.8.8 0 0 0 0-1.4l-10-6.4a.8.8 0 0 0-1.2.7z\"/></svg></button>",
+   "css": ".ds-disco{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:#232120;cursor:pointer;box-shadow:0 10px 26px -16px rgba(45,32,28,.7);transition:background-color .3s,transform .5s cubic-bezier(.16,1,.3,1)}.ds-disco:hover{background:#f0d8cd}.ds-disco:active{transform:scale(.94)}.ds-disco:focus-visible{outline:2px solid #96594a;outline-offset:3px}"
+  },
+  {
+   "name": "Ficha",
+   "kind": "chip",
+   "refersTo": "ficha",
+   "description": "Escolha de tratamento e de horário; aceita várias.",
+   "html": "<div class=\"ds-fichas\"><label class=\"ds-ficha\"><input type=\"checkbox\" checked><span>Limpeza de pele</span></label><label class=\"ds-ficha\"><input type=\"checkbox\"><span>Pedras quentes</span></label></div>",
+   "css": ".ds-fichas{display:flex;gap:8px;flex-wrap:wrap}.ds-ficha{position:relative;cursor:pointer}.ds-ficha input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.ds-ficha span{font-family:Commissioner,system-ui,sans-serif;display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:#f7f2f0;color:#232120;box-shadow:inset 0 0 0 1px #ebe1dd;font-size:.9375rem;font-weight:500;transition:background-color .3s,color .3s,box-shadow .3s,transform .4s cubic-bezier(.16,1,.3,1)}.ds-ficha:hover input:not(:checked)+span{background:#fff;box-shadow:inset 0 0 0 1px #c08c7a}.ds-ficha input:checked+span{background:#96594a;color:#fff;box-shadow:inset 0 0 0 1px #96594a}.ds-ficha input:focus-visible+span{outline:2px solid #96594a;outline-offset:3px}.ds-ficha:active span{transform:scale(.96)}"
+  },
+  {
+   "name": "Campo",
+   "kind": "input",
+   "refersTo": "campo",
+   "description": "Nome no agendamento.",
+   "html": "<input class=\"ds-campo\" type=\"text\" placeholder=\"Nome\" aria-label=\"Nome\">",
+   "css": ".ds-campo{font-family:Commissioner,system-ui,sans-serif;width:100%;max-width:22rem;min-height:52px;border:0;border-radius:99px;padding:0 22px;background:#f7f2f0;color:#232120;font-size:1rem;caret-color:#96594a;box-shadow:inset 0 0 0 1px #ebe1dd;transition:box-shadow .3s,background-color .3s}.ds-campo::placeholder{color:#5d5350;opacity:1}.ds-campo:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 2px #96594a}"
+  },
+  {
+   "name": "Navegação",
+   "kind": "nav",
+   "description": "Link do cabeçalho: um fio cresce embaixo do item atual.",
+   "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"true\">Tratamentos</a><a href=\"#\">Quem cuida</a><a href=\"#\">Como agendar</a></nav>",
+   "css": ".ds-nav{font-family:Commissioner,system-ui,sans-serif;display:flex;gap:32px;font-size:.9375rem}.ds-nav a{display:flex;align-items:center;min-height:44px;color:#232120;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 72%/0 1px no-repeat;transition:background-size .5s cubic-bezier(.16,1,.3,1)}.ds-nav a:hover,.ds-nav a[aria-current]{background-size:100% 1px}.ds-nav a:focus-visible{outline:2px solid #96594a;outline-offset:3px;border-radius:6px}"
+  },
+  {
+   "name": "Cartão de tratamento",
+   "kind": "card",
+   "refersTo": "cartao",
+   "description": "Foto, nome, uma linha e agendar; o cartão todo é o link.",
+   "html": "<a class=\"ds-cartao\" href=\"#\"><span class=\"ds-cartao-foto\"></span><span class=\"ds-cartao-corpo\"><b>Limpeza de pele</b><small>Retirada de cravos e impurezas, com LED no final.</small><span class=\"ds-cartao-ir\">Agendar <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h16M14 6l6 6-6 6\"/></svg></span></span></a>",
+   "css": ".ds-cartao{font-family:Commissioner,system-ui,sans-serif;display:block;width:210px;border-radius:16px;background:#f7f2f0;color:#232120;text-decoration:none;overflow:hidden}.ds-cartao-foto{display:block;height:200px;border-radius:10px;background:linear-gradient(112deg,#e6d4cd 30%,#fffefd 32% 44%,#e6d4cd 46% 50%,#fffefd 52% 58%,#e6d4cd 60%)}.ds-cartao-corpo{display:block;padding:18px 18px 16px}.ds-cartao b{display:block;font-size:1.0625rem;font-weight:600;line-height:1.2}.ds-cartao small{display:block;margin-top:6px;font-size:.8125rem;line-height:1.36;color:#5d5350}.ds-cartao-ir{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:.9375rem;font-weight:500}.ds-cartao svg{transition:transform .5s cubic-bezier(.16,1,.3,1)}.ds-cartao:hover svg{transform:translateX(4px)}.ds-cartao:active{transform:scale(.99)}.ds-cartao:focus-visible{outline:2px solid #96594a;outline-offset:2px}"
+  },
+  {
+   "name": "Passo",
+   "kind": "custom",
+   "refersTo": "marco",
+   "description": "Disco do agendamento: vira visto quando o passo está completo.",
+   "html": "<div class=\"ds-passo\"><span class=\"ds-marco\"><svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6.5L9.5 17 4 11.5\"/></svg></span><span class=\"ds-fio\"></span></div>",
+   "css": ".ds-passo{display:flex;align-items:center;gap:14px}.ds-marco{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#443d3a,#201e1d)}.ds-fio{width:120px;height:7px;color:#c08c7a;background:linear-gradient(currentColor 1px,transparent 0 3px,currentColor 0 4px,transparent 0 6px,currentColor 0)}"
+  },
+  {
+   "name": "Lâminas",
+   "kind": "custom",
+   "description": "Transição da casa: lâminas de duas faces trocam uma imagem pela outra.",
+   "html": "<div class=\"ds-laminas\" tabindex=\"0\" aria-label=\"Passe o ponteiro para girar as lâminas\"><i></i><i></i><i></i><i></i><i></i><i></i></div>",
+   "css": ".ds-laminas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:300px;height:150px;border-radius:16px;overflow:hidden;background:#2b2927;perspective:1100px}.ds-laminas i{background:linear-gradient(#e6d4cd,#f0d8cd);transition:transform .9s cubic-bezier(.65,0,.2,1);backface-visibility:visible}.ds-laminas i:nth-child(2){transition-delay:55ms}.ds-laminas i:nth-child(3){transition-delay:110ms}.ds-laminas i:nth-child(4){transition-delay:165ms}.ds-laminas i:nth-child(5){transition-delay:220ms}.ds-laminas i:nth-child(6){transition-delay:275ms}.ds-laminas:hover i,.ds-laminas:focus-visible i{transform:rotateY(180deg)}.ds-laminas:active{opacity:.94}.ds-laminas:focus-visible{outline:2px solid #96594a;outline-offset:3px}@media (prefers-reduced-motion:reduce){.ds-laminas i{transition:none}}"
+  }
+ ],
+ "narrative": {
+  "northStar": "O dia entra na sala",
+  "overview": "A página é uma parede rosé com sol entrando pela persiana e a sombra de um galho de cacaueiro. A luz é quem apresenta: acende o rosto na primeira tela, atravessa os botões e os cartões tocados, varre os painéis enquanto se rola e acende o nome no rodapé. De noite a persiana apaga e uma luz macia desce do teto, como na sala de massagem da clínica.\n\nEm volta há uma moldura grafite, a tinta do monograma. O resto é quieto: papel quase branco, cartões claros de canto firme, a letra Belleza em caixa baixa como a escrita da marca. O rosé vem da fita que amarra a caixa do vale.\n\nA persiana é também o mecanismo. As mesmas lâminas de duas faces abrem a página, giram do retrato para os seis tratamentos, trocam os destaques e formam o menu do celular. O sol segue a posição real em Cacoal na hora da visita.",
+  "keyCharacteristics": [
+   "Parede rosé com luz de janela e sombra de cacaueiro com frutos.",
+   "Moldura e botões grafite; cobre só no que está escolhido ou em foco.",
+   "Belleza em caixa baixa nos títulos e números; Commissioner no resto.",
+   "Fio de três linhas, tirado do monograma, ligando os passos.",
+   "Um só gesto de movimento, a lâmina que gira."
+  ],
+  "rules": [
+   {
+    "name": "Regra do grafite",
+    "body": "Botão cheio é grafite. Cobre cheio quer dizer \"escolhido\", nunca \"toque aqui\".",
+    "section": "colors"
+   },
+   {
+    "name": "Regra da foto",
+    "body": "Cor saturada entra por foto, não por fundo.",
+    "section": "colors"
+   },
+   {
+    "name": "Regra do título só",
+    "body": "Título não leva rótulo em cima, número de seção nem linha de apoio obrigatória.",
+    "section": "typography"
+   }
+  ],
+  "dos": [
+   "Do usar as lâminas para trocar imagem e a faixa de luz para responder a um toque.",
+   "Do manter 44px de alvo e contraste de 4,5:1, inclusive sobre a foto e em qualquer hora do sol.",
+   "Do oferecer a mesma página, completa e parada, para quem pede menos movimento ou não tem WebGL2.",
+   "Do dizer quais fotos são da clínica e quais são ilustrativas.",
+   "Do escrever frases curtas e só o que a clínica confirma."
+  ],
+  "donts": [
+   "Don't usar rótulo pequeno acima de título, número de seção ou selo de promoção.",
+   "Don't colocar preço, desconto, depoimento ou promessa de resultado sem a clínica fornecer. Isso inclui as promessas sobre LED que estão no Instagram.",
+   "Don't usar rosa (#c08c7a) em texto: não tem contraste sobre a folha.",
+   "Don't criar outro tipo de transição entre seções; o gesto é a lâmina."
+  ]
+ }
+}
